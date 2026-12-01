@@ -1,0 +1,14 @@
+earthaccess
+geopandas
+h5py
+jupyterlab
+matplotlib
+numpy
+pandas
+pyarrow
+pyhdf
+pyproj
+rasterio
+requests
+seaborn
+xarray

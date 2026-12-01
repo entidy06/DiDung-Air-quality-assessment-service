@@ -14,7 +14,7 @@ Quy tắc **bắt buộc** cho mọi AI agent làm việc trong repo này. Vi ph
 
 **DiDung** — ứng dụng web hỗ trợ quyết định khi ra ngoài tại TP. Hồ Chí Minh (PM2.5/AQI, thời tiết, và nguy cơ ngập khi nguồn dữ liệu được kiểm chứng). Đồ án môn Introduction to Software Engineering (HCMUS). Phạm vi và trạng thái xem [README.md](./README.md).
 
-| Thành phần | Công nghệ | Version (xem `package.json`) |
+| Thành phần | Công nghệ | Version |
 | --- | --- | --- |
 | Framework | Next.js (App Router, Turbopack) | 16.4.2 |
 | UI runtime | React | 19.1.0 |
@@ -32,6 +32,7 @@ Quy tắc **bắt buộc** cho mọi AI agent làm việc trong repo này. Vi ph
 | CI | GitHub Actions (`.github/workflows/ci.yml`: typecheck + lint + build) | — |
 | Scheduler | Supabase `pg_cron` + `pg_net` (trigger-only, gọi `src/app/api/sync/*`) | xem `supabase/migrations/` |
 | LLM gateway | 9Router self-host (`router.studev.net`) — sinh lời khuyên AQI (`src/lib/ninerouter.ts`), model `ag/gemini-3.8-flash-low` | server-side only, `NINEROUTER_API_KEY` |
+| EDA ngập offline | Python, JupyterLab, Earthaccess, Requests, GeoPandas, Rasterio, PyHDF, h5py, Xarray, PyProj, Pandas, NumPy, PyArrow, Matplotlib, Seaborn | Python 3.12; phiên bản thư viện xem [requirements.txt](./didung-flood-ml/requirements.txt) |
 
 Môi trường: Node 22, npm. Supabase **dùng project cloud có sẵn**, không chạy local. Biến môi trường: xem `.env.example`; **không commit secret**.
 
