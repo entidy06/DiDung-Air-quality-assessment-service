@@ -29,7 +29,8 @@ Quy tắc **bắt buộc** cho mọi AI agent làm việc trong repo này. Vi ph
 | WebGL | OGL | ^1.0.11 |
 | Bản đồ | Mapbox GL JS | ^3.33.0 |
 | Hosting dự kiến | Vercel + Supabase Cloud | — |
-| CI | GitHub Actions (`.github/workflows/ci.yml`: typecheck + lint + build) | — |
+| Test | Vitest | 5.1.2 |
+| CI | GitHub Actions (`.github/workflows/ci.yml`: typecheck + lint + test + build) | — |
 | Scheduler | Supabase `pg_cron` + `pg_net` (trigger-only, gọi `src/app/api/sync/*`) | xem `supabase/migrations/` |
 | LLM gateway | 9Router self-host (`router.studev.net`) — sinh lời khuyên AQI (`src/lib/ninerouter.ts`), model `ag/gemini-3.8-flash-low` | server-side only, `NINEROUTER_API_KEY` |
 
