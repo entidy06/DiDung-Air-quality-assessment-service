@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { badRequest, readJsonObject } from "@/lib/api/validation";
 
 export async function GET() {
   const supabase = await createClient();
@@ -27,10 +28,11 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await request.json();
+  const body = await readJsonObject(request);
+  if (!body) return badRequest("Body phải là JSON object hợp lệ");
   const displayName = typeof body.display_name === "string" ? body.display_name.trim() : undefined;
   if (displayName === undefined) {
-    return NextResponse.json({ error: "Thiếu display_name" }, { status: 400 });
+    return badRequest("Thiếu display_name");
   }
 
   const { data, error } = await supabase
