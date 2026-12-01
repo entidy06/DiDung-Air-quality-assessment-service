@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { writeDataSyncLog } from "@/lib/supabase/data-sync-log";
 import { fetchWeatherForLocations, toUtcIso } from "@/lib/open-meteo";
 
 // Trigger bởi pg_cron + pg_net (xem supabase/migrations/..._setup_cron_sync_trigger.sql),
@@ -21,10 +22,9 @@ export async function POST(request: Request) {
     .eq("is_active", true);
 
   if (locationsError || !locations) {
-    await supabase.from("data_sync_log").insert({
+    await writeDataSyncLog(supabase, {
       source: "open-meteo-weather",
       started_at: startedAt,
-      finished_at: new Date().toISOString(),
       status: "failed",
       records_synced: 0,
       error_message: locationsError?.message ?? "Không lấy được danh sách locations",
@@ -69,10 +69,9 @@ export async function POST(request: Request) {
     errorMessage = err instanceof Error ? err.message : String(err);
   }
 
-  await supabase.from("data_sync_log").insert({
+  await writeDataSyncLog(supabase, {
     source: "open-meteo-weather",
     started_at: startedAt,
-    finished_at: new Date().toISOString(),
     status: errorMessage ? "failed" : "success",
     records_synced: recordsSynced,
     error_message: errorMessage,

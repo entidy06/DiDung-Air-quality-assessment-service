@@ -93,15 +93,17 @@ export type AdvisoryOutput = {
 function parseAdvisoryJson(raw: string): { summary: string; action: string; note: string | null } {
   // Model đôi khi vẫn bọc JSON trong ```json ... ``` dù đã được yêu cầu không làm vậy — tự bóc ra.
   const cleaned = raw.trim().replace(/^```json\s*/i, "").replace(/```$/, "").trim();
-  const parsed = JSON.parse(cleaned) as { summary?: string; action?: string; note?: string };
+  const parsed = JSON.parse(cleaned) as { summary?: unknown; action?: unknown; note?: string | null } | null;
+  const summary = typeof parsed?.summary === "string" ? parsed.summary.trim() : "";
+  const action = typeof parsed?.action === "string" ? parsed.action.trim() : "";
 
-  if (!parsed.summary || !parsed.action) {
+  if (!summary || !action) {
     throw new Error("Thiếu field summary/action trong JSON trả về");
   }
   return {
-    summary: parsed.summary.trim(),
-    action: parsed.action.trim(),
-    note: parsed.note?.trim() || null,
+    summary,
+    action,
+    note: parsed?.note?.trim() || null,
   };
 }
 

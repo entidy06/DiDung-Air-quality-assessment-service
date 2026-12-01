@@ -42,6 +42,14 @@ function chunk<T>(items: T[], size: number): T[][] {
   return out;
 }
 
+function hasHourlyTimes(item: unknown): item is { hourly: { time: string[] } } {
+  if (typeof item !== "object" || item === null || !("hourly" in item)) return false;
+  const { hourly } = item;
+  return typeof hourly === "object" && hourly !== null
+    && "time" in hourly && Array.isArray(hourly.time)
+    && hourly.time.every((time: unknown) => typeof time === "string");
+}
+
 async function fetchBatched<T extends { time: string[] }>(
   baseUrl: string,
   hourlyParams: string,
@@ -59,13 +67,17 @@ async function fetchBatched<T extends { time: string[] }>(
     if (!res.ok) {
       throw new Error(`Open-Meteo lỗi ${res.status}: ${await res.text()}`);
     }
-    const data = (await res.json()) as Record<string, unknown> | Record<string, unknown>[];
-    const items = Array.isArray(data) ? data : [data];
+    const data: unknown = await res.json();
+    const items: unknown[] = Array.isArray(data) ? data : [data];
+    if (items.length !== batch.length) {
+      throw new Error("Open-Meteo trả sai số lượng kết quả so với số khu vực");
+    }
 
     items.forEach((item, idx) => {
+      if (!hasHourlyTimes(item)) throw new Error("Open-Meteo thiếu mảng hourly.time hợp lệ");
       out.push({
         locationId: batch[idx].id,
-        hourly: (item as { hourly: T }).hourly,
+        hourly: item.hourly as T,
       });
     });
   }
