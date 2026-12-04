@@ -9,7 +9,11 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:pa4:api": "vitest run --config vitest.pa4.config.mts",
+    "test:pa4:web": "playwright test --config playwright.pa4.config.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -31,6 +35,7 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
     "@types/react": "^19",
@@ -38,6 +43,7 @@
     "eslint": "^10.13.0",
     "eslint-config-next": "16.4.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.2"
   }
 }

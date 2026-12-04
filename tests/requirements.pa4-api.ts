@@ -1,0 +1,265 @@
+import { createClient } from "@supabase/supabase-js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GET as forecast } from "@/app/api/air-quality/forecast/route";
+import { GET as history } from "@/app/api/air-quality/history/route";
+import { GET as snapshot } from "@/app/api/map/snapshot/route";
+import { POST as evaluate } from "@/app/api/jobs/evaluate-alerts/route";
+import { GET as getSavedLocations, POST as addSavedLocation } from "@/app/api/me/locations/route";
+import { PATCH as editSavedLocation, DELETE as deleteSavedLocation } from "@/app/api/me/locations/[id]/route";
+import { POST as sync } from "@/app/api/sync/air-quality-model/route";
+import { isOld } from "@/lib/api/presentation";
+import {
+  ADMIN_KEY, CRON_SECRET, L1, L2, L3, L4, PASSWORD, SUPABASE_KEY, SUPABASE_URL, T0,
+  createSupabaseFixture, locations, reading, users,
+} from "./fixtures/supabase";
+
+const boundary = vi.hoisted(() => ({ admin: vi.fn(), user: vi.fn() }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: boundary.admin }));
+vi.mock("@/lib/supabase/server", () => ({ createClient: boundary.user }));
+
+let fixture: ReturnType<typeof createSupabaseFixture>;
+
+function client(key: string) {
+  return createClient(SUPABASE_URL, key, {
+    global: { fetch: fixture.fetch },
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
+}
+
+async function signIn(user: typeof users.A | typeof users.B) {
+  const session = client(SUPABASE_KEY);
+  expect((await session.auth.signInWithPassword({ email: user.email, password: PASSWORD })).error).toBeNull();
+  boundary.user.mockResolvedValue(session);
+}
+
+beforeEach(async () => {
+  fixture = createSupabaseFixture();
+  fixture.tables.locations = [locations[0]];
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(T0));
+  vi.stubEnv("CRON_SECRET", CRON_SECRET);
+  boundary.admin.mockImplementation(() => client(ADMIN_KEY));
+  await signIn(users.A);
+});
+
+afterEach(() => vi.useRealTimers());
+
+function request(path: string, method = "GET", body?: object) {
+  return new Request(new URL(path, "http://application.test"), {
+    method,
+    headers: body ? { "content-type": "application/json" } : { "x-cron-secret": CRON_SECRET },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+}
+
+function provider(impl: (url: URL) => Response) {
+  const fetch = vi.fn<typeof globalThis.fetch>(async input => {
+    const url = new URL(String(input));
+    expect(url.hostname).toBe("air-quality-api.open-meteo.com");
+    return impl(url);
+  });
+  vi.stubGlobal("fetch", fetch);
+  return fetch;
+}
+
+function hourly(time = "2026-12-03T02:00") {
+  return { hourly: { time: [time], pm2_5: [19], us_aqi: [62] } };
+}
+
+it("TC-02-01 API covers the required PM2.5 forecast hours 1–6 with additional hours allowed", async () => {
+  const required = [19, 20, 21, 23, 24, 25].map((value, index) => reading(L1, 62, -(index + 1), value));
+  fixture.tables.air_quality_model = [reading(L1, 61, 0, 17), ...required,
+    reading(L1, 65, -7, 32), reading(L2, 66, -1, 40)];
+  const response = await forecast(request("/api/air-quality/forecast?locationId=" + L1));
+  expect(response.status).toBe(200);
+  const { items, data_type } = await response.json();
+  expect(data_type).toBe("modeled");
+  expect(items).toEqual(expect.arrayContaining(required.map(({ valid_at, pm2_5 }) =>
+    expect.objectContaining({ valid_at, pm2_5 }))));
+  expect(items).not.toContainEqual(expect.objectContaining({ pm2_5: 40 }));
+  expect(items).not.toContainEqual(expect.objectContaining({ valid_at: T0 }));
+});
+
+it("TC-03-03 API returns history from the last 24 hours for the selected location", async () => {
+  const newest = reading(L1, 62, 1);
+  const boundary = reading(L1, 57, 24);
+  fixture.tables.air_quality_model = [
+    newest, boundary, reading(L1, 50, 25), reading(L1, 73, -1), reading(L2, 89, 1),
+  ];
+  const response = await history(request("/api/air-quality/history?locationId=" + L1));
+  expect(response.status).toBe(200);
+  const data = await response.json();
+  expect(data.data_type).toBe("modeled");
+  expect(data.items).toEqual([boundary, newest].map(({ valid_at, us_aqi }) =>
+    expect.objectContaining({ valid_at, us_aqi })));
+});
+
+describe("UC-05 saved locations", () => {
+  const path = "/api/me/locations";
+  const aliceSaved = { id: "101", user_id: users.A.id, location_id: L1, created_at: T0 };
+  const aliceSecond = { ...aliceSaved, id: "102", location_id: L2 };
+  const bobSaved = { id: "103", user_id: users.B.id, location_id: L3, created_at: T0 };
+  const context = (id: string) => ({ params: Promise.resolve({ id }) });
+  const add = (location_id: string) => addSavedLocation(request(path, "POST", { location_id }));
+  const edit = (id: string, location_id: string) => editSavedLocation(request(`${path}/${id}`, "PATCH", { location_id }), context(id));
+  const remove = (id: string) => deleteSavedLocation(request(`${path}/${id}`, "DELETE"), context(id));
+
+  async function expectLocations(...ids: string[]) {
+    const response = await getSavedLocations();
+    expect(response.status).toBe(200);
+    const saved = await response.json();
+    expect(saved.map((row: { location_id: string }) => row.location_id).sort()).toEqual(ids.sort());
+    return saved;
+  }
+
+  beforeEach(() => {
+    fixture.tables.locations = structuredClone(locations);
+    fixture.tables.user_locations = structuredClone([aliceSaved, bobSaved]);
+  });
+
+  it("TC-05-01 persists a new saved location under the session owner across sign-ins", async () => {
+    await expectLocations(L1);
+    const response = await addSavedLocation(request(path, "POST", { location_id: L2, user_id: users.B.id }));
+    expect(response.status).toBe(201);
+    const created = await response.json();
+    expect(created).toMatchObject({ id: expect.any(String), location_id: L2, location: { name: "Thủ Đức", is_active: true } });
+    expect(fixture.tables.user_locations).toContainEqual(expect.objectContaining({ id: created.id, user_id: users.A.id, location_id: L2 }));
+    await signIn(users.A);
+    await expectLocations(L1, L2);
+    await signIn(users.B);
+    await expectLocations(L3);
+  });
+
+  it("TC-05-02 replaces then deletes one of Alice's rows, preserving Bob's matching area", async () => {
+    fixture.tables.user_locations.push({ ...aliceSecond });
+    fixture.tables.user_locations[1].location_id = L1;
+    const response = await edit(aliceSaved.id, L3);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ id: aliceSaved.id, location_id: L3, created_at: T0 });
+    await expectLocations(L2, L3);
+    expect((await remove(aliceSaved.id)).status).toBe(204);
+    await signIn(users.A);
+    await expectLocations(L2);
+    await signIn(users.B);
+    await expectLocations(L1);
+  });
+
+  it("TC-05-03 rejects unsupported areas, invalid requests, and duplicate saves", async () => {
+    fixture.tables.user_locations.push({ ...aliceSecond });
+    const missing = "10000000-0000-4000-8000-000000000005";
+    for (const locationId of [L4, missing]) {
+      for (const response of [await add(locationId), await edit(aliceSecond.id, locationId)]) {
+        expect(response.status).toBe(400);
+        expect(await response.json()).toEqual({ error: "Khu vực được chọn không được hỗ trợ." });
+      }
+    }
+    for (const response of [await add(L1), await edit(aliceSecond.id, L1)]) {
+      expect(response.status).toBe(409);
+      expect(await response.json()).toEqual({ error: "Bạn đã lưu khu vực này." });
+    }
+    const malformed = new Request(new URL(path, "http://application.test"), { method: "POST", body: "{" });
+    expect((await addSavedLocation(malformed)).status).toBe(400);
+    expect((await edit("9223372036854775808", L1)).status).toBe(404);
+    await expectLocations(L1, L2);
+  });
+
+  it("TC-05-04 scopes every saved-location operation to the signed-in account", async () => {
+    await signIn(users.B);
+    await expectLocations(L3);
+    for (const response of [await edit(aliceSaved.id, L2), await remove(aliceSaved.id)]) {
+      expect(response.status).toBe(404);
+      expect(await response.json()).toEqual({ error: "Không tìm thấy khu vực đã lưu." });
+    }
+    boundary.user.mockResolvedValue(client(SUPABASE_KEY));
+    const guestResponses = [await getSavedLocations(), await add(L2), await edit(aliceSaved.id, L2), await remove(aliceSaved.id)];
+    expect(guestResponses.map(response => response.status)).toEqual([401, 401, 401, 401]);
+    await signIn(users.A);
+    expect(await expectLocations(L1)).toMatchObject([{ id: aliceSaved.id, location_id: L1 }]);
+  });
+
+  it("TC-05-05 preserves the list when Supabase rejects a write", async () => {
+    const before = await expectLocations(L1);
+    for (const [verb, operation] of [["POST", () => add(L2)], ["PATCH", () => edit(aliceSaved.id, L2)],
+      ["DELETE", () => remove(aliceSaved.id)]] as const) {
+      fixture.failures.set(`${verb} user_locations`, 500);
+      const response = await operation();
+      expect(response.status).toBe(500);
+      expect(await response.json()).toEqual({ error: "Không lưu được thay đổi. Hãy thử lại." });
+      expect(await expectLocations(L1)).toEqual(before);
+    }
+  });
+});
+
+it("TC-08-03 rejects an unrecognized PM2.5 unit at ingestion without overwriting an accepted row", async () => {
+  const previous = { ...reading(L1, 62, 1), valid_at: "2026-12-03T02:00:00Z" };
+  fixture.tables.air_quality_model = [previous];
+  const before = structuredClone(previous);
+  provider(() => Response.json({ ...hourly(), hourly_units: { pm2_5: "unsupported" } }));
+  await sync(request("/api/sync/air-quality-model", "POST"));
+  expect.soft(fixture.tables.air_quality_model).toEqual([before]);
+  expect.soft(fixture.tables.data_sync_log).toContainEqual(expect.objectContaining({ error_message: expect.any(String) }));
+});
+
+it("TC-08-04 retains timestamps and distinguishes the stale boundary after ingestion", async () => {
+  fixture.tables.air_quality_model = [];
+  provider(() => Response.json({ hourly: { time: ["2026-12-03T00:00", "2026-12-02T23:59"],
+    pm2_5: [20, 19], us_aqi: [62, 61] } }));
+  expect((await sync(request("/api/sync/air-quality-model", "POST"))).status).toBe(200);
+  const rows = fixture.tables.air_quality_model;
+  expect(rows.map(row => row.valid_at)).toEqual(["2026-12-03T00:00:00Z", "2026-12-02T23:59:00Z"]);
+  expect(rows.map(row => row.source)).toEqual(["open-meteo", "open-meteo"]);
+  expect(rows.map(row => isOld(String(row.valid_at)))).toEqual([false, true]);
+});
+
+it("TC-08-07 brackets model data with metadata reads and pins the source domain", async () => {
+  fixture.tables.locations = Array.from({ length: 51 }, (_, i) => ({
+    ...locations[0], id: String(i + 1), latitude: 10 + i / 100,
+  }));
+  const requests: string[] = [];
+  provider(url => {
+    if (url.pathname.endsWith("meta.json")) {
+      requests.push("metadata");
+      return Response.json({ last_run_initialisation_time: "2026-12-03T01:00:00Z",
+        last_run_availability_time: "2026-12-03T01:15:00Z", data_end_time: "2026-12-04T00:00:00Z" });
+    }
+    requests.push("forecast:" + url.searchParams.get("domains"));
+    const count = url.searchParams.get("latitude")?.split(",").length ?? 0;
+    return Response.json(count > 1 ? Array.from({ length: count }, () => hourly()) : hourly());
+  });
+  await sync(request("/api/sync/air-quality-model", "POST"));
+  expect(requests).toEqual(["metadata", "forecast:cams_global", "forecast:cams_global", "metadata"]);
+});
+
+it("TC-08-09 retries a temporary upstream 429 and persists one row on recovery", async () => {
+  fixture.tables.air_quality_model = [];
+  const fetch = provider(() => Response.json(hourly()));
+  fetch.mockResolvedValueOnce(Response.json({ reason: "Rate limited" }, { status: 429 }));
+  const response = await sync(request("/api/sync/air-quality-model", "POST"));
+  expect.soft(response.status).toBe(200);
+  expect.soft(fetch).toHaveBeenCalledTimes(2);
+  expect.soft(fixture.tables.air_quality_model).toHaveLength(1);
+});
+
+it("TC-09-02 API preserves location-specific times for history and snapshot", async () => {
+  const historical = await (await history(request("/api/air-quality/history?locationId=" + L1))).json();
+  expect(historical.data_type).toBe("modeled");
+  expect(historical.items.map((row: { valid_at: string }) => row.valid_at)).toEqual([
+    "2026-12-03T01:00:00.000Z", "2026-12-03T02:00:00.000Z",
+  ]);
+  const map = await (await snapshot()).json();
+  expect(map.data_type).toBe("modeled");
+  expect(map.items).toEqual([expect.objectContaining({ location_id: L1, valid_at: "2026-12-03T02:00:00.000Z", us_aqi: 62 })]);
+});
+
+it("TC-11-04 starts the next deduplication day at midnight in Vietnam", async () => {
+  fixture.tables.alert_thresholds = [{ id: "TA1", user_id: users.A.id, location_id: L1,
+    metric: "aqi", threshold_value: 100, is_active: true }];
+  const counts = [];
+  for (const now of ["2026-12-03T16:59:59.000Z", "2026-12-03T17:00:00.000Z", "2026-12-04T00:00:00.000Z"]) {
+    vi.setSystemTime(new Date(now));
+    fixture.tables.air_quality_model = [reading(L1, 101, 1, 20.5, now)];
+    expect((await evaluate(request("/api/jobs/evaluate-alerts", "POST"))).status).toBe(200);
+    counts.push(fixture.tables.notifications.length);
+  }
+  expect(counts).toEqual([1, 2, 2]);
+});
