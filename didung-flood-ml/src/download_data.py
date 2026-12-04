@@ -53,11 +53,10 @@ def file_record(path):
     }
 
 
-def report(source, records):
-    write_json(ROOT / "data" / "manifests" / f"{source}.json", {
-        "pilot": {"start": START.isoformat(), "end": END.isoformat(), "bbox": BBOX},
-        "records": records,
-    })
+def report(source, records, *, scope=None):
+    metadata = ({"pilot": {"start": START.isoformat(), "end": END.isoformat(), "bbox": BBOX}}
+                if scope is None else {"scope": scope})
+    write_json(ROOT / "data" / "manifests" / f"{source}.json", metadata | {"records": records})
     statuses = sorted({row["status"] for row in records})
     print(source, {status: sum(row["status"] == status for row in records)
                    for status in statuses}, flush=True)
