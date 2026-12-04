@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiDung · Khu vực đã lưu</title>
+<style>
+  :root {
+    --cream: #FCECD8;
+    --brown: #6E3511;
+    --olive: #597928;
+    --forest: #486C2F;
+    --crimson: #8B2626;
+    --neu-light: #FFF9F0;
+    --neu-dark: #D9C7AE;
+    --raised: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light);
+    --small: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+    --inset: inset 6px 6px 12px var(--neu-dark), inset -6px -6px 12px var(--neu-light);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 var(--font-sans, system-ui, sans-serif); }
+  h2, p, ul { margin: 0; }
+  .surface { padding: 16px; border-radius: 1.25rem; background: var(--cream); color: var(--brown); }
+  nav { display: flex; gap: 4px; margin-bottom: 24px; overflow-x: auto; }
+  nav a { padding: 12px 14px; border-radius: 12px; color: inherit; text-decoration: none; white-space: nowrap; }
+  nav a:first-child { background: var(--olive); color: var(--cream); font-weight: 700; }
+  .card { padding: 25px; border-radius: 1.25rem; box-shadow: var(--raised); }
+  h2 { margin-bottom: 17px; font-size: 20px; }
+  button, select { border: 0; color: inherit; background: var(--cream); font: inherit; }
+  :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  button:not(:disabled), summary { cursor: pointer; }
+  button:disabled, select:disabled { opacity: .65; }
+  ul { display: grid; gap: 12px; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding: 13px; border: 2px solid var(--brown); border-radius: 14px; }
+  .actions, .editor { display: flex; flex-wrap: wrap; gap: 10px; }
+  .editor { align-items: end; margin-top: 18px; }
+  label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+  select { min-width: 170px; max-width: 100%; padding: 9px 12px; border-radius: 12px; box-shadow: var(--inset); font-size: 15px; font-weight: 400; }
+  .action { padding: 8px 13px; border-radius: 12px; box-shadow: var(--small); font-weight: 700; }
+  .action:not(:disabled):hover { box-shadow: var(--raised); }
+  .action:not(:disabled):active { box-shadow: var(--inset); }
+  .primary { background: var(--olive); color: var(--cream); }
+  .primary:not(:disabled):hover { background: var(--forest); }
+  .link { padding: 2px 0; background: transparent; color: var(--forest); text-decoration: underline; font-weight: 700; }
+  .remove, .error { color: var(--crimson); }
+  .place { display: inline-flex; align-items: center; gap: 8px; padding: 0; font-weight: 700; }
+  .place:hover { text-decoration: underline; }
+  .place[aria-expanded="false"]::after { content: "▾"; }
+  .place[aria-expanded="true"]::after { content: "▴"; }
+  .weather { flex-basis: 100%; padding-top: 4px; }
+  .weather h3 { margin: 0 0 8px; font-size: 15px; }
+  .weather dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px 12px; margin: 0 0 8px; }
+  .weather dd { margin: 0; font-weight: 700; }
+  .row-note, .status { font-size: 13px; }
+  .row-note { display: block; }
+  .feedback { margin-top: 12px; }
+  details { margin-top: 20px; font-size: 14px; }
+  details p + p { margin-top: 8px; }
+  details .card { margin-top: 16px; }
+  @media (max-width: 460px) { .card { padding: 19px; } }
+  @media (prefers-reduced-motion: no-preference) { .action { transition: box-shadow .2s; } }
+</style>
+<div class="surface">
+  <nav aria-label="Điều hướng khu vực riêng">
+    <a href="#">Tổng quan</a><a href="#">Bản đồ</a><a href="#">Ngưỡng của tôi</a><a href="#app-saved-locations">Khu vực đã lưu</a>
+  </nav>
+  <section class="card" id="app-saved-locations" aria-labelledby="saved-title">
+    <h2 id="saved-title">Khu vực đã lưu</h2>
+    <ul>
+      <li>
+        <button class="place" type="button" aria-expanded="true" aria-controls="weather-ben-nghe">Bến Nghé</button>
+        <div class="actions"><button class="link" type="button" aria-label="Sửa Bến Nghé">Sửa</button><button class="link remove" type="button" aria-label="Xóa Bến Nghé">Xóa</button></div>
+        <div class="weather" id="weather-ben-nghe">
+          <h3>Thời tiết tại Bến Nghé</h3>
+          <dl><div><dt>Khả năng mưa</dt><dd>30%</dd></div><div><dt>Độ ẩm</dt><dd>74%</dd></div><div><dt>Gió</dt><dd>9 km/h</dd></div><div><dt>Lượng mưa</dt><dd>0 mm</dd></div></dl>
+          <p class="status">Open-Meteo · Hiệu lực 09:00 04/12/2026 · UTC+7</p>
+        </div>
+      </li>
+      <li>
+        <button class="place" type="button" aria-expanded="false" aria-controls="weather-thu-duc">Thủ Đức</button>
+        <div class="actions"><button class="link" type="button" aria-label="Sửa Thủ Đức">Sửa</button><button class="link remove" type="button" aria-label="Xóa Thủ Đức">Xóa</button></div>
+        <div class="weather" id="weather-thu-duc" hidden><h3>Thời tiết tại Thủ Đức</h3><p class="status">Chưa có dữ liệu thời tiết cho khu vực này.</p></div>
+      </li>
+    </ul>
+    <form class="editor">
+      <label>Khu vực<select><option>Chọn khu vực</option><option>Tân Bình</option></select></label>
+      <button class="action primary" type="button" disabled>Thêm khu vực</button>
+    </form>
+  </section>
+  <details>
+    <summary>Sửa khu vực và lỗi khi lưu</summary>
+    <section class="card" aria-labelledby="edit-title">
+      <h2 id="edit-title">Khu vực đã lưu</h2>
+      <ul>
+        <li><strong>Bến Nghé</strong><div class="actions"><button class="link" type="button" aria-label="Sửa Bến Nghé">Sửa</button><button class="link remove" type="button" aria-label="Xóa Bến Nghé">Xóa</button></div></li>
+        <li><div><strong>Khu vực đã tắt</strong><span class="row-note">Không còn hỗ trợ</span></div><div class="actions"><button class="link" type="button" aria-label="Sửa Khu vực đã tắt">Sửa</button><button class="link remove" type="button" aria-label="Xóa Khu vực đã tắt">Xóa</button></div></li>
+      </ul>
+      <form class="editor">
+        <label>Sửa Bến Nghé<select><option>Bến Nghé</option><option selected>Thủ Đức</option></select></label>
+        <button class="action primary" type="button">Lưu thay đổi</button>
+        <button class="action" type="button">Hủy</button>
+      </form>
+      <p class="status error feedback" role="alert">Không lưu được thay đổi. Hãy thử lại.</p>
+    </section>
+  </details>
+  <details>
+    <summary>Danh sách trống, đang tải và lỗi tải</summary>
+    <section class="card" aria-labelledby="status-title">
+      <h2 id="status-title">Khu vực đã lưu</h2>
+      <p class="status">Bạn chưa lưu khu vực nào.</p>
+      <p class="status">Đang tải khu vực đã lưu…</p>
+      <p class="status error">Không tải được khu vực đã lưu. <button class="link" type="button">Thử lại</button></p>
+    </section>
+  </details>
+  <details>
+    <summary>Đang tải và lỗi tải thời tiết</summary>
+    <div class="card">
+      <p class="status">Đang tải thời tiết…</p>
+      <p class="status error">Không tải được thời tiết. <button class="link" type="button">Thử lại</button></p>
+    </div>
+  </details>
+</div>
+<script>
+  const weatherButtons = document.querySelectorAll('.place');
+  weatherButtons.forEach(button => button.addEventListener('click', () => {
+    const willExpand = button.getAttribute('aria-expanded') !== 'true';
+    weatherButtons.forEach(item => {
+      const expanded = item === button && willExpand;
+      item.setAttribute('aria-expanded', String(expanded));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !expanded;
+    });
+  }));
+</script>
+</html>

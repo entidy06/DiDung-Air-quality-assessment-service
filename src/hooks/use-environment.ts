@@ -15,17 +15,21 @@ export function useAirQuality() {
   const resource = useApiResource<AirReading>(id ? `/api/air-quality/current?locationId=${encodeURIComponent(id)}` : null);
   return { ...resource, locationName: location?.name ?? "Chưa chọn khu vực", air: airPresentation(resource.data?.us_aqi), pm: numberText(resource.data?.pm2_5), time: timeText(resource.data?.valid_at), stale: isOld(resource.data?.valid_at), source: resource.data?.source ?? "Open-Meteo / CAMS" };
 }
-export function useWeather() {
-  const { id } = useSelectedLocation();
-  const weather = useApiResource<WeatherReading>(id ? `/api/weather/current?locationId=${encodeURIComponent(id)}` : null);
-  const advice = useApiResource<Advisory>(id ? `/api/advisories/current?locationId=${encodeURIComponent(id)}` : null);
+export function useWeatherAtLocation(id: string, scope = "public") {
+  const weather = useApiResource<WeatherReading>(id ? `/api/weather/current?locationId=${encodeURIComponent(id)}` : null, scope);
   const tiles = [
     { label: "Khả năng mưa", icon: "☂", value: numberText(weather.data?.precipitation_probability), unit: "%" },
     { label: "Độ ẩm", icon: "♧", value: numberText(weather.data?.relative_humidity), unit: "%" },
     { label: "Gió", icon: "≋", value: numberText(weather.data?.wind_speed), unit: " km/h" },
     { label: "Lượng mưa", icon: "☂", value: numberText(weather.data?.precipitation), unit: " mm" },
   ];
-  return { weather, advice, tiles, time: timeText(weather.data?.valid_at), stale: isOld(weather.data?.valid_at), adviceTime: timeText(advice.data?.valid_at) };
+  return { weather, tiles, time: timeText(weather.data?.valid_at), stale: isOld(weather.data?.valid_at) };
+}
+export function useWeather() {
+  const { id } = useSelectedLocation();
+  const current = useWeatherAtLocation(id);
+  const advice = useApiResource<Advisory>(id ? `/api/advisories/current?locationId=${encodeURIComponent(id)}` : null);
+  return { ...current, advice, adviceTime: timeText(advice.data?.valid_at) };
 }
 export function useAirTrend() {
   const { id } = useSelectedLocation();

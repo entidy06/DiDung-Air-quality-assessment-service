@@ -7,6 +7,7 @@ import { useAccountIdentity, useProfile, useThresholds } from "@/hooks/use-accou
 import { useAirQuality, useAirTrend, useMapSnapshot, useWeather } from "@/hooks/use-environment";
 import { useLocationStore } from "@/stores/location-store";
 import { useMapCanvas } from "@/hooks/use-map-canvas";
+import { SavedLocationsCard } from "./saved-locations-card";
 
 function Status({ status, error, empty = "Chưa có dữ liệu cho khu vực này." }: { status: string; error: string | null; empty?: string }) {
   if (status === "ready") return null;
@@ -89,9 +90,10 @@ export function DashboardExperience() {
   if (auth.loading || !auth.user) return <main id="main-content" className="exp-wrap"><p className="exp-status">Đang kiểm tra phiên đăng nhập…</p></main>;
   const name = profile.resource.data?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "Tài khoản";
   return <main id="main-content" className="exp-app-shell">
-    <aside className="exp-sidebar"><Link className="exp-brand" href="/app">DiDung</Link><nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-thresholds">Ngưỡng của tôi</a></nav><div className="exp-sidebar-bottom"><span>{name}</span><button type="button" onClick={() => void profile.signOut()} disabled={profile.signingOut}>{profile.signingOut ? "Đang đăng xuất…" : "Đăng xuất"}</button>{profile.signOutError && <p role="alert">{profile.signOutError}</p>}</div></aside>
+    <aside className="exp-sidebar"><Link className="exp-brand" href="/app">DiDung</Link><nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-thresholds">Ngưỡng của tôi</a><a href="#app-saved-locations">Khu vực đã lưu</a></nav><div className="exp-sidebar-bottom"><span>{name}</span><button type="button" onClick={() => void profile.signOut()} disabled={profile.signingOut}>{profile.signingOut ? "Đang đăng xuất…" : "Đăng xuất"}</button>{profile.signOutError && <p role="alert">{profile.signOutError}</p>}</div></aside>
     <div className="exp-app-content"><div className="exp-app-top"><div><h1>Điều kiện hôm nay</h1><p>{location ? `Dữ liệu để tham khảo tại ${location.name}` : "Dữ liệu để tham khảo trước khi ra ngoài"}</p></div><LocationSelect /></div>
       <div className="exp-app-grid"><AirCard /><WeatherCard /><TrendCard /><AdviceCard /><MapCard /><ThresholdCard scope={auth.scope} /></div>
+      <SavedLocationsCard key={auth.scope} scope={auth.scope} />
       <p className="exp-app-footer">AQI và thời tiết là dữ liệu mô hình, không phải số đo tại địa chỉ cụ thể. Hãy kiểm tra nguồn và thời điểm hiệu lực trước khi quyết định.</p>
     </div>
   </main>;
