@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useLocationStore } from "@/stores/location-store";
 import { useApiResource } from "./use-api-resource";
 import { airPresentation, chartPresentation, isOld, numberText, timeText } from "@/lib/api/presentation";
-import type { AirReading, WeatherReading, Advisory, Series, Snapshot } from "@/lib/api/types";
+import type { AirReading, WeatherReading, Advisory, Metric, Series, Snapshot } from "@/lib/api/types";
 
 export function useSelectedLocation() {
   const id = useLocationStore(state => state.selectedId);
@@ -34,8 +34,12 @@ export function useWeather() {
 export function useAirTrend() {
   const { id } = useSelectedLocation();
   const [period, setPeriod] = useState<"history" | "forecast">("forecast");
+  const [metric, setMetric] = useState<Metric>("aqi");
   const resource = useApiResource<Series>(id ? `/api/air-quality/${period}?locationId=${encodeURIComponent(id)}` : null);
-  return { ...resource, period, setPeriod, chart: chartPresentation(resource.data?.items ?? [], period) };
+  return {
+    ...resource, period, setPeriod, metric, setMetric,
+    chart: chartPresentation(resource.data?.items ?? [], period, metric, resource.data?.fetched_at, resource.data?.issue_time),
+  };
 }
 export function useMapSnapshot() {
   const resource = useApiResource<Snapshot>("/api/map/snapshot");

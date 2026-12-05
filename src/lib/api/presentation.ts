@@ -1,5 +1,5 @@
 import { aqiToLevel, AIR_QUALITY_LEVEL_LABEL } from "@/lib/air-quality";
-import type { Numeric, Reading } from "./types";
+import type { Metric, Numeric, Reading } from "./types";
 
 export function numeric(value: Numeric | undefined): number | null {
   if (value === null || value === undefined || value === "") return null;
@@ -23,10 +23,14 @@ export function airPresentation(value: Numeric | undefined) {
 export function isOld(value: string | null | undefined) {
   return !!value && Number.isFinite(Date.parse(value)) && Date.now() - Date.parse(value) > 3 * 60 * 60 * 1000;
 }
-export function chartPresentation(items: Reading[], period: "history" | "forecast") {
+export function chartPresentation(items: Reading[], period: "history" | "forecast", metric: Metric = "aqi", fetchedAt?: string | null, issueTime?: string | null) {
   const sorted = items.filter(item => Number.isFinite(Date.parse(item.valid_at))).toSorted((a, b) => Date.parse(a.valid_at) - Date.parse(b.valid_at));
-  const values = sorted.map(item => numeric(item.us_aqi));
-  const max = Math.max(50, Math.ceil(Math.max(...values.filter((v): v is number => v !== null), 0) / 50) * 50);
+  const field = metric === "pm25" ? "pm2_5" : "us_aqi";
+  const metricLabel = metric === "pm25" ? "PM2.5" : "US AQI";
+  const unit = metric === "pm25" ? " µg/m³" : "";
+  const step = metric === "pm25" ? 25 : 50;
+  const values = sorted.map(item => numeric(item[field]));
+  const max = Math.max(step, Math.ceil(Math.max(...values.filter((v): v is number => v !== null), 0) / step) * step);
   const first = sorted[0] ? Date.parse(sorted[0].valid_at) : 0;
   const duration = sorted.length > 1 ? Date.parse(sorted.at(-1)!.valid_at) - first : 1;
   let continuing = false;
@@ -45,5 +49,15 @@ export function chartPresentation(items: Reading[], period: "history" | "forecas
     x: 45 + (duration > 0 ? (Date.parse(item.valid_at) - first) / duration : 0) * 530,
     text: new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(item.valid_at)),
   }));
-  return { path, points, labels, max, middle: max / 2, count: points.length, dash: period === "forecast" ? "8 7" : "none", title: period === "forecast" ? "DỰ BÁO" : "LỊCH SỬ", description: `${period === "forecast" ? "Dự báo" : "Lịch sử"} US AQI, ${points.length} mốc có dữ liệu. Thời gian UTC+7.`, caption: sorted.length ? `Từ ${timeText(sorted[0].valid_at)} đến ${timeText(sorted.at(-1)!.valid_at)}. Dữ liệu mô hình, không phải số đo tại địa chỉ.` : "Chưa có dữ liệu." };
+  return {
+    path, points, labels, max, middle: max / 2, count: points.length,
+    dash: period === "forecast" ? "8 7" : "none",
+    title: period === "forecast" ? "DỰ BÁO" : "LỊCH SỬ",
+    metricLabel, unit,
+    issueTimeText: issueTime ? `Phát hành lúc ${timeText(issueTime)}` : null,
+    description: `${period === "forecast" ? "Dự báo" : "Lịch sử"} ${metricLabel}, ${points.length} mốc có dữ liệu. Thời gian UTC+7.`,
+    caption: sorted.length
+      ? `Từ ${timeText(sorted[0].valid_at)} đến ${timeText(sorted.at(-1)!.valid_at)} (thời điểm hiệu lực)${fetchedAt ? ` · Tải lúc ${timeText(fetchedAt)}` : ""}. Dữ liệu mô hình, không phải số đo tại địa chỉ.`
+      : "Chưa có dữ liệu.",
+  };
 }
