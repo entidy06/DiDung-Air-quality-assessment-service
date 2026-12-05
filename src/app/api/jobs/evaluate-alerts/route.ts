@@ -16,7 +16,14 @@ export async function POST(request: Request) {
   const supabase = createAdminClient();
   const startedAt = new Date().toISOString();
   const now = new Date();
-  const todayKey = now.toISOString().slice(0, 10);
+  // D-08: tối đa 1 thông báo/ngưỡng/ngày theo ngày lịch Asia/Ho_Chi_Minh (UTC+7), không phải
+  // ngày UTC — nếu không, ranh giới ngày lệch 7 giờ so với người dùng VN.
+  const todayKey = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
   const windowStart = new Date(now.getTime() - 3 * 60 * 60 * 1000).toISOString();
 
   let recordsSynced = 0;
