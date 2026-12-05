@@ -19,7 +19,7 @@ export async function GET(request: Request) {
 
   const { data, error } = await supabase
     .from("air_quality_model")
-    .select("valid_at, pm2_5, european_aqi, us_aqi")
+    .select("valid_at, pm2_5, european_aqi, us_aqi, fetched_at")
     .eq("location_id", locationId)
     .gt("valid_at", now.toISOString())
     .lte("valid_at", to)
@@ -28,5 +28,15 @@ export async function GET(request: Request) {
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
-  return NextResponse.json({ data_type: "modeled", items: data });
+  // thời điểm tải (fetched_at, khi ta đồng bộ) tách riêng khỏi thời điểm hiệu lực (valid_at,
+  // giờ dự báo) — lấy mốc tải gần nhất của cả lô làm đại diện cho UI (UC-09).
+  const fetchedAt = (data ?? []).reduce<string | null>(
+    (latest, row) => (!latest || row.fetched_at > latest ? row.fetched_at : latest),
+    null,
+  );
+  const items = (data ?? []).map(({ valid_at, pm2_5, european_aqi, us_aqi }) => ({ valid_at, pm2_5, european_aqi, us_aqi }));
+  // issue_time (thời điểm model CAMS global chạy, khác fetched_at) chưa có cột lưu trong
+  // air_quality_model — cần spec riêng (AGENTS.md §4) để thêm cột lưu last_run_initialisation_time
+  // lúc sync; để null cho tới khi có cột đó, UI ẩn dòng "Phát hành" khi null.
+  return NextResponse.json({ data_type: "modeled", items, fetched_at: fetchedAt, issue_time: null });
 }
