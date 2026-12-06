@@ -29,7 +29,7 @@ export function useWeather() {
   const { id } = useSelectedLocation();
   const current = useWeatherAtLocation(id);
   const advice = useApiResource<Advisory>(id ? `/api/advisories/current?locationId=${encodeURIComponent(id)}` : null);
-  return { ...current, advice, adviceTime: timeText(advice.data?.valid_at) };
+  return { ...current, advice, adviceTime: timeText(advice.data?.valid_at), adviceStale: isOld(advice.data?.valid_at) };
 }
 export function useAirTrend() {
   const { id } = useSelectedLocation();

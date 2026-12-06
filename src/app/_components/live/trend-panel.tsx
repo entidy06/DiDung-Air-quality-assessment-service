@@ -33,6 +33,7 @@ export function LiveTrendPanel() {
           <text x="20" y="170">0</text>{vm.chart.labels.map((label, index) => <text key={index} x={label.x} y="213" textAnchor="middle">{label.text}</text>)}</g>
         <path d={vm.chart.path} fill="none" stroke="var(--olive)" strokeWidth="4" strokeDasharray={vm.chart.dash} />{vm.chart.points.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r="3" fill="var(--olive)" />)}</svg>
       <p className="data-note">{vm.chart.caption}</p>
+      {vm.chart.issueTimeText && <p className="data-note">{vm.chart.issueTimeText}</p>}
     </>}<div className="live-actions">
       <button className="button small" type="button" onClick={vm.reload} disabled={vm.status === "loading"}>Làm mới</button>
     </div>

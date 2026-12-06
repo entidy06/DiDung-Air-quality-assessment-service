@@ -12,7 +12,7 @@ import { SavedLocationsCard } from "./saved-locations-card";
 function Status({ status, error, empty = "Chưa có dữ liệu cho khu vực này.", reload }: { status: string; error: string | null; empty?: string; reload?: () => void }) {
   if (status === "ready") return null;
   const message = status === "loading" || status === "idle" ? "Đang tải dữ liệu…" : status === "empty" ? empty : status === "unauthorized" ? "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại." : error ?? "Không tải được dữ liệu.";
-  return <p className={`exp-status${status === "error" || status === "unauthorized" ? " exp-error" : ""}`} role={status === "error" || status === "unauthorized" ? "alert" : "status"}>{message}{status === "error" && reload && <button type="button" onClick={reload}>Thử lại</button>}</p>;
+  return <p className={`exp-status${status === "error" || status === "unauthorized" ? " exp-error" : ""}`} role={status === "error" || status === "unauthorized" ? "alert" : "status"}>{message}{status === "error" && reload && <>{" "}<button type="button" onClick={reload}>Thử lại</button></>}</p>;
 }
 
 function LocationSelect() {
@@ -47,11 +47,14 @@ function WeatherCard() {
 function TrendCard() {
   const vm = useAirTrend();
   const id = useId();
+  const emptyText = vm.metric === "aqi" ? "Chưa có mốc AQI trong khoảng thời gian này." : "Chưa có mốc PM2.5 trong khoảng thời gian này.";
   return <section className="exp-card exp-raised exp-trend-card" aria-labelledby="exp-trend-title"><h2 id="exp-trend-title">AQI theo giờ</h2>
-    <div className="exp-segmented" role="group" aria-label="Khoảng thời gian"><button type="button" aria-pressed={vm.period === "history"} onClick={() => vm.setPeriod("history")}>Lịch sử</button><button type="button" aria-pressed={vm.period === "forecast"} onClick={() => vm.setPeriod("forecast")}>Dự báo</button></div>
-    <div className="exp-segmented" role="group" aria-label="Chỉ số"><button type="button" aria-pressed={vm.metric === "aqi"} onClick={() => vm.setMetric("aqi")}>US AQI</button><button type="button" aria-pressed={vm.metric === "pm25"} onClick={() => vm.setMetric("pm25")}>PM2.5</button></div>
-    <Status status={vm.status} error={vm.error} empty="Chưa có mốc trong khoảng thời gian này." reload={vm.reload} />
-    {vm.status === "ready" && (vm.chart.count ? <><svg className="exp-live-chart" viewBox="0 0 600 230" role="img" aria-labelledby={`${id}-title ${id}-desc`}><title id={`${id}-title`}>Xu hướng {vm.chart.metricLabel}</title><desc id={`${id}-desc`}>{vm.chart.description}</desc><path d="M45 35H580M45 100H580M45 165H580" fill="none" stroke="var(--sage)" /><path d={vm.chart.path} fill="none" stroke={vm.period === "forecast" ? "var(--orange)" : "var(--olive)"} strokeWidth="4" strokeDasharray={vm.chart.dash} strokeLinecap="round" />{vm.chart.labels.map((label, index) => <text key={index} x={label.x} y="215" textAnchor="middle" fill="var(--brown)" fontSize="12">{label.text}</text>)}</svg><p className="exp-data-label">{vm.chart.caption}</p>{vm.chart.issueTimeText && <p className="exp-data-label">{vm.chart.issueTimeText}</p>}</> : <p className="exp-status">Chưa có mốc AQI trong khoảng thời gian này.</p>)}
+    <div className="exp-trend-controls">
+      <div className="exp-segmented" role="group" aria-label="Khoảng thời gian"><button type="button" aria-pressed={vm.period === "history"} onClick={() => vm.setPeriod("history")}>Lịch sử</button><button type="button" aria-pressed={vm.period === "forecast"} onClick={() => vm.setPeriod("forecast")}>Dự báo</button></div>
+      <div className="exp-segmented" role="group" aria-label="Chỉ số"><button type="button" aria-pressed={vm.metric === "aqi"} onClick={() => vm.setMetric("aqi")}>US AQI</button><button type="button" aria-pressed={vm.metric === "pm25"} onClick={() => vm.setMetric("pm25")}>PM2.5</button></div>
+    </div>
+    <Status status={vm.status} error={vm.error} empty={emptyText} reload={vm.reload} />
+    {vm.status === "ready" && (vm.chart.count ? <><svg className="exp-live-chart" viewBox="0 0 600 230" role="img" aria-labelledby={`${id}-title ${id}-desc`}><title id={`${id}-title`}>Xu hướng {vm.chart.metricLabel}</title><desc id={`${id}-desc`}>{vm.chart.description}</desc><path d="M45 35H580M45 100H580M45 165H580" fill="none" stroke="var(--sage)" /><path d={vm.chart.path} fill="none" stroke={vm.period === "forecast" ? "var(--orange)" : "var(--olive)"} strokeWidth="4" strokeDasharray={vm.chart.dash} strokeLinecap="round" />{vm.chart.labels.map((label, index) => <text key={index} x={label.x} y="215" textAnchor="middle" fill="var(--brown)" fontSize="12">{label.text}</text>)}</svg><p className="exp-data-label">{vm.chart.caption}</p>{vm.chart.issueTimeText && <p className="exp-data-label exp-issue-time">{vm.chart.issueTimeText}</p>}</> : <p className="exp-status">{emptyText}</p>)}
   </section>;
 }
 
@@ -59,7 +62,7 @@ function AdviceCard() {
   const vm = useWeather();
   return <section className="exp-card exp-raised" aria-labelledby="exp-advice-title"><h2 id="exp-advice-title">Lời gợi ý</h2><Status status={vm.advice.status} error={vm.advice.error} empty="Chưa có lời gợi ý cho khu vực này." reload={vm.advice.reload} />
     {vm.advice.status === "ready" && vm.advice.data && <div className="exp-advice"><h3>{vm.advice.data.summary}</h3><p>{vm.advice.data.action}</p>{vm.advice.data.note && <p>{vm.advice.data.note}</p>}</div>}
-    <p className="exp-data-label">{vm.advice.data ? `Hiệu lực ${vm.adviceTime} · AI: ${vm.advice.data.model}. ` : ""}Gợi ý tổng quát, không thay thế tư vấn y tế.</p>
+    <p className="exp-data-label">{vm.advice.data ? `Hiệu lực ${vm.adviceTime}${vm.adviceStale ? " · Dữ liệu cũ" : ""} · AI: ${vm.advice.data.model}. ` : ""}Gợi ý tổng quát, không thay thế tư vấn y tế.</p>
   </section>;
 }
 
@@ -77,17 +80,20 @@ function ThresholdCard({ scope }: { scope: string }) {
   const vm = useThresholds(scope);
   return <section className="exp-card exp-raised" id="app-thresholds" aria-labelledby="exp-threshold-title"><h2 id="exp-threshold-title">Ngưỡng của tôi</h2><Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa lưu ngưỡng nào." reload={vm.resource.reload} />
     {vm.resource.status === "ready" && (!vm.items.length ? <p className="exp-status">Bạn chưa lưu ngưỡng nào.</p> : <ul className="exp-threshold-list">{vm.items.map(item => <li key={item.id}><div><strong>{item.metricLabel}</strong><span>{item.locationName} · {item.is_active ? "Đang bật" : "Đang tắt"}</span></div><b>{item.value}</b><button type="button" onClick={() => vm.edit(item)}>Sửa</button><button type="button" onClick={() => void vm.toggle(item)} disabled={vm.mutation.pending}>{item.is_active ? "Tắt" : "Bật"}</button><button type="button" onClick={() => void vm.remove(item)} disabled={vm.mutation.pending}>Xóa</button></li>)}</ul>)}
-    <form className="exp-threshold-form" onSubmit={event => { event.preventDefault(); void vm.save(); }}><label>Chỉ số<select value={vm.metric} onChange={event => vm.setMetric(event.target.value as "aqi" | "pm25")} disabled={!!vm.editing || vm.mutation.pending}><option value="aqi">US AQI</option><option value="pm25">PM2.5 (µg/m³)</option></select></label><label>Ngưỡng<input type="number" min={vm.metric === "aqi" ? 1 : 0.1} step={vm.metric === "aqi" ? 1 : 0.1} value={vm.value} onChange={event => vm.setValue(event.target.value)} disabled={vm.mutation.pending} required /></label><button className="exp-button exp-orange" type="submit" disabled={!vm.canSave || vm.mutation.pending}>{vm.editing ? "Lưu thay đổi" : "Thêm ngưỡng"}</button>{vm.editing && <button className="exp-button" type="button" onClick={vm.cancel}>Hủy</button>}</form>
+    <form className="exp-threshold-form" onSubmit={event => { event.preventDefault(); void vm.save(); }}><label>Chỉ số<select value={vm.metric} onChange={event => vm.setMetric(event.target.value as "aqi" | "pm25")} disabled={!!vm.editing || vm.mutation.pending}><option value="aqi">US AQI</option><option value="pm25">PM2.5 (µg/m³)</option></select></label><label>Ngưỡng<input type="number" min={vm.metric === "aqi" ? 1 : 0.1} max={3000} step={vm.metric === "aqi" ? 1 : 0.1} value={vm.value} onChange={event => vm.setValue(event.target.value)} disabled={vm.mutation.pending} required /></label><button className="exp-button exp-primary" type="submit" disabled={!vm.canSave || vm.mutation.pending}>{vm.editing ? "Lưu thay đổi" : "Thêm ngưỡng"}</button>{vm.editing && <button className="exp-button" type="button" onClick={vm.cancel}>Hủy</button>}</form>
     {(vm.validation || vm.mutation.error) && <p className="exp-status exp-error" role="alert">{vm.validation || vm.mutation.error}</p>}{vm.mutation.message && <p className="exp-status" role="status">{vm.mutation.message}</p>}
   </section>;
 }
 
 function NotificationsCard({ scope }: { scope: string }) {
   const vm = useNotifications(scope);
-  return <section className="exp-card exp-raised" id="app-notifications" aria-labelledby="exp-notifications-title">
-    <h2 id="exp-notifications-title">Thông báo của bạn ({vm.unread} chưa đọc)</h2>
-    <Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa có thông báo." reload={vm.resource.reload} />
-    {vm.resource.status === "ready" && (!vm.items.length ? <p className="exp-status">Bạn chưa có thông báo.</p> : <ul className="exp-threshold-list">{vm.items.map(notice => <li key={notice.id}><div><strong>{notice.title}</strong><span>{notice.body} · {notice.time} · {notice.is_read ? "Đã đọc" : "Chưa đọc"}</span></div>{!notice.is_read && <button type="button" onClick={() => void vm.markRead(notice.id)} disabled={vm.mutation.pending}>Đánh dấu đã đọc</button>}</li>)}</ul>)}
+  return <section className="exp-card exp-raised exp-notifications-card" id="app-notifications" aria-labelledby="exp-notifications-title">
+    <h2 id="exp-notifications-title">Thông báo của bạn</h2>
+    <Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa có thông báo nào." reload={vm.resource.reload} />
+    {vm.resource.status === "ready" && <>
+      <p className="exp-notifications-summary">{vm.unread} chưa đọc</p>
+      {!vm.items.length ? <p className="exp-status">Bạn chưa có thông báo nào.</p> : <ul className="exp-threshold-list">{vm.items.map(notice => <li key={notice.id}><div><strong>{notice.title}</strong><span>{notice.body} · {notice.time}</span></div>{notice.is_read ? <span>Đã đọc</span> : <><span className="exp-notice-badge">Chưa đọc</span><button type="button" onClick={() => void vm.markRead(notice.id)} disabled={vm.mutation.pending}>Đánh dấu đã đọc</button></>}</li>)}</ul>}
+    </>}
     {vm.mutation.error && <p className="exp-status exp-error" role="alert">{vm.mutation.error}</p>}{vm.mutation.message && <p className="exp-status" role="status">{vm.mutation.message}</p>}
   </section>;
 }
@@ -101,11 +107,11 @@ export function DashboardExperience() {
   if (auth.loading || !auth.user) return <main id="main-content" className="exp-wrap"><p className="exp-status">Đang kiểm tra phiên đăng nhập…</p></main>;
   const name = profile.resource.data?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "Tài khoản";
   return <main id="main-content" className="exp-app-shell">
-    <aside className="exp-sidebar"><Link className="exp-brand" href="/app">DiDung</Link><nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-saved-locations">Khu vực đã lưu</a><a href="#app-thresholds">Ngưỡng của tôi</a><a href="#app-notifications">Thông báo</a></nav><div className="exp-sidebar-bottom"><span>{name}</span><button type="button" onClick={() => void profile.signOut()} disabled={profile.signingOut}>{profile.signingOut ? "Đang đăng xuất…" : "Đăng xuất"}</button>{profile.signOutError && <p role="alert">{profile.signOutError}</p>}</div></aside>
+    <aside className="exp-sidebar"><Link className="exp-brand" href="/app">DiDung</Link><nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-thresholds">Ngưỡng của tôi</a><a href="#app-saved-locations">Khu vực đã lưu</a><a href="#app-notifications">Thông báo</a></nav><div className="exp-sidebar-bottom"><span>{name}</span><button type="button" onClick={() => void profile.signOut()} disabled={profile.signingOut}>{profile.signingOut ? "Đang đăng xuất…" : "Đăng xuất"}</button>{profile.signOutError && <p role="alert">{profile.signOutError}</p>}</div></aside>
     <div className="exp-app-content"><div className="exp-app-top"><div><h1>Điều kiện hôm nay</h1><p>{location ? `Dữ liệu để tham khảo tại ${location.name}` : "Dữ liệu để tham khảo trước khi ra ngoài"}</p></div><LocationSelect /></div>
       <div className="exp-app-grid"><AirCard /><WeatherCard /><TrendCard /><AdviceCard /><MapCard /><ThresholdCard scope={auth.scope} /></div>
       <SavedLocationsCard key={auth.scope} scope={auth.scope} />
-      <NotificationsCard scope={auth.scope} />
+      <NotificationsCard key={`notifications-${auth.scope}`} scope={auth.scope} />
       <p className="exp-app-footer">AQI và thời tiết là dữ liệu mô hình, không phải số đo tại địa chỉ cụ thể. Hãy kiểm tra nguồn và thời điểm hiệu lực trước khi quyết định.</p>
     </div>
   </main>;

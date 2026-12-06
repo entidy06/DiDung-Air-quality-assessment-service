@@ -23,11 +23,17 @@ export function airPresentation(value: Numeric | undefined) {
 export function isOld(value: string | null | undefined) {
   return !!value && Number.isFinite(Date.parse(value)) && Date.now() - Date.parse(value) > 3 * 60 * 60 * 1000;
 }
-export function chartPresentation(items: Reading[], period: "history" | "forecast", metric: Metric = "aqi", fetchedAt?: string | null, issueTime?: string | null) {
+export function chartPresentation(
+  items: Reading[],
+  period: "history" | "forecast",
+  metric: Metric = "aqi",
+  fetchedAt?: string | null,
+  issueTime?: string | null,
+) {
   const sorted = items.filter(item => Number.isFinite(Date.parse(item.valid_at))).toSorted((a, b) => Date.parse(a.valid_at) - Date.parse(b.valid_at));
   const field = metric === "pm25" ? "pm2_5" : "us_aqi";
   const metricLabel = metric === "pm25" ? "PM2.5" : "US AQI";
-  const unit = metric === "pm25" ? " µg/m³" : "";
+  const unit = metric === "pm25" ? "µg/m³" : "";
   const step = metric === "pm25" ? 25 : 50;
   const values = sorted.map(item => numeric(item[field]));
   const max = Math.max(step, Math.ceil(Math.max(...values.filter((v): v is number => v !== null), 0) / step) * step);
@@ -49,15 +55,18 @@ export function chartPresentation(items: Reading[], period: "history" | "forecas
     x: 45 + (duration > 0 ? (Date.parse(item.valid_at) - first) / duration : 0) * 530,
     text: new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(item.valid_at)),
   }));
+  const hasValidIssueTime = !!issueTime && Number.isFinite(Date.parse(issueTime));
+  const issueTimeText = period === "forecast"
+    ? (hasValidIssueTime ? `Phát hành lúc ${timeText(issueTime)}` : "Thời điểm phát hành không khả dụng.")
+    : null;
   return {
     path, points, labels, max, middle: max / 2, count: points.length,
     dash: period === "forecast" ? "8 7" : "none",
     title: period === "forecast" ? "DỰ BÁO" : "LỊCH SỬ",
-    metricLabel, unit,
-    issueTimeText: issueTime ? `Phát hành lúc ${timeText(issueTime)}` : null,
+    metricLabel, unit, issueTimeText,
     description: `${period === "forecast" ? "Dự báo" : "Lịch sử"} ${metricLabel}, ${points.length} mốc có dữ liệu. Thời gian UTC+7.`,
     caption: sorted.length
-      ? `Từ ${timeText(sorted[0].valid_at)} đến ${timeText(sorted.at(-1)!.valid_at)} (thời điểm hiệu lực)${fetchedAt ? ` · Tải lúc ${timeText(fetchedAt)}` : ""}. Dữ liệu mô hình, không phải số đo tại địa chỉ.`
+      ? `${metricLabel}${unit ? ` (${unit})` : ""} · Từ ${timeText(sorted[0].valid_at)} đến ${timeText(sorted.at(-1)!.valid_at)}${fetchedAt && Number.isFinite(Date.parse(fetchedAt)) ? ` · Tải lúc ${timeText(fetchedAt)}` : ""}. Dữ liệu mô hình, không phải số đo tại địa chỉ.`
       : "Chưa có dữ liệu.",
   };
 }
