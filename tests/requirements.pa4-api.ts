@@ -63,7 +63,10 @@ function provider(impl: (url: URL) => Response) {
 }
 
 function hourly(time = "2026-12-03T02:00") {
-  return { hourly: { time: [time], pm2_5: [19], us_aqi: [62] } };
+  return {
+    hourly_units: { pm2_5: "μg/m³" },
+    hourly: { time: [time], pm2_5: [19], european_aqi: [29], us_aqi: [62] },
+  };
 }
 
 it("TC-02-01 API covers the required PM2.5 forecast hours 1–6 with additional hours allowed", async () => {
@@ -202,8 +205,8 @@ it("TC-08-03 rejects an unrecognized PM2.5 unit at ingestion without overwriting
 
 it("TC-08-04 retains timestamps and distinguishes the stale boundary after ingestion", async () => {
   fixture.tables.air_quality_model = [];
-  provider(() => Response.json({ hourly: { time: ["2026-12-03T00:00", "2026-12-02T23:59"],
-    pm2_5: [20, 19], us_aqi: [62, 61] } }));
+  provider(() => Response.json({ ...hourly(), hourly: { time: ["2026-12-03T00:00", "2026-12-02T23:59"],
+    pm2_5: [20, 19], european_aqi: [30, 29], us_aqi: [62, 61] } }));
   expect((await sync(request("/api/sync/air-quality-model", "POST"))).status).toBe(200);
   const rows = fixture.tables.air_quality_model;
   expect(rows.map(row => row.valid_at)).toEqual(["2026-12-03T00:00:00Z", "2026-12-02T23:59:00Z"]);
@@ -216,27 +219,47 @@ it("TC-08-07 brackets model data with metadata reads and pins the source domain"
     ...locations[0], id: String(i + 1), latitude: 10 + i / 100,
   }));
   const requests: string[] = [];
+  const metaPayload = {
+    last_run_initialisation_time: Math.floor(Date.parse("2026-12-03T01:00:00Z") / 1_000),
+    last_run_availability_time: Math.floor(Date.parse("2026-12-03T01:15:00Z") / 1_000),
+    data_end_time: Math.floor(Date.parse("2026-12-04T00:00:00Z") / 1_000),
+  };
   provider(url => {
     if (url.pathname.endsWith("meta.json")) {
       requests.push("metadata");
-      return Response.json({ last_run_initialisation_time: "2026-12-03T01:00:00Z",
-        last_run_availability_time: "2026-12-03T01:15:00Z", data_end_time: "2026-12-04T00:00:00Z" });
+      return Response.json(metaPayload);
     }
     requests.push("forecast:" + url.searchParams.get("domains"));
     const count = url.searchParams.get("latitude")?.split(",").length ?? 0;
-    return Response.json(count > 1 ? Array.from({ length: count }, () => hourly()) : hourly());
+    return Response.json(count > 1 ? Array.from({ length: count }, () => hourly("2026-12-03T04:00")) : hourly("2026-12-03T04:00"));
   });
   await sync(request("/api/sync/air-quality-model", "POST"));
   expect(requests).toEqual(["metadata", "forecast:cams_global", "forecast:cams_global", "metadata"]);
+  expect(fixture.tables.forecasts.length).toBe(51);
+  expect(fixture.tables.forecasts[0]).toMatchObject({
+    generated_at: "2026-12-03T01:00:00.000Z",
+    target_time: "2026-12-03T04:00:00Z",
+  });
 });
 
 it("TC-08-09 retries a temporary upstream 429 and persists one row on recovery", async () => {
   fixture.tables.air_quality_model = [];
-  const fetch = provider(() => Response.json(hourly()));
-  fetch.mockResolvedValueOnce(Response.json({ reason: "Rate limited" }, { status: 429 }));
+  let airQualityRequests = 0;
+  provider(url => {
+    if (url.pathname.endsWith("meta.json")) {
+      return Response.json({
+        last_run_initialisation_time: Math.floor(Date.parse("2026-12-03T01:00:00Z") / 1_000),
+        last_run_availability_time: Math.floor(Date.parse("2026-12-03T01:15:00Z") / 1_000),
+        data_end_time: Math.floor(Date.parse("2026-12-04T00:00:00Z") / 1_000),
+      });
+    }
+    airQualityRequests++;
+    if (airQualityRequests === 1) return Response.json({ reason: "Rate limited" }, { status: 429 });
+    return Response.json(hourly());
+  });
   const response = await sync(request("/api/sync/air-quality-model", "POST"));
   expect.soft(response.status).toBe(200);
-  expect.soft(fetch).toHaveBeenCalledTimes(2);
+  expect.soft(airQualityRequests).toBe(2);
   expect.soft(fixture.tables.air_quality_model).toHaveLength(1);
 });
 

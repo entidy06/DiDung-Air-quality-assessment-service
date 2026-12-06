@@ -264,40 +264,59 @@ describe("Account API workflows", () => {
   });
 });
 
+const camsMeta = {
+  last_run_initialisation_time: Math.floor(Date.parse("2026-12-03T01:00:00Z") / 1_000),
+  last_run_availability_time: Math.floor(Date.parse("2026-12-03T01:15:00Z") / 1_000),
+  data_end_time: Math.floor(Date.parse("2026-12-04T00:00:00Z") / 1_000),
+};
+
 function provider(payload: object, status = 200) {
+  let current = payload;
+  let currentStatus = status;
   const fetch = vi.fn<typeof globalThis.fetch>(async input => {
     const url = new URL(String(input));
     if (!["api.open-meteo.com", "air-quality-api.open-meteo.com"].includes(url.hostname)) {
       throw new Error("Unexpected outbound request: " + url.hostname);
     }
-    return Response.json(payload, { status });
+    if (url.pathname.endsWith("meta.json") && currentStatus === 200) {
+      return Response.json(camsMeta);
+    }
+    return Response.json(current, { status: currentStatus });
   });
   vi.stubGlobal("fetch", fetch);
-  return fetch;
+  return Object.assign(fetch, {
+    setPayload(nextPayload: object, nextStatus = 200) {
+      current = nextPayload;
+      currentStatus = nextStatus;
+    },
+  });
 }
 
 const hourlyTime = ["2026-12-03T02:00"];
-const hourlyAir = { hourly: { time: hourlyTime, pm2_5: [23.4], us_aqi: [77], european_aqi: [29] } };
+const hourlyAir = {
+  hourly_units: { pm2_5: "μg/m³" },
+  hourly: { time: hourlyTime, pm2_5: [23.4], us_aqi: [77], european_aqi: [29] },
+};
 
 describe("Scheduled ingestion and threshold evaluation", () => {
   it("TC-08-01 / TC-08-02 persists modeled AQ and weather, and merges repeated readings by key", async () => {
     db.tables.locations = locations.slice(0, 2);
     db.tables.air_quality_model = [];
-    const fetch = provider([hourlyAir, { hourly: { ...hourlyAir.hourly, pm2_5: [44], us_aqi: [122] } }]);
+    const fetch = provider([hourlyAir, { ...hourlyAir, hourly: { ...hourlyAir.hourly, pm2_5: [44], us_aqi: [122] } }]);
     expect((await syncAir(job(CRON_SECRET))).status).toBe(200);
     expect(db.tables.air_quality_model).toEqual([
       expect.objectContaining({ location_id: L1, pm2_5: 23.4, us_aqi: 77, valid_at: "2026-12-03T02:00:00Z", source: "open-meteo" }),
       expect.objectContaining({ location_id: L2, pm2_5: 44, us_aqi: 122, source: "open-meteo" }),
     ]);
-    fetch.mockResolvedValueOnce(Response.json([{ hourly: { ...hourlyAir.hourly, pm2_5: [26] } }, hourlyAir]));
+    fetch.setPayload([{ ...hourlyAir, hourly: { ...hourlyAir.hourly, pm2_5: [26] } }, hourlyAir]);
     expect((await syncAir(job(CRON_SECRET))).status).toBe(200);
     expect(db.tables.air_quality_model).toHaveLength(2);
     expect(db.tables.air_quality_model[0].pm2_5).toBe(26);
 
-    fetch.mockResolvedValueOnce(Response.json([
+    fetch.setPayload([
       { hourly: { time: hourlyTime, precipitation: [3.2] } },
       { hourly: { time: hourlyTime, precipitation: [null] } },
-    ]));
+    ]);
     expect((await syncWeather(job(CRON_SECRET))).status).toBe(200);
     expect(db.tables.weather_data).toEqual([
       expect.objectContaining({ location_id: L1, precipitation: 3.2, source: "open-meteo", is_forecast: true }),
@@ -314,7 +333,7 @@ describe("Scheduled ingestion and threshold evaluation", () => {
     }));
     const fetch = provider(hourlyAir);
     fetch.mockResolvedValueOnce(Response.json(coords.slice(0, 50).map((_, index) => ({
-      hourly: { ...hourlyAir.hourly, us_aqi: [index + 1] },
+      ...hourlyAir, hourly: { ...hourlyAir.hourly, us_aqi: [index + 1] },
     }))));
     const output = await fetchAirQualityForLocations(coords);
     expect(fetch).toHaveBeenCalledTimes(2);
@@ -338,11 +357,16 @@ describe("Scheduled ingestion and threshold evaluation", () => {
     "TC-08-05 records %s errors without replacing existing data",
     async failure => {
       const fetch = provider({ reason: "Fixture upstream failure" }, typeof failure === "number" ? failure : 200);
-      if (failure === "timeout") fetch.mockRejectedValueOnce(new DOMException("Fixture timeout", "TimeoutError"));
-      if (failure === "malformed") fetch.mockResolvedValueOnce(new Response("{"));
+      if (failure === "timeout") fetch.mockRejectedValue(new DOMException("Fixture timeout", "TimeoutError"));
+      if (failure === "malformed") {
+        fetch.mockImplementation(async input => {
+          const url = new URL(String(input));
+          return url.pathname.endsWith("meta.json") ? Response.json(camsMeta) : new Response("{");
+        });
+      }
       if (failure === "database") {
         db.tables.locations = [locations[0]];
-        fetch.mockResolvedValueOnce(Response.json(hourlyAir));
+        fetch.setPayload(hourlyAir);
         db.failures.set("POST air_quality_model", 500);
       }
       const previous = structuredClone(db.tables.air_quality_model);

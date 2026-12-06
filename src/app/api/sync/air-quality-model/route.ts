@@ -1,17 +1,16 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { BATCH_SIZE, fetchAirQualityForLocations, fetchCamsGlobalMeta, toUtcIso } from "@/lib/open-meteo";
+import { CAMS_FORECAST_MODEL, fetchAirQualitySnapshot, toUtcIso } from "@/lib/open-meteo";
 
 // Trigger bởi pg_cron + pg_net (xem supabase/migrations/..._setup_cron_sync_trigger.sql),
 // toàn bộ logic nghiệp vụ nằm ở đây (tầng Model, MVVM — AGENTS.md §3), không ở Postgres.
 export const maxDuration = 60;
 
-// Đơn vị PM2.5 hợp lệ duy nhất là µg/m³. Open-Meteo trả ký tự Hy Lạp "μ" (U+03BC) còn tài
-// liệu nội bộ dùng "µ" (micro sign, U+00B5) — NFKC coi 2 ký tự này tương đương.
-const EXPECTED_PM25_UNIT = "μg/m³".normalize("NFKC");
+const PM25_UNITS = new Set(["μg/m³", "µg/m³"]);
+const METRICS = ["pm2_5", "european_aqi", "us_aqi"] as const;
 
-function isFiniteNonNegative(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value >= 0;
+function isValidReading(value: unknown): value is number | null {
+  return value === null || (typeof value === "number" && Number.isFinite(value) && value >= 0);
 }
 
 export async function POST(request: Request) {
@@ -42,85 +41,113 @@ export async function POST(request: Request) {
 
   let recordsSynced = 0;
   let errorMessage: string | null = null;
-  const rejections: { location_id: string; valid_at?: string; reason: string }[] = [];
-
-  // Chỉ cần đối chiếu metadata khi lượt đồng bộ phải chia nhiều lô (D-07) — 1 lô thì không có
-  // gì để so lệch giữa các lô, tránh gọi meta.json thừa mỗi lần sync.
-  const needsMetaCheck = locations.length > BATCH_SIZE;
+  let status: "success" | "partial" | "failed" = "success";
 
   try {
-    const metaBefore = needsMetaCheck ? await fetchCamsGlobalMeta() : null;
-    const results = await fetchAirQualityForLocations(locations);
-    const metaAfter = needsMetaCheck ? await fetchCamsGlobalMeta() : null;
+    const snapshot = await fetchAirQualitySnapshot(locations);
+    const rejections: { location_id: string; valid_at?: string; rejection_reason: string }[] = [];
+    const rows = snapshot.results.flatMap(({ locationId, hourly, hourlyUnits }) => {
+      const pm25Unit = hourlyUnits?.pm2_5;
+      if (typeof pm25Unit !== "string" || !PM25_UNITS.has(pm25Unit)) {
+        rejections.push({ location_id: locationId, rejection_reason: "Đơn vị PM2.5 thiếu hoặc không hợp lệ" });
+        return [];
+      }
 
-    if (
-      metaBefore &&
-      metaAfter &&
-      metaBefore.last_run_initialisation_time !== metaAfter.last_run_initialisation_time
-    ) {
-      rejections.push({
-        location_id: "*",
-        reason: `Model CAMS global đổi lần chạy giữa lúc đồng bộ (last_run_initialisation_time ${metaBefore.last_run_initialisation_time} -> ${metaAfter.last_run_initialisation_time})`,
-      });
-    }
-
-    const rows = results.flatMap(({ locationId, hourly, hourlyUnits }) => {
-      const pm25Unit = hourlyUnits.pm2_5;
-      const unitValid = typeof pm25Unit !== "string" || pm25Unit.normalize("NFKC") === EXPECTED_PM25_UNIT;
-      if (!unitValid) {
-        rejections.push({ location_id: locationId, reason: `Sai đơn vị pm2_5: "${pm25Unit}" (cần µg/m³)` });
+      if (hourly.time.length === 0 || METRICS.some(metric =>
+        !Array.isArray(hourly[metric]) || hourly[metric].length !== hourly.time.length
+      )) {
+        rejections.push({ location_id: locationId, rejection_reason: "Thiếu chuỗi số liệu hoặc số phần tử không khớp" });
         return [];
       }
 
       return hourly.time.flatMap((time, idx) => {
-        const valid_at = toUtcIso(time);
-        const pm2_5Raw = hourly.pm2_5?.[idx] ?? null;
-        const european_aqiRaw = hourly.european_aqi?.[idx] ?? null;
-        const us_aqiRaw = hourly.us_aqi?.[idx] ?? null;
+        const validAt = typeof time === "string" ? toUtcIso(time) : "";
+        const parsed = new Date(validAt);
+        if (!Number.isFinite(parsed.getTime()) || parsed.toISOString() !== `${time}:00.000Z`) {
+          rejections.push({ location_id: locationId, rejection_reason: `Timestamp không hợp lệ tại vị trí ${idx}` });
+          return [];
+        }
 
-        // Chỉ loại giá trị âm/không hữu hạn — KHÔNG loại us_aqi > 500 (AQI cực đoan vẫn hợp lệ).
-        for (const [label, raw] of [["pm2_5", pm2_5Raw], ["european_aqi", european_aqiRaw], ["us_aqi", us_aqiRaw]] as const) {
-          if (raw !== null && !isFiniteNonNegative(raw)) {
-            rejections.push({ location_id: locationId, valid_at, reason: `Giá trị ${label} không hợp lệ: ${raw}` });
-            return [];
-          }
+        const invalidMetric = METRICS.find(metric => !isValidReading(hourly[metric][idx]));
+        if (invalidMetric) {
+          rejections.push({ location_id: locationId, valid_at: validAt, rejection_reason: `${invalidMetric} không hợp lệ` });
+          return [];
         }
 
         return [{
           location_id: locationId,
-          valid_at,
-          pm2_5: pm2_5Raw,
-          european_aqi: european_aqiRaw,
-          us_aqi: us_aqiRaw,
+          valid_at: validAt,
+          pm2_5: hourly.pm2_5[idx],
+          european_aqi: hourly.european_aqi[idx],
+          us_aqi: hourly.us_aqi[idx],
           source: "open-meteo",
         }];
       });
     });
 
+    const nowMs = Date.now();
     if (rows.length > 0) {
       const { error: upsertError } = await supabase
         .from("air_quality_model")
         .upsert(rows, { onConflict: "location_id,valid_at" });
       if (upsertError) throw upsertError;
+
+      if (snapshot.run) {
+        const generatedAt = new Date(snapshot.run.initialised * 1_000).toISOString();
+        const dataEndMs = snapshot.run.dataEnd * 1_000;
+        const forecastRows = rows.flatMap(row => {
+          const validMs = Date.parse(row.valid_at);
+          if (validMs <= nowMs || validMs > dataEndMs) return [];
+          return [{
+            location_id: row.location_id,
+            generated_at: generatedAt,
+            target_time: row.valid_at,
+            predicted_pm25: row.pm2_5,
+            predicted_aqi: row.us_aqi,
+            model_name: CAMS_FORECAST_MODEL,
+          }];
+        });
+        if (forecastRows.length > 0) {
+          const { error: forecastError } = await supabase
+            .from("forecasts")
+            .upsert(forecastRows, { onConflict: "location_id,target_time,model_name" });
+          if (forecastError) throw forecastError;
+        }
+      }
+    }
+
+    if (!snapshot.run && snapshot.metadataError === "metadata_run_mismatch" &&
+        rows.some(row => Date.parse(row.valid_at) > nowMs)) {
+      rejections.push({
+        location_id: "*",
+        reason_code: "metadata_run_mismatch",
+        rejection_reason: "Không xác minh được lượt chạy mô hình CAMS thống nhất; giữ nguyên dự báo đã xác minh trước đó",
+      } as { location_id: string; valid_at?: string; rejection_reason: string });
     }
     recordsSynced = rows.length;
+    if (rejections.length > 0) {
+      status = rows.length > 0 ? "partial" : "failed";
+      errorMessage = JSON.stringify({ rejections });
+    }
   } catch (err) {
+    status = "failed";
     errorMessage = err instanceof Error ? err.message : String(err);
   }
-
-  const rejectionMessage = rejections.length > 0 ? JSON.stringify(rejections) : null;
 
   await supabase.from("data_sync_log").insert({
     source: "open-meteo-air-quality",
     started_at: startedAt,
     finished_at: new Date().toISOString(),
-    status: errorMessage ? "failed" : rejectionMessage ? "partial" : "success",
+    status,
     records_synced: recordsSynced,
-    error_message: errorMessage ?? rejectionMessage,
+    error_message: errorMessage,
   });
 
-  if (errorMessage) {
+  if (status === "failed") {
     return NextResponse.json({ error: errorMessage }, { status: 500 });
   }
-  return NextResponse.json({ ok: true, records_synced: recordsSynced, rejected: rejections.length });
+  if (status === "partial") {
+    return NextResponse.json({ ok: true, status, records_synced: recordsSynced });
+  }
+  return NextResponse.json({ ok: true, records_synced: recordsSynced });
 }

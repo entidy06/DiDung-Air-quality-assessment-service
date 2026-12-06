@@ -40,6 +40,7 @@ function initialTables(now: string) {
     locations: structuredClone(locations),
     air_quality_model: [reading(L1, 49, 2, 13.2, now), reading(L1, 62, 1, 18.4, now), reading(L2, 122, 1, 31, now), reading(L1, 95, -1, 25, now)],
     weather_data: [],
+    forecasts: [],
     advisories: [],
     profiles: Object.values(users).map(user => ({ id: user.id, display_name: user.email, created_at: now })),
     user_locations: [],

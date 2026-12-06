@@ -2,6 +2,8 @@
 // Free tier, không cần API key. Hỗ trợ nhiều tọa độ/lần gọi (comma-separated) — dùng để giảm số request
 // khi đồng bộ hàng loạt location, thay vì gọi riêng từng location.
 
+import { setTimeout as wait } from "node:timers/promises";
+
 export type LocationCoord = {
   id: string;
   latitude: number;
@@ -30,58 +32,21 @@ export type WeatherResult = { locationId: string; hourly: WeatherHourly };
 export type AirQualityResult = {
   locationId: string;
   hourly: AirQualityHourly;
-  hourlyUnits: Record<string, string>;
-};
-
-// CAMS global meta.json (verified qua curl — ./docs chính thức chỉ nói "available via the
-// model updates docs" không có URL cụ thể): https://air-quality-api.open-meteo.com/data/cams_global/static/meta.json
-export type CamsGlobalMeta = {
-  last_run_initialisation_time: number;
-  last_run_availability_time: number;
-  data_end_time: number;
+  hourlyUnits?: Record<string, unknown>;
 };
 
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
 const AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality";
-const CAMS_GLOBAL_META_URL = "https://air-quality-api.open-meteo.com/data/cams_global/static/meta.json";
+const CAMS_METADATA_URL = "https://air-quality-api.open-meteo.com/data/cams_global/static/meta.json";
+export const CAMS_FORECAST_MODEL = "open-meteo-cams-global";
 
 // An toàn cho độ dài URL khi gọi nhiều tọa độ cùng lúc (đã verify: response trả về
 // dạng object khi 1 tọa độ, dạng array khi >=2 tọa độ — xử lý cả 2 trường hợp dưới đây).
-export const BATCH_SIZE = 50;
-
-// D-07/D-09: bounded retry/backoff cho lỗi tạm thời (429/5xx/timeout) — tối đa 2 lần thử lại,
-// backoff lũy tiến 500-1500ms, timeout 10s mỗi lần gọi.
-const MAX_RETRIES = 2;
-const RETRY_BASE_MS = 500;
-const RETRY_MAX_MS = 1500;
+const BATCH_SIZE = 50;
 const REQUEST_TIMEOUT_MS = 10_000;
-
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function fetchWithRetry(url: string): Promise<Response> {
-  for (let attempt = 0; ; attempt++) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-    try {
-      const res = await fetch(url, { signal: controller.signal });
-      if ((res.status === 429 || res.status >= 500) && attempt < MAX_RETRIES) {
-        await sleep(Math.min(RETRY_BASE_MS * 2 ** attempt, RETRY_MAX_MS));
-        continue;
-      }
-      return res;
-    } catch (err) {
-      if (attempt < MAX_RETRIES) {
-        await sleep(Math.min(RETRY_BASE_MS * 2 ** attempt, RETRY_MAX_MS));
-        continue;
-      }
-      throw err;
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-}
+const BATCH_DEADLINE_MS = 45_000;
+const RETRY_DELAYS_MS = [500, 1_000];
+const MAX_RETRY_DELAY_MS = 1_500;
 
 function chunk<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
@@ -89,32 +54,80 @@ function chunk<T>(items: T[], size: number): T[][] {
   return out;
 }
 
+function retryAfterMs(value: string | null): number {
+  if (value === null) return 0;
+  if (/^\d+$/.test(value)) return Number(value) * 1_000;
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? Math.max(0, time - Date.now()) : 0;
+}
+
+async function fetchJson(
+  url: string,
+  deadline: AbortSignal,
+  cache?: RequestCache,
+  retryDelays: readonly number[] = RETRY_DELAYS_MS,
+): Promise<unknown> {
+  for (const backoff of [...retryDelays, null]) {
+    deadline.throwIfAborted();
+    const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+    const signal = AbortSignal.any([deadline, timeout]);
+    let delay: number;
+
+    try {
+      const response = await fetch(url, { signal, cache });
+      if (response.ok) return await response.json();
+
+      const temporary = response.status === 429 || response.status >= 500;
+      delay = Math.max(backoff ?? 0, retryAfterMs(response.headers.get("retry-after")));
+      if (!temporary || backoff === null || delay > MAX_RETRY_DELAY_MS) {
+        throw new Error(`Open-Meteo lỗi ${response.status}: ${await response.text()}`);
+      }
+      await response.body?.cancel();
+    } catch (error) {
+      if (backoff === null || deadline.aborted || !(error instanceof Error) || error.name !== "TimeoutError") {
+        throw error;
+      }
+      delay = backoff;
+    }
+
+    await wait(delay, undefined, { signal: deadline });
+  }
+
+  throw new Error("Đã hết lượt thử Open-Meteo");
+}
+
 async function fetchBatched<T extends { time: string[] }>(
   baseUrl: string,
   hourlyParams: string,
   locations: LocationCoord[],
   forecastDays: number,
-  extraParams = "",
-): Promise<{ locationId: string; hourly: T; hourlyUnits: Record<string, string> }[]> {
-  const out: { locationId: string; hourly: T; hourlyUnits: Record<string, string> }[] = [];
+  { deadline = AbortSignal.timeout(BATCH_DEADLINE_MS), domain }: { deadline?: AbortSignal; domain?: string } = {},
+): Promise<{ locationId: string; hourly: T; hourlyUnits?: Record<string, unknown> }[]> {
+  const out: { locationId: string; hourly: T; hourlyUnits?: Record<string, unknown> }[] = [];
 
   for (const batch of chunk(locations, BATCH_SIZE)) {
     const lat = batch.map((l) => l.latitude).join(",");
     const lon = batch.map((l) => l.longitude).join(",");
-    const url = `${baseUrl}?latitude=${lat}&longitude=${lon}&hourly=${hourlyParams}&forecast_days=${forecastDays}${extraParams}`;
+    const url = `${baseUrl}?latitude=${lat}&longitude=${lon}&hourly=${hourlyParams}&forecast_days=${forecastDays}` +
+      (domain ? `&domains=${domain}` : "");
 
-    const res = await fetchWithRetry(url);
-    if (!res.ok) {
-      throw new Error(`Open-Meteo lỗi ${res.status}: ${await res.text()}`);
+    const data = await fetchJson(url, deadline);
+    const items = (Array.isArray(data) ? data : [data]) as ({
+      hourly?: T;
+      hourly_units?: Record<string, unknown>;
+    } | null)[];
+    if (items.length !== batch.length) {
+      throw new Error("Open-Meteo trả sai số lượng khu vực trong lô");
     }
-    const data = (await res.json()) as Record<string, unknown> | Record<string, unknown>[];
-    const items = Array.isArray(data) ? data : [data];
 
     items.forEach((item, idx) => {
+      if (!Array.isArray(item?.hourly?.time)) {
+        throw new Error(`Open-Meteo thiếu mảng hourly.time cho khu vực ${batch[idx].id}`);
+      }
       out.push({
         locationId: batch[idx].id,
-        hourly: (item as { hourly: T }).hourly,
-        hourlyUnits: (item as { hourly_units?: Record<string, string> }).hourly_units ?? {},
+        hourly: item.hourly,
+        hourlyUnits: item.hourly_units,
       });
     });
   }
@@ -137,39 +150,66 @@ export function fetchWeatherForLocations(
 export function fetchAirQualityForLocations(
   locations: LocationCoord[],
   forecastDays = 2,
+  deadline?: AbortSignal,
 ): Promise<AirQualityResult[]> {
-  // D-07: pin domain = cams_global (45km grid toàn cầu) cho cả mọi lô, tránh Open-Meteo
-  // tự chọn domain khác nhau giữa các lô trong cùng 1 lượt đồng bộ.
   return fetchBatched<AirQualityHourly>(
     AIR_QUALITY_URL,
     "pm2_5,european_aqi,us_aqi",
     locations,
     forecastDays,
-    "&domains=cams_global",
+    { deadline, domain: "cams_global" },
   );
 }
 
-// D-07: đọc metadata lần chạy model CAMS global trước/sau lượt đồng bộ, để xác minh cả lượt
-// sync dùng cùng 1 lần chạy model (last_run_initialisation_time không đổi giữa 2 lô).
-export async function fetchCamsGlobalMeta(): Promise<CamsGlobalMeta | null> {
+type ModelRun = { initialised: number; available: number; dataEnd: number };
+
+function isEpochSeconds(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
+async function fetchModelRun(deadline: AbortSignal): Promise<ModelRun | null> {
   try {
-    const res = await fetchWithRetry(CAMS_GLOBAL_META_URL);
-    if (!res.ok) return null;
-    const data = (await res.json()) as Partial<CamsGlobalMeta>;
-    if (
-      typeof data.last_run_initialisation_time !== "number" ||
-      typeof data.last_run_availability_time !== "number" ||
-      typeof data.data_end_time !== "number"
-    ) {
-      return null;
+    const payload = await fetchJson(CAMS_METADATA_URL, deadline, "no-store", [500]) as Record<string, unknown> | null;
+    const initialised = payload?.last_run_initialisation_time;
+    const available = payload?.last_run_availability_time;
+    const dataEnd = payload?.data_end_time;
+    if (isEpochSeconds(initialised) && isEpochSeconds(available) && isEpochSeconds(dataEnd) &&
+        initialised <= available && available <= dataEnd) {
+      return { initialised, available, dataEnd };
     }
-    return {
-      last_run_initialisation_time: data.last_run_initialisation_time,
-      last_run_availability_time: data.last_run_availability_time,
-      data_end_time: data.data_end_time,
-    };
   } catch {
-    return null;
+    // Dữ liệu AQ vẫn dùng được nếu không xác minh được thời điểm phát hành.
+  }
+  return null;
+}
+
+type AirQualitySnapshot =
+  | { results: AirQualityResult[]; run: ModelRun; metadataError: null }
+  | { results: AirQualityResult[]; run: null; metadataError: "metadata_unavailable" | "metadata_run_mismatch" | null };
+
+export async function fetchAirQualitySnapshot(locations: LocationCoord[]): Promise<AirQualitySnapshot> {
+  if (locations.length === 0) return { results: [], run: null, metadataError: null };
+
+  const deadline = AbortSignal.timeout(BATCH_DEADLINE_MS);
+  const fetchCycle = async (): Promise<AirQualitySnapshot> => {
+    const before = await fetchModelRun(deadline);
+    const started = Date.now();
+    const results = await fetchAirQualityForLocations(locations, 2, deadline);
+    const after = await fetchModelRun(deadline);
+    if (!before || !after) return { results, run: null, metadataError: "metadata_unavailable" };
+    if (before.initialised !== after.initialised || before.available !== after.available ||
+        before.dataEnd !== after.dataEnd || started < (before.available + 60) * 1_000) {
+      return { results, run: null, metadataError: "metadata_run_mismatch" };
+    }
+    return { results, run: before, metadataError: null };
+  };
+
+  const first = await fetchCycle();
+  if (first.metadataError !== "metadata_run_mismatch" || deadline.aborted) return first;
+  try {
+    return await fetchCycle();
+  } catch {
+    return first;
   }
 }
 
