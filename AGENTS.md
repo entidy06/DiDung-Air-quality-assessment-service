@@ -29,7 +29,7 @@ Quy tắc **bắt buộc** cho mọi AI agent làm việc trong repo này. Vi ph
 | WebGL | OGL | ^1.0.11 |
 | Bản đồ | Mapbox GL JS | ^3.33.0 |
 | Hosting dự kiến | Vercel + Supabase Cloud | — |
-| CI | GitHub Actions (`.github/workflows/ci.yml`: typecheck + lint + build) | — |
+| CI | GitHub Actions (`.github/workflows/ci.yml`: typecheck, lint, Unit/API, build, Chromium) | — |
 | Unit và API tests | Vitest | 5.1.2 |
 | Browser tests | Playwright Test (Chromium) | 1.65.2 |
 | Scheduler | Supabase `pg_cron` + `pg_net` (trigger-only, gọi `src/app/api/sync/*`) | xem `supabase/migrations/` |
@@ -109,3 +109,13 @@ Dùng [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0
 - Khi đề xuất: trình bày **đầy đủ kịch bản test** (phạm vi, test case, dữ liệu, kết quả mong đợi, công cụ) và chờ duyệt, rồi mới viết và chạy.
 - **Cấm** tạo file test riêng lẻ cho từng tính năng vừa viết. Test được thiết kế thành bộ kịch bản tổng thể, không theo kiểu "viết xong tính năng nào thêm một file test cho tính năng đó".
 - Kiểm tra thông thường sau khi code: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
