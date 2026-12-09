@@ -19,6 +19,8 @@ import pyarrow.parquet as pq
 from download_data import ROOT
 from hcm_old_forcing import RAIN, TIDE
 from hcm_old_geography import METRIC_CRS
+from preprocess_data import REVIEWS
+from update_modis_label_reviews import manual_review_mask
 
 DATA = ROOT / "data"
 CODE = "modis_shadow_masked_code"
@@ -58,7 +60,10 @@ def satellite_profile(path, cells):
 
 def reviewed_cases(path, cells, forcing):
     """Join precise review keys to the assigned IFS site without using reviews as targets."""
-    reviews = pd.read_csv(path, dtype={"flood_label": "string"}, parse_dates=["local_date"])
+    columns = {*REVIEWS, "modis_source_ref"}
+    reviews = pd.read_csv(path, dtype="string", usecols=lambda col: col in columns)
+    reviews = reviews.loc[manual_review_mask(reviews), REVIEWS].copy()
+    reviews["local_date"] = pd.to_datetime(reviews["local_date"], format="%Y-%m-%d")
     reviews = reviews.merge(cells[["cell_id", "weather_zone_id", "weather_grid_distance_m"]],
                             on="cell_id", validate="many_to_one")
     lookup = forcing[["weather_zone_id", "local_date", *INDICATORS]].copy()

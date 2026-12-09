@@ -87,6 +87,9 @@ def tide_forcing(issues):
                  pd.DataFrame(columns=FORECAST_COLUMNS))
     forecasts["local_date"] = pd.to_datetime(forecasts.local_date).astype(DAYS.dtype)
     forecasts["issued_at_local"] = pd.to_datetime(forecasts.issued_at_local, utc=True).dt.tz_convert(LOCAL_TZ)
+    forecasts["tide_forecast_peak_at_local"] = pd.to_datetime(
+        forecasts.tide_forecast_peak_at_local, utc=True
+    ).dt.tz_convert(LOCAL_TZ)
     forecast_midnight = forecasts.local_date.dt.tz_localize(LOCAL_TZ)
     forecasts = forecasts.loc[
         forecasts.local_date.isin(DAYS) & forecasts.issued_at_local.le(forecast_midnight)

@@ -1,0 +1,384 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "FEDS",
+      "url": "https://flood.gfdapp.net/",
+      "status": "public_endpoint_unreachable",
+      "note": "Trang công khai không xác minh được kết nối HTTPS trong lần rà. Chưa có bản xuất trong kỳ."
+    },
+    {
+      "name": "Fulbright và World Bank",
+      "url": "https://fsppm.fulbright.edu.vn/wb-dga/1404562_1.2.-HNNam_Data-literacy_VN_v1.2---16.8.2024.pdf#page=11",
+      "status": "illustrative_outside_period",
+      "note": "Dữ liệu thí dụ FEDS có số ngày Excel 45511 là 07/08/2024. Tài liệu tháng 11/2025 dùng lại bảng minh họa."
+    },
+    {
+      "name": "Cổng Dữ liệu mở TP.HCM",
+      "url": "https://opendata.hochiminhcity.gov.vn/",
+      "status": "public_catalogue_human_verification",
+      "note": "Cổng công khai yêu cầu xác minh người truy cập. Chưa kiểm chứng được kho quan trắc ngập theo thời gian."
+    },
+    {
+      "name": "Geoportal TP.HCM",
+      "url": "https://geoportal-stnmt.tphcm.gov.vn/geonetwork/srv/search?type=dataset",
+      "status": "no_verified_export_for_period",
+      "note": "Danh mục dữ liệu địa lý công khai không cung cấp được bản ghi trạng thái từng đoạn đường đã kiểm chứng theo 3 giờ trong kỳ."
+    },
+    {
+      "name": "Cổng camera giao thông TP.HCM",
+      "url": "https://giaothong.hochiminhcity.gov.vn/Userguide/",
+      "status": "live_camera_no_verified_archive",
+      "note": "Hướng dẫn hiển thị ảnh camera cập nhật, chưa truy được kho ảnh quan sát đủ cả khung tại các điểm mục tiêu."
+    },
+    {
+      "name": "Nước Lên",
+      "url": "https://nuoclen.com/",
+      "status": "outside_period",
+      "note": "Các mốc ngày trong danh mục công khai đã kiểm thuộc 2026, chưa tìm thấy chuỗi 09–11/2025."
+    },
+    {
+      "name": "IRD DataSuds",
+      "url": "https://doi.org/10.23708/8Y16HU",
+      "status": "wet_inventory_without_slot",
+      "note": "Trong tệp IRD có 21 ghi nhận trong kỳ, phần lớn là vị trí danh nghĩa và ngày. Nguồn mực nước Đồng Nai cho 22/11 là cảnh báo, không dùng để gán vị trí."
+    },
+    {
+      "name": "Số 175 Nguyễn Văn Khối",
+      "url": "https://tuoitre.vn/plo/dia-chi-168-tru-so-ubnd-va-trung-tam-hanh-chinh-cong-cap-xa-thuoc-tp-hcm-109858597.htm",
+      "status": "landmark_address",
+      "note": "Đối chiếu địa chỉ lịch sử 2025 với OSM way 1184882598."
+    },
+    {
+      "name": "Số 51 Quốc Hương",
+      "url": "https://www.hcmuc.edu.vn/",
+      "status": "landmark_address",
+      "note": "Địa chỉ cơ sở 1 Đại học Văn hóa được đối chiếu với OSM way 1023330892."
+    }
+  ],
+  "observations": [
+    {
+      "id": "PUB-0908-NDT",
+      "local_date": "2025-09-08",
+      "event_group_id": "HCM-20250908-09",
+      "source_ref": "https://tienphong.vn/duong-bien-thanh-song-sau-mua-lon-keo-dai-tai-tphcm-post1776491.tpo",
+      "place": "Nguyễn Duy Trinh từ Nguyễn Tư Nghiêm đến Nguyễn Tuyển",
+      "road": "Nguyễn Duy Trinh",
+      "note": "Chú thích ảnh ghi cư dân xác nhận đoạn Nguyễn Tư Nghiêm–Nguyễn Tuyển bắt đầu ngập khoảng 17:30. Dùng mốc địa phương của đoạn thay cho mốc chung trên toàn tuyến.",
+      "mode": "segment",
+      "ward": "Bình Trưng",
+      "time": [
+        "17:20",
+        "17:40"
+      ],
+      "anchors": [
+        "Nguyễn Tư Nghiêm",
+        "Nguyễn Tuyển"
+      ],
+      "location_ref": "https://drvn.gov.vn/upload/2006538/20260209/QD_597-QD-SXD_f5087.pdf#page=150"
+    },
+    {
+      "id": "PUB-0908-NDT-XREF",
+      "local_date": "2025-09-08",
+      "event_group_id": "HCM-20250908-09",
+      "source_ref": "https://thanhnien.vn/mua-lon-giua-trua-o-tphcm-duong-nguyen-duy-trinh-ngap-nuoc-keo-dai-185250909160531261.htm",
+      "place": "Nguyễn Duy Trinh",
+      "road": "Nguyễn Duy Trinh",
+      "note": "Bài ngày 09/09 nhắc đợt hôm trước khoảng 16:30. Hai đầu đoạn của ngày 08/09 tra theo Tiền Phong. Bài này chỉ dùng đối chiếu thời gian ở cấp tuyến.",
+      "mode": "road",
+      "ward": "Bình Trưng",
+      "time": [
+        "16:20",
+        "16:40"
+      ]
+    },
+    {
+      "id": "PUB-0918-NDT-A",
+      "local_date": "2025-09-18",
+      "event_group_id": "HCM-20250918-RAIN",
+      "source_ref": "https://thanhnien.vn/ngap-nang-sau-mua-lon-o-tphcm-hang-dai-nguoi-ket-tren-duong-hon-1-tieng-18525091820335649.htm",
+      "place": "Nguyễn Duy Trinh từ Nguyễn Tư Nghiêm đến Nguyễn Tuyển",
+      "road": "Nguyễn Duy Trinh",
+      "note": "Mưa lúc 17:00, khoảng 30 phút sau đoạn ngập nặng. Bài ghi hai đầu đoạn. Đối chiếu tên Nguyễn Tử Nghiêm trong bài với danh mục đường.",
+      "mode": "segment",
+      "ward": "Bình Trưng",
+      "time": [
+        "17:20",
+        "17:40"
+      ],
+      "anchors": [
+        "Nguyễn Tư Nghiêm",
+        "Nguyễn Tuyển"
+      ],
+      "location_ref": "https://drvn.gov.vn/upload/2006538/20260209/QD_597-QD-SXD_f5087.pdf#page=150"
+    },
+    {
+      "id": "PUB-0918-NDT-B",
+      "local_date": "2025-09-18",
+      "event_group_id": "HCM-20250918-RAIN",
+      "source_ref": "https://thanhnien.vn/ngap-nang-sau-mua-lon-o-tphcm-hang-dai-nguoi-ket-tren-duong-hon-1-tieng-18525091820335649.htm",
+      "place": "Nguyễn Duy Trinh từ Nguyễn Tư Nghiêm đến Nguyễn Tuyển",
+      "road": "Nguyễn Duy Trinh",
+      "note": "Cùng ghi nhận trên đoạn có hai đầu, 19:00 còn ngập sâu và khoảng 20:00 ngập tiếp diễn. Mẫu này thuộc đợt chung với khung 15–18.",
+      "mode": "segment",
+      "ward": "Bình Trưng",
+      "time": [
+        "19:00",
+        "20:00"
+      ],
+      "anchors": [
+        "Nguyễn Tư Nghiêm",
+        "Nguyễn Tuyển"
+      ],
+      "location_ref": "https://drvn.gov.vn/upload/2006538/20260209/QD_597-QD-SXD_f5087.pdf#page=150"
+    },
+    {
+      "id": "PUB-0918-VL",
+      "local_date": "2025-09-18",
+      "event_group_id": "HCM-20250918-RAIN",
+      "source_ref": "https://znews.vn/nut-giao-vung-ven-tphcm-ngap-nang-sau-mua-lon-post1586234.html",
+      "place": "Giao Thới Hòa – Quách Điêu",
+      "road": "Thới Hòa",
+      "note": "Phóng viên ghi 19:00 tại nút giao, sâu xấp xỉ 30 cm.",
+      "mode": "crossing",
+      "ward": "Vĩnh Lộc",
+      "time": [
+        "19:00",
+        "19:00"
+      ],
+      "anchors": [
+        "Quách Điêu"
+      ]
+    },
+    {
+      "id": "PUB-0918-VL-XREF",
+      "local_date": "2025-09-18",
+      "event_group_id": "HCM-20250918-RAIN",
+      "source_ref": "https://baotintuc.vn/tp-ho-chi-minh-nhieu-tuyen-duong-vung-ven-ngap-sau-trong-mua-lon-post586492.html",
+      "place": "Giao Thới Hòa – Quách Điêu",
+      "road": "Thới Hòa",
+      "note": "Ảnh báo TTXVN xác nhận đúng giao lộ. Mốc hơn 20:30 nói chung về khu vực nên giữ trống giờ của ảnh.",
+      "mode": "crossing",
+      "ward": "Vĩnh Lộc",
+      "anchors": [
+        "Quách Điêu"
+      ]
+    },
+    {
+      "id": "PUB-0911-NVK",
+      "local_date": "2025-09-11",
+      "event_group_id": "HCM-20250911-01",
+      "source_ref": "https://thanhnien.vn/mua-lon-chieu-toi-nay-duong-o-tphcm-ngap-nuoc-hon-2-tieng-sau-con-mua-185250911195423262.htm",
+      "place": "Nguyễn Văn Khối trước UBND phường Thông Tây Hội",
+      "road": "Nguyễn Văn Khối",
+      "note": "Phóng viên ghi ngập 18:40 trên đoạn đường và người dân dừng trước UBND chờ rút. Định vị mặt đường trước số 175.",
+      "mode": "frontage",
+      "ward": "Thông Tây Hội",
+      "time": [
+        "18:40",
+        "18:40"
+      ],
+      "osm_way_id": 1184882598,
+      "location_ref": "https://www.openstreetmap.org/way/1184882598"
+    },
+    {
+      "id": "PUB-1028-NVK",
+      "local_date": "2025-10-28",
+      "event_group_id": "HCM-20251028-RAIN",
+      "source_ref": "https://tienphong.vn/can-canh-diem-den-ngap-ung-cu-mua-la-hoa-song-o-tphcm-post1791255.tpo",
+      "place": "Nguyễn Văn Khối trước UBND phường Thông Tây Hội",
+      "road": "Nguyễn Văn Khối",
+      "note": "Ảnh và chú thích xác nhận mặt đường trước UBND phường còn nước lúc 17:00.",
+      "mode": "frontage",
+      "ward": "Thông Tây Hội",
+      "time": [
+        "17:00",
+        "17:00"
+      ],
+      "osm_way_id": 1184882598,
+      "location_ref": "https://www.openstreetmap.org/way/1184882598"
+    },
+    {
+      "id": "PUB-0911-NVK-LVT",
+      "local_date": "2025-09-11",
+      "event_group_id": "HCM-20250911-01",
+      "source_ref": "https://thanhnien.vn/mua-lon-chieu-toi-nay-duong-o-tphcm-ngap-nuoc-hon-2-tieng-sau-con-mua-185250911195423262.htm",
+      "place": "Giao Nguyễn Văn Khối – Lê Văn Thọ",
+      "road": "Nguyễn Văn Khối",
+      "note": "Nguồn nêu đoạn ngập nặng bắt đầu ở giao Lê Văn Thọ và kéo đến UBND. Khoảng 18:40 đoạn vẫn ngập.",
+      "mode": "crossing",
+      "ward": "Thông Tây Hội",
+      "time": [
+        "18:40",
+        "18:40"
+      ],
+      "anchors": [
+        "Lê Văn Thọ"
+      ]
+    },
+    {
+      "id": "PUB-1109-NVK",
+      "local_date": "2025-11-09",
+      "event_group_id": "HCM-20251109-NORTH-RAIN",
+      "source_ref": "https://thanhnien.vn/tphcm-mua-lon-cuoi-tuan-duong-nguyen-van-khoi-ngap-hon-4-tieng-van-chua-rut-18525110919353676.htm",
+      "place": "Nguyễn Văn Khối",
+      "road": "Nguyễn Văn Khối",
+      "note": "Ảnh có mốc 18:30, tuyến vẫn ngập lúc 19:00. Bài nêu chiều dài khoảng 400 m nhưng thiếu hai đầu.",
+      "mode": "road",
+      "ward": "Thông Tây Hội",
+      "time": [
+        "18:30",
+        "19:00"
+      ]
+    },
+    {
+      "id": "PUB-1008-QH-A",
+      "local_date": "2025-10-08",
+      "event_group_id": "HCM-20251007-09-RAIN-TIDE",
+      "source_ref": "https://thanhnien.vn/tphcm-mua-lon-nuoc-ngap-gan-3-tieng-tren-duong-quoc-huong-185251008182440274.htm",
+      "place": "Quốc Hương trước Đại học Văn hóa, số 51",
+      "road": "Quốc Hương",
+      "note": "Bài ghi toàn tuyến ngập từ khoảng 17:00, lúc 18:40–19:00 còn ngập và nêu trước Đại học Văn hóa là điểm sâu. Hình học mặt tiền được đối chiếu trước khi gán ô.",
+      "mode": "frontage",
+      "ward": "An Khánh",
+      "time": [
+        "17:00",
+        "17:20"
+      ],
+      "osm_way_id": 1023330892,
+      "location_ref": "https://www.openstreetmap.org/way/1023330892"
+    },
+    {
+      "id": "PUB-1008-QH-B",
+      "local_date": "2025-10-08",
+      "event_group_id": "HCM-20251007-09-RAIN-TIDE",
+      "source_ref": "https://thanhnien.vn/tphcm-mua-lon-nuoc-ngap-gan-3-tieng-tren-duong-quoc-huong-185251008182440274.htm",
+      "place": "Quốc Hương trước Đại học Văn hóa, số 51",
+      "road": "Quốc Hương",
+      "note": "Bài ghi toàn tuyến ngập từ khoảng 17:00, lúc 18:40–19:00 còn ngập và nêu trước Đại học Văn hóa là điểm sâu. Hình học mặt tiền được đối chiếu trước khi gán ô.",
+      "mode": "frontage",
+      "ward": "An Khánh",
+      "time": [
+        "18:40",
+        "19:00"
+      ],
+      "osm_way_id": 1023330892,
+      "location_ref": "https://www.openstreetmap.org/way/1023330892"
+    },
+    {
+      "id": "PUB-1026-QT",
+      "local_date": "2025-10-26",
+      "event_group_id": "HCM-20251026-RAIN",
+      "source_ref": "https://tuoitre.vn/khap-tp-hcm-mua-to-go-vap-cu-ngap-lenh-lang-dan-khieng-xe-khoi-cho-ngap-20251026222837424.htm",
+      "place": "Quang Trung",
+      "road": "Quang Trung",
+      "note": "Ảnh ghi xe chết máy trong nước lúc 22:20. Chưa có số nhà hay tên giao lộ.",
+      "mode": "road",
+      "time": [
+        "22:20",
+        "22:20"
+      ]
+    },
+    {
+      "id": "PUB-1105-MIZ",
+      "local_date": "2025-11-05",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "source_ref": "https://baoxaydung.vn/tphcm-trieu-cuong-dang-cao-hang-loat-xe-chet-may-phu-huynh-chat-vat-don-con-ve-nha-192251105192940622.htm",
+      "place": "Đường số 1 trong khu Mizuki Flora",
+      "road": "Đường số 1",
+      "note": "Ghi nhận gần 19:00 nhiều đoạn ở Mizuki Flora còn ngập. Tên Đường số 1 trùng nhiều nơi, cần xác định đoạn nội khu trên bản đồ.",
+      "mode": "road",
+      "ward": "Bình Hưng",
+      "time": [
+        "18:40",
+        "19:00"
+      ],
+      "location_ref": "https://ttbc-hcm.gov.vn/tong-hop-thong-tin-bao-chi-lien-quan-den-tp-hcm-ngay-6-11-2025-1019921.html"
+    },
+    {
+      "id": "PUB-1105-PHL15",
+      "local_date": "2025-11-05",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "source_ref": "https://dantri.com.vn/thoi-su/cu-ba-bi-bom-dat-xe-ve-nha-trong-dem-ngap-do-trieu-cuong-o-tphcm-20251105224935009.htm",
+      "place": "Giao Phạm Hữu Lầu – đường 15B",
+      "road": "Phạm Hữu Lầu",
+      "note": "Ảnh xác nhận ngập ở giao 15B. Mốc 12:30 trong bài là giờ lật xe cẩu, không phải giờ ngập.",
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "anchors": [
+        "Đường 15B"
+      ]
+    },
+    {
+      "id": "PUB-1105-NLB",
+      "local_date": "2025-11-05",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "source_ref": "https://phunuvietnam.vn/tphcm-trieu-cuong-len-cao-gio-tan-tam-giao-thong-nhieu-noi-hon-loan-20251105213133782.htm",
+      "place": "Giao Nguyễn Lương Bằng – Hoàng Quốc Việt",
+      "road": "Nguyễn Lương Bằng",
+      "note": "Bài ghi giao Hoàng Quốc Việt ngập đến đầu gối. Khoảng 17:30 nêu cho nhiều khu vực, chưa xác định được thời điểm riêng tại giao lộ.",
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "anchors": [
+        "Hoàng Quốc Việt"
+      ]
+    },
+    {
+      "id": "PUB-1106-TXS",
+      "local_date": "2025-11-06",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "source_ref": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+      "place": "Trần Xuân Soạn dưới chân cầu Tân Thuận",
+      "road": "Trần Xuân Soạn",
+      "note": "Ghi nhận ngập tại đoạn cầu Tân Thuận và ảnh khoảng 16:30. Chỉ định vị dưới cầu, không rải nhãn trên toàn đoạn 400 m thiếu hai đầu.",
+      "mode": "crossing",
+      "ward": "Tân Thuận",
+      "time": [
+        "16:15",
+        "16:45"
+      ],
+      "anchors": [
+        "Cầu Tân Thuận 1"
+      ]
+    },
+    {
+      "id": "PUB-1107-PHLHQV",
+      "local_date": "2025-11-07",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "source_ref": "https://dantri.com.vn/thoi-su/ngay-thu-3-trieu-cuong-tphcm-dat-dinh-duong-hoa-song-o-to-chet-may-20251107200952096.htm",
+      "place": "Giao Hoàng Quốc Việt – Phạm Hữu Lầu theo bài báo",
+      "road": "Phạm Hữu Lầu",
+      "note": "Bài nêu giao Hoàng Quốc Việt. Hai tên đường trong hình học OSM đã kiểm không giao nhau, chưa chốt ô. Khoảng 17:00 nói về nhiều tuyến trong đợt.",
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "anchors": [
+        "Hoàng Quốc Việt"
+      ]
+    },
+    {
+      "id": "PUB-1108-BV",
+      "local_date": "2025-11-08",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "source_ref": "https://ngoisao.vnexpress.net/pho-tay-bui-vien-ngap-nang-sau-mua-lon-4961708.html",
+      "place": "Bùi Viện từ Trần Hưng Đạo đến Cống Quỳnh",
+      "road": "Bùi Viện",
+      "note": "Nguồn ghi toàn đoạn ngập từ Trần Hưng Đạo đến Cống Quỳnh. Khoảng 17–19 giờ là mốc triều, giờ ảnh chưa xác thực.",
+      "mode": "segment",
+      "ward": "Bến Thành",
+      "anchors": [
+        "Trần Hưng Đạo",
+        "Cống Quỳnh"
+      ]
+    },
+    {
+      "id": "PUB-1121-DTT",
+      "local_date": "2025-11-21",
+      "event_group_id": "HCM-20251120-21-TIDE",
+      "source_ref": "https://tuoitre.vn/hoc-sinh-tp-hcm-loi-nuoc-gio-tan-truong-do-trieu-cuong-dat-dinh-20251121180032745.htm",
+      "place": "Cuối đường Đặng Thùy Trâm, gần trường THPT Trần Văn Giàu",
+      "road": "Đặng Thùy Trâm",
+      "note": "Ảnh và quan sát cuối đường ngập khoảng 100 m gần trường, nguồn ghi giờ tan trường nhưng chưa có giờ cụ thể và hai đầu đoạn.",
+      "mode": "road",
+      "ward": "Bình Lợi Trung"
+    }
+  ]
+}

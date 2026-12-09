@@ -17,7 +17,8 @@ ARCHIVE = "https://www.phongchonglutbaotphcm.gov.vn/phocadownload"
 STATIONS = ("phu_an", "nha_be")
 STATION_NAMES = {"Phú An": "phu_an", "Nhà Bè": "nha_be"}
 FORECAST_COLUMNS = [
-    "station_id", "local_date", "tide_forecast_peak_m", "issued_at_local", "source_ref",
+    "station_id", "local_date", "tide_forecast_peak_m", "tide_forecast_peak_at_local",
+    "issued_at_local", "source_ref",
 ]
 
 
@@ -51,7 +52,7 @@ def download():
     print(f"{sum(record['status'] == 'downloaded' for record in records)}/{len(records)} PDFs cached")
 
 
-def parse_bulletin(path: Path, expected_date, source_url):
+def read_bulletin(path: Path, expected_date):
     result = subprocess.run(
         ["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, check=True
     )
@@ -74,11 +75,10 @@ def parse_bulletin(path: Path, expected_date, source_url):
         raise ValueError("Forecast table not found")
     table = re.split(r"Cảnh\s+báo|Ghi\s+chú|Tin\s+phát", text[table_marker.end():])[0]
     pattern = re.compile(
-        r"^\s*(?:(Phú\s+An|Nhà\s+Bè|Thủ\s+Dầu\s+Một)\s+)?"
-        r"(\d{2}/\d{2})\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)"
+        r"^\s*(?:(Phú\s+An|Nhà\s+Bè|Thủ\s+Dầu\s+Một)\s+)?(\d{2}/\d{2})\s+(\S.*)$"
     )
     rows = [match.groups() for line in table.splitlines() if (match := pattern.match(line))]
-    forecasts = []
+    station_days = []
     for start in range(0, len(rows), len(days)):
         block = rows[start:start + len(days)]
         names = {" ".join(row[0].split()) for row in block if row[0]}
@@ -87,17 +87,58 @@ def parse_bulletin(path: Path, expected_date, source_url):
         station = STATION_NAMES.get(names.pop())
         if station is None:
             continue
-        for date, (_, _, first, first_hour, second, second_hour) in zip(days, block, strict=True):
-            if not all(re.fullmatch(r"-?\d+[.,]\d{1,2}", h) for h in (first, second)):
-                continue
-            if not all(re.fullmatch(r"(?:[01]?\d|2[0-3])[.:][0-5]\d|24[.:]00", h)
-                       for h in (first_hour, second_hour)):
-                continue
-            peak = max(float(first.replace(",", ".")), float(second.replace(",", ".")))
-            forecasts.append((station, date, peak, issued, source_url))
+        station_days.extend(
+            (station, date, values.split()) for date, (_, _, values) in zip(days, block, strict=True)
+        )
+    return issued, station_days
+
+
+def tide_time(date, time, timezone):
+    if not re.fullmatch(r"(?:[01]?\d|2[0-3])[.:][0-5]\d|24[.:]00", time):
+        return pd.NaT
+    hours, minutes = map(int, re.split(r"[.:]", time))
+    return date.tz_localize(timezone) + pd.Timedelta(hours=hours, minutes=minutes)
+
+
+def parse_bulletin(path: Path, expected_date, source_url):
+    issued, station_days = read_bulletin(path, expected_date)
+    forecasts = []
+    for station, date, values in station_days:
+        if len(values) < 4:
+            continue
+        first, first_hour, second, second_hour = values[:4]
+        if not all(re.fullmatch(r"-?\d+[.,]\d{1,2}", level) for level in (first, second)):
+            continue
+        peak = max(float(level.replace(",", ".")) for level in (first, second))
+        times = [tide_time(date, time, issued.tz) for level, time in (
+            (first, first_hour), (second, second_hour),
+        ) if float(level.replace(",", ".")) == peak]
+        peak_at = min((time for time in times if pd.notna(time)), default=pd.NaT)
+        forecasts.append((station, date, peak, peak_at, issued, source_url))
     if {row[0] for row in forecasts} != set(STATIONS):
         raise ValueError("Missing usable forecast rows for Phú An or Nhà Bè")
     return pd.DataFrame(forecasts, columns=FORECAST_COLUMNS)
+
+
+EXTREMA_COLUMNS = [
+    "station_id", "nominal_date", "extreme", "at_local", "level_m", "issued_at_local", "source_ref",
+]
+
+
+def parse_bulletin_extrema(path: Path, expected_date, source_url):
+    """Keep both published peaks and troughs, including missing pairs."""
+    issued, station_days = read_bulletin(path, expected_date)
+    if {station for station, _, _ in station_days} != set(STATIONS):
+        raise ValueError("Missing forecast block for Phú An or Nhà Bè")
+    extrema = []
+    for station, date, values in station_days:
+        if len(values) != 8:
+            raise ValueError(f"Expected four tide pairs for {station} on {date.date()}")
+        for kind, level, clock in zip(("peak", "peak", "trough", "trough"), values[::2], values[1::2], strict=True):
+            at = tide_time(date, clock, issued.tz)
+            level_m = float(level.replace(",", ".")) if re.fullmatch(r"-?\d+[.,]\d{1,2}", level) else None
+            extrema.append((station, date, kind, at, level_m, issued, source_url))
+    return pd.DataFrame(extrema, columns=EXTREMA_COLUMNS)
 
 
 if __name__ == "__main__":

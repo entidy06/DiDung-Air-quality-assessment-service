@@ -20,6 +20,7 @@ from preprocess_data import (
     DATA, DAYS, LOCAL_TZ, MODIS_LAYERS, REVIEWS, available_asset, ird_observations, read_modis_window,
     read_records,
 )
+from update_modis_label_reviews import manual_review_mask
 
 ZONE_KEY = ["weather_zone_id", "local_date"]
 PAIR_KEY = ["cell_id", "local_date"]
@@ -68,7 +69,7 @@ def write_modis(path, cells, window, indices, issues):
 def load_reviews(path, cells):
     if path is None or not path.is_file():
         return pd.DataFrame(columns=REVIEWS)
-    reviews = pd.read_csv(path, dtype="string", keep_default_na=False).loc[:, REVIEWS]
+    reviews = pd.read_csv(path, dtype="string", keep_default_na=False)
     reviews = reviews.loc[reviews[REVIEWS[2:]].ne("").any(axis=1)].copy()
     in_scope = reviews.cell_id.isin(cells.cell_id)
     in_period = reviews.local_date.isin(DAYS.strftime("%Y-%m-%d"))
@@ -211,7 +212,10 @@ def main():
             "modis_counts_by_code": codes,
             "modis_utc_days_without_observation": modis_blank,
             "ird_points_in_scope_period": int(observations.in_scope_period.sum()),
-            "review_rows_with_source": int(reviews.source_ref.ne("").sum()),
+            "review_rows_with_source": int((manual_review_mask(reviews) & reviews.source_ref.ne("")).sum()),
+            "modis_evidence_rows_in_reviews": int(
+                reviews["modis_evidence_status"].ne("").sum()
+            ) if "modis_evidence_status" in reviews else 0,
             "review_labels": reviews.loc[reviews.flood_label.ne(""), "flood_label"]
             .value_counts().to_dict(),
             "input_issues": issues,

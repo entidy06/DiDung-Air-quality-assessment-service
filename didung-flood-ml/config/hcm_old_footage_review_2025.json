@@ -1,0 +1,62 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "ActionKid, đường Thảo Điền ngày 13/09/2025",
+      "url": "https://www.youtube.com/watch?v=zClVhmXKzbY",
+      "status": "exact_cell_slot_verified",
+      "note": "Tác giả ghi ngày quay trong mô tả và đọc giờ 15:45 tại 01:20. Khoảng 12:25–13:20, video cho thấy nước phủ phần đường xe chạy tại nút Xuân Thủy – Quốc Hương. Các vũng nhỏ sát lề và lối đi cạnh nhà chưa đủ căn cứ xác nhận thêm ô. Video dài 42 phút 48 giây và máy quay di chuyển."
+    },
+    {
+      "name": "ActionKid, đi xe buýt và đi bộ sau mưa ngày 18/09/2025",
+      "url": "https://www.youtube.com/watch?v=pB_r6HaJj2w",
+      "status": "road_video_without_verified_slot",
+      "note": "Mô tả cho biết ngày quay. Đoạn trên xe có biển Trường Mầm non Anh Việt Mỹ, phù hợp địa chỉ 298A Nguyễn Tất Thành. Chưa xác nhận giờ địa phương của cảnh quay. Video dài 30 phút 50 giây và máy quay di chuyển."
+    },
+    {
+      "name": "Mực Tím, mưa tối 18/09/2025 ở Bình Tân",
+      "url": "https://muctim.tuoitre.vn/tphcm-dang-co-mua-lon-canh-bao-nam-bo-co-noi-mua-hon-80mm-101250918180438266.htm",
+      "status": "area_report_without_exact_extent",
+      "note": "Phóng viên ghi nhận ngập ở khu vực quận Bình Tân cũ nhưng phần mô tả không nêu đoạn đường đủ để xác định ô."
+    },
+    {
+      "name": "Nghiên cứu xây dựng hệ thống cảnh báo ngập ở TP Thủ Đức",
+      "url": "https://ees.vnuhcmjournal.com.vn/index.php/ees/article/view/630",
+      "status": "research_without_verified_period_recordings",
+      "note": "Bài công bố mô tả camera tại các tuyến đường và ví dụ ngày 05/08/2020. Chưa tìm thấy bản ghi công khai thuộc kỳ nghiên cứu."
+    },
+    {
+      "name": "WebGIS cảnh báo ngập ở TP Thủ Đức",
+      "url": "http://chongngaphcm.info/",
+      "status": "unreachable_dns",
+      "note": "Tên miền trích trong bài nghiên cứu không phân giải được lúc rà, chưa xác minh được dữ liệu lịch sử."
+    },
+    {
+      "name": "Trung tâm Báo chí TP.HCM, quy trình phản ánh qua Cổng 1022",
+      "url": "https://ttbc-hcm.gov.vn/nguoi-dan-tphcm-dan-quen-thuoc-voi-cong-1022-1020390.html",
+      "status": "service_description_without_public_period_export",
+      "note": "Bài mô tả người dùng theo dõi kết quả phản ánh qua ứng dụng Công dân số. Chưa tìm thấy bản xuất công khai có vị trí, mốc giờ và hiện trạng từng đoạn đường trong kỳ."
+    },
+    {
+      "name": "VnExpress Marathon, camera vùng đích TP.HCM 2025",
+      "url": "https://vm.vnexpress.net/ho-chi-minh-2025/video/7719",
+      "status": "recordings_outside_study_period",
+      "note": "Camera vùng đích thuộc giải chạy tổ chức đêm 22 và rạng sáng 23/02/2025."
+    }
+  ],
+  "observations": [
+    {
+      "id": "VIDEO-0913-XT-QH",
+      "event_group_id": "HCM-20250913-THAO-DIEN-RAIN",
+      "local_date": "2025-09-13",
+      "published": "2025-10-06 19:01",
+      "source_ref": "https://www.youtube.com/watch?v=zClVhmXKzbY",
+      "place": "Giao Xuân Thủy – Quốc Hương, cạnh Highlands Coffee, Thảo Điền",
+      "mode": "mapped_point",
+      "point_lon_lat": [106.732156, 10.803289],
+      "position_uncertainty_m": 26,
+      "time": ["15:45", "16:10"],
+      "location_ref": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang/212/xuan-thuy.html",
+      "note": "Tác giả ghi ngày quay trong mô tả và đọc giờ 15:45 ở 01:20. Tại 12:25–13:20, nước đọng phủ phần đường xe chạy ngay vạch sang đường trước Highlands 64 Xuân Thủy. Mốc giờ là khoảng suy từ đoạn quay cùng hành trình, không phải thời gian bắt đầu và kết thúc ngập. Đối chiếu OSM các nút 366462080, 366404036 và điểm Highlands 6689984285. Vùng đối chiếu bao cả hai nhánh Quốc Hương giao Xuân Thủy."
+    }
+  ]
+}

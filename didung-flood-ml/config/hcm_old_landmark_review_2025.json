@@ -1,0 +1,69 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "Dân trí, cổng số 3 Trường Đại học Văn hóa ngày 08/10",
+      "url": "https://dantri.com.vn/thoi-su/nguoi-dan-nga-nhao-tren-duong-ngap-o-khu-nha-giau-thao-dien-20251008182212571.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh thấy nước phủ làn xe sát cổng số 3, ATM Vikki, hai thân cây và hàng rào vàng. Mốc trong tên tệp cho giới hạn trên của khung giờ. Ảnh bảng hiệu Hair Salon Toàn chưa được dùng vì hai danh bạ đặt cùng cửa hàng ở hai điểm cách xa nhau."
+    },
+    {
+      "name": "VOH, góc camera từ số 42 Quốc Hương ngày 08/10",
+      "url": "https://voh.com.vn/xa-hoi/tphcm-mua-lon-dien-rong-nhieu-tuyen-duong-ngap-sau-gio-tan-tam-625129.html",
+      "status": "location_corroborated",
+      "note": "Ảnh UDI MAPS nhìn sang đúng ATM, hàng rào vàng và hàng cây trước trường. Xe chạy ngập bánh ở làn sát cổng. Góc nhìn này xác nhận đoạn đường. Ảnh Tây Hoà thiếu số nhà hoặc mốc xác định ô."
+    },
+    {
+      "name": "Vikki Bank, mạng lưới ATM",
+      "url": "https://vikkibank.vn/wp-content/uploads/2025/12/Danh-sach-mang-luoi-ATM-cua-Ngan-hang-so-Vikki.docx-1.pdf",
+      "status": "landmark_address",
+      "note": "Danh sách ngân hàng xác nhận ATM của trường ở số 51 Quốc Hương."
+    },
+    {
+      "name": "Thanh Niên, đối chiếu hình dạng cổng và hàng rào Quốc Hương",
+      "url": "https://www.youtube.com/watch?v=ajYIeA1Cl98",
+      "status": "location_corroborated",
+      "note": "Khung giây 50–70 của video tháng 07/2024 cho thấy cổng, ATM và hàng rào vàng theo cùng thứ tự. Video ngoài kỳ và chỉ dùng để đối chiếu địa vật."
+    },
+    {
+      "name": "Esri World Imagery, mặt tiền Quốc Hương",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=106.7290,10.8035,106.7335,10.80705&bboxSR=4326&imageSR=4326&size=1350,1065&format=jpg&f=image",
+      "status": "location_corroborated",
+      "note": "Vị trí làn sát cổng được đối chiếu từ hàng cây mặt tiền và đoạn cong phía nam giao Thái Ly. Trường có mặt tiền giáp hai ô. Chỉ dùng phần làn xe ngập sát cổng số 3."
+    },
+    {
+      "name": "Tiền Phong, đường Trần Xuân Soạn ngày 22/10",
+      "url": "https://tienphong.vn/trieu-cuong-len-bao-dong-3-duong-menh-mong-nuoc-xe-chet-may-la-liet-o-tphcm-post1789593.tpo",
+      "status": "road_photo_without_verified_cell",
+      "note": "Ảnh xác nhận còn ngập khoảng 18:20. Biển HOTEL trong ảnh chưa đủ để xác định đoạn đường trong một ô."
+    },
+    {
+      "name": "Kinh tế Sài Gòn, ảnh triều cường ngày 06/11",
+      "url": "https://tuoitre.vn/saigontimes/trieu-cuong-dang-cao-o-nhieu-tuyen-duong-tphcm-1061156884.htm",
+      "status": "road_photo_without_verified_cell",
+      "note": "Ảnh mặt đường có EXIF 16:53:19. Chú thích nêu nhiều đường và ảnh thiếu địa vật đủ để chọn ô."
+    },
+    {
+      "name": "Báo Xây Dựng, mưa ngập ngày 11/09",
+      "url": "https://baoxaydung.vn/tphcm-mua-dong-gay-ngap-sau-cay-xanh-gay-do-mai-ton-bay-giua-duong-192250911193151046.htm",
+      "status": "road_photo_without_verified_cell",
+      "note": "Ảnh cho thấy nước phủ mặt đường. Chưa ghép được biển hiệu với địa chỉ cụ thể trong các tuyến bài nêu."
+    }
+  ],
+  "observations": [
+    {
+      "id": "NEWS-1008-QH-GATE3-DT",
+      "event_group_id": "HCM-20251008-RAIN-TIDE",
+      "local_date": "2025-10-08",
+      "published": "2025-10-08 19:52",
+      "source_ref": "https://dantri.com.vn/thoi-su/nguoi-dan-nga-nhao-tren-duong-ngap-o-khu-nha-giau-thao-dien-20251008182212571.htm",
+      "place": "Làn Quốc Hương sát cổng số 3 Đại học Văn hóa, cạnh ATM Vikki",
+      "mode": "mapped_point",
+      "road": "Quốc Hương",
+      "point_lon_lat": [106.73115, 10.8058],
+      "position_uncertainty_m": 10,
+      "time": ["16:30", "17:59:25"],
+      "location_ref": "https://image.voh.com.vn/voh/image/2025/10/08/mua2-183833.jpg",
+      "note": "Ảnh Dân trí ngap-thaodiennamanha67i2051jpg-1759921165282.jpg cho thấy cổng số 3 và nước phủ làn sát cổng. Mốc 16:30 là lúc mưa bắt đầu theo bài. Tên tệp chứa mốc 17:59:25 giờ TP.HCM, dùng làm giới hạn trên suy từ thời điểm xử lý ảnh, không phải giờ chụp EXIF. Camera UDI MAPS nhìn từ số 42, video Thanh Niên năm 2024 và ảnh nền xác nhận vị trí tương đối của ATM, hàng rào và cây ở đoạn cong phía nam giao Thái Ly. Vùng đối chiếu bán kính 10 m quanh điểm trên làn sát cổng nằm trong một ô."
+    }
+  ]
+}

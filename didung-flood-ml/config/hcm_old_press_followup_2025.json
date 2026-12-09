@@ -1,0 +1,120 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "UDC, ứng trực 05–08/11",
+      "url": "https://udc.com.vn/cong-ty-tnhh-mtv-thoat-nuoc-do-thi-tp-hcm-ung-truc-dinh-trieu-cuong-lich-su",
+      "status": "flooding_by_street_and_date",
+      "note": "Báo cáo nêu nhóm tuyến ngập ngày 05/11 và độ sâu chung. Thiếu hai đầu đoạn, giờ tại từng điểm và nhật ký mặt đường khô."
+    },
+    {
+      "name": "Trung tâm Hạ tầng, ứng phó triều tháng 11",
+      "url": "https://ttqlhtkt.hochiminhcity.gov.vn/web/neoportal/-/tin-du-bao-trieu-cuong-chieu-ngay-07-11-2025-va-ngay-08-11-2025",
+      "status": "response_without_observation_log",
+      "note": "Bài mô tả trực và triển khai biện pháp ứng phó. Thiếu nhật ký trạng thái từng đoạn đường và khung giờ."
+    },
+    {
+      "name": "HĐND TP.HCM, mưa và triều 08/10",
+      "url": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tphcm-mua-lon-ket-hop-trieu-cuong-gay-ngap-nhieu-noi",
+      "status": "segments_without_observation_time",
+      "note": "Bài nêu đoạn Thảo Điền từ Nguyễn Văn Hưởng đến Quốc Hương, nút giao An Phú và hướng về cầu vượt Cát Lái. Mốc 20:30 nói về diễn biến mưa trên diện rộng. Chưa gán giờ đó cho các đoạn."
+    }
+  ],
+  "observations": [
+    {
+      "id": "PRESS-0908-NDT-EVENING",
+      "event_group_id": "HCM-20250908-09",
+      "local_date": "2025-09-08",
+      "published": "2025-09-08 18:22",
+      "source_ref": "https://tienphong.vn/duong-bien-thanh-song-sau-mua-lon-keo-dai-tai-tphcm-post1776491.tpo",
+      "place": "Nguyễn Duy Trinh, từ Nguyễn Tư Nghiêm đến Nguyễn Tuyển",
+      "road": "Nguyễn Duy Trinh",
+      "anchors": ["Nguyễn Tư Nghiêm", "Nguyễn Tuyển"],
+      "mode": "segment",
+      "ward": "Bình Trưng",
+      "time": ["18:45", "18:45"],
+      "location_ref": "https://drvn.gov.vn/upload/2006538/20260209/QD_597-QD-SXD_f5087.pdf#page=150",
+      "note": "Chú thích ảnh nêu đoạn vẫn ngập sâu lúc 18:45 và ghi rõ hai đầu. Lấy giờ quan sát trong chú thích của bản bài hiện tại. Dùng hai đầu trên bản đồ, chiều dài báo nêu là ước tính. Khung trước 18:00 đã có hai ô trong v6."
+    },
+    {
+      "id": "PRESS-0918-VVK",
+      "event_group_id": "HCM-20250918-RAIN",
+      "local_date": "2025-09-18",
+      "published": "2025-09-18 20:02",
+      "source_ref": "https://svvn.tienphong.vn/mua-xoi-xa-tai-tphcm-xe-chet-may-la-liet-nguoi-dan-vat-va-chong-ngap-post1779397.tpo",
+      "place": "Võ Văn Kiệt, giữa Hồ Học Lãm và An Dương Vương",
+      "road": "Võ Văn Kiệt",
+      "anchors": ["Hồ Học Lãm", "An Dương Vương"],
+      "mode": "segment",
+      "note": "Ảnh và chú thích nêu hai đầu đoạn. Thiếu giờ quan sát riêng và cần rà đúng làn đường với hình học nhiều nhánh."
+    },
+    {
+      "id": "PRESS-1008-QH-PAGODA",
+      "event_group_id": "HCM-20251007-09-RAIN-TIDE",
+      "local_date": "2025-10-08",
+      "published": "2025-10-08 19:23",
+      "source_ref": "https://thanhnien.vn/tphcm-mua-lon-nuoc-ngap-gan-3-tieng-tren-duong-quoc-huong-185251008182440274.htm",
+      "place": "Mặt đường Quốc Hương trước chùa An Hòa",
+      "road": "Quốc Hương",
+      "mode": "address_frontage",
+      "ward": "An Khánh",
+      "address_lon_lat": [106.73118528419253, 10.80585552055151],
+      "time": ["17:14", "17:15"],
+      "location_ref": "https://www.openstreetmap.org/node/9587300726",
+      "note": "Ảnh cho thấy ngập trước cổng chùa số 42. EXIF DateTimeOriginal của ảnh edit_photo_qpbelmxcyy-1759924171.jpg ghi 08/10/2025 17:14:34, không có múi giờ, phù hợp diễn biến chiều trong bài. Vị trí là hình chiếu gần nhất của điểm chùa lên tim đường Quốc Hương (OSM 32580686), cách 26,8 m. Vùng mặt tiền còn giao hai ô, giữ giờ và vị trí ứng viên."
+    },
+    {
+      "id": "PRESS-1108-THD-NB",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-08",
+      "published": "2025-11-08 19:52",
+      "source_ref": "https://dantri.com.vn/thoi-su/duong-trung-tam-tphcm-ngap-sau-mua-lon-nguoi-dan-bi-bom-dat-xe-20251108193318781.htm",
+      "place": "Giao Trần Hưng Đạo – Nguyễn Biểu",
+      "road": "Trần Hưng Đạo",
+      "anchors": ["Nguyễn Biểu"],
+      "mode": "crossing",
+      "time": ["18:00", "19:52"],
+      "note": "Bài ghi rõ giao lộ ngập sau mưa và lực lượng CSGT chở người qua. Đợt mưa bắt đầu 17:30, kéo dài hơn một giờ. Dùng khung xác định từ diễn biến sau mưa và giờ công bố, thiếu giờ quan sát riêng."
+    },
+    {
+      "id": "PRESS-1108-DT158",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-08",
+      "published": "2025-11-09 08:42",
+      "source_ref": "https://cand.vn/xa-hoi/tp-ho-chi-minh-mot-thanh-nien-nghi-bi-dien-giat-tu-vong-khi-di-qua-duong-ngap-nuoc--i787500/",
+      "place": "Mặt đường trước số 158–160 Đề Thám",
+      "road": "Ðề Thám",
+      "mode": "address_frontage",
+      "address_lon_lat": [106.6947923, 10.7655652],
+      "time": ["19:45", "20:15"],
+      "location_ref": "https://cauonglanh.vn/dia-diem/sieu-thi-bach-hoa-xanh-158-160-de-tham",
+      "note": "Báo Công an Nhân dân xác nhận nước ngập trước số nhà vào gần 20:00. Dân trí và Tuổi Trẻ cùng xác nhận gần 20:00. Dùng cách viết tên đường của OSM (way 723605445) và tọa độ từ mục địa chỉ trên bản đồ số để khoanh mặt tiền."
+    },
+    {
+      "id": "PRESS-1120-NVL-NTT",
+      "event_group_id": "HCM-20251119-20-TIDE",
+      "local_date": "2025-11-20",
+      "published": "2025-11-20 19:31",
+      "source_ref": "https://tuoitre.vn/nhieu-nguoi-dan-tp-hcm-uot-nhep-gio-tan-tam-du-troi-khong-mua-20251120181049793.htm",
+      "place": "Nguyễn Văn Linh gần giao Nguyễn Thị Thập",
+      "road": "Nguyễn Văn Linh",
+      "anchors": ["Nguyễn Thị Thập"],
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "note": "Nguồn nêu đoạn ngập cục bộ khoảng 200 m cạnh giao lộ. Mốc 16:30 nói về lúc triều lên trên nhiều tuyến, chưa dùng để gán khung cho mặt đường ở giao lộ."
+    },
+    {
+      "id": "PRESS-1121-DTT",
+      "event_group_id": "HCM-20251120-21-TIDE",
+      "local_date": "2025-11-21",
+      "published": "2025-11-21 19:07",
+      "source_ref": "https://tuoitre.vn/hoc-sinh-tp-hcm-loi-nuoc-gio-tan-truong-do-trieu-cuong-dat-dinh-20251121180032745.htm",
+      "place": "Cuối đường Đặng Thùy Trâm, khu vực trường học",
+      "road": "Đặng Thùy Trâm",
+      "mode": "road",
+      "ward": "Bình Lợi Trung",
+      "time": ["18:00", "18:00"],
+      "location_ref": "https://thpttranvangiau.hcm.edu.vn/Bandomb",
+      "note": "Bài ghi khoảng 100 m cuối đường và lúc 18:00 nước chưa rút. Địa chỉ trường nằm trong hẻm 203. Giữ mốc giờ, cần ảnh hoặc thêm địa vật để ràng buộc đúng phần cuối tuyến."
+    }
+  ]
+}

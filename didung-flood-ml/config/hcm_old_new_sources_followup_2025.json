@@ -1,0 +1,291 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "Người Lao Động, mưa ngày 11/09",
+      "url": "https://tuoitre.vn/nld/tp-hcm-mua-lon-dien-rong-nhieu-noi-ngap-nang-196250911192000624.htm",
+      "status": "rain_and_traffic_without_exact_flood_observation",
+      "note": "Ghi nhận mưa từ 16:00–17:00 và ùn xe tại ngã tư Bình Thái. Cần thêm bằng chứng ngập mặt đường tại giao lộ."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, mưa ngày 11/09",
+      "url": "https://tuoitre.vn/plo/tphcm-mua-lon-loc-xoay-cay-do-khap-noi-109870033.htm",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Ảnh ghi nhận ngập trên Nguyễn Ảnh Thủ; chú thích thiếu số nhà, giao lộ và giờ riêng."
+    },
+    {
+      "name": "VTV9, tư liệu chống ngập",
+      "url": "https://vtv9.vtv.vn/index.php/tp-hcm-loay-hoay-chong-ngap-cuc-bo",
+      "status": "historical_footage_outside_period",
+      "note": "Phóng sự xác định cảnh ngập Trần Xuân Soạn lấy từ đợt triều năm 2024."
+    },
+    {
+      "name": "Người Lao Động, ngập Nguyễn Hoàng ngày 08/10",
+      "url": "https://tuoitre.vn/nld/giao-thong-phia-dong-tp-hcm-roi-loan-trong-con-mua-ngap-196251008195243922.htm",
+      "status": "road_without_exact_extent",
+      "note": "Ghi nhận đường Nguyễn Hoàng ngập lúc 19:00; ảnh và chú thích chưa xác định được đoạn trong một ô."
+    },
+    {
+      "name": "Tiền Phong, ngập giờ tan tầm ngày 08/10",
+      "url": "https://tienphong.vn/xe-chet-may-nguoi-dan-tphcm-loi-bi-bom-gio-tan-tam-post1785342.tpo",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Phóng sự xác nhận ngập trên nhiều tuyến. Cần định vị và chốt thời gian của các cảnh tại từng ô trước khi gán nhãn."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, đường Rạch Cùng ngày 22/10",
+      "url": "https://tuoitre.vn/plo/trieu-cuong-dang-cao-nguoi-dan-bi-bom-loi-ve-nha-trong-dem-109876998.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Hai tim đường cắt Rạch Cùng tại cùng một điểm. Chú thích ảnh tại ngã ba và EXIF xác nhận một ô–khung. Cảnh gần bến đò chưa xác định được là ở ô nào trong hai ô quanh lối lên bến."
+    },
+    {
+      "name": "VTV, bến phà Phú Định ngày 23/10",
+      "url": "https://vtv.vn/ngap-sau-ngay-canh-cong-trinh-chong-ngap-o-tp-ho-chi-minh-100251024135655067.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Phóng sự nêu mặt đường tại bến phà Phú Định bị ngập lúc 18:00 ngày 23/10."
+    },
+    {
+      "name": "Người Lao Động, triều chiều 23/10 tại khu Nam",
+      "url": "https://tuoitre.vn/nld/trieu-cuong-dang-cao-nhieu-tuyen-duong-o-tp-hcm-ngap-nang-196251023190259846.htm",
+      "status": "mapped_junctions_without_capture_slot",
+      "note": "Ảnh xác nhận hai giao lộ ngập. Bài ghi triều dâng từ khoảng 16:00 ở nhiều nơi; mốc từ tên tệp CDN của hai ảnh khoảng 18:49, còn giờ chụp chưa rõ."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, cuối đường Bình Quới đêm 24/10",
+      "url": "https://tuoitre.vn/plo/nguoi-dan-tphcm-thuc-trang-dem-ung-pho-voi-trieu-cuong-lich-su-109877455.htm",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Ghi nhận ngập cuối đường và rạng sáng còn nhiều nơi ngập; bài chưa chỉ rõ mặt đường nào ngập tại từng khung giờ."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, Bình Quới sáng 25/10",
+      "url": "https://tuoitre.vn/plo/trieu-cuong-dat-dinh-nhieu-tuong-nha-o-phuong-binh-quoi-bi-do-sap-109877529.htm",
+      "status": "alley_photos_without_exact_extent",
+      "note": "Bài cho thấy hẻm ngập sau đợt triều 24–25/10; thiếu tên hẻm và giờ quan sát từng cảnh."
+    },
+    {
+      "name": "Tiền Phong, mưa ngập ngày 28/10",
+      "url": "https://tienphong.vn/post-1791195.html",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Ảnh và bài xác nhận ngập Tô Ngọc Vân và Linh Đông. Mốc gần 16:00 áp dụng cho mưa trên diện rộng; chưa định vị được đường ngập trong mỗi ảnh tới ô."
+    },
+    {
+      "name": "Znews, ngập cạnh Công viên Làng Hoa ngày 28/10",
+      "url": "https://lifestyle.zingnews.vn/duong-thanh-song-sau-mua-lon-nguoi-dan-tphcm-vat-va-di-chuyen-post1597848.html",
+      "status": "park_frontage_without_capture_slot",
+      "note": "Ảnh xác nhận một đoạn Nguyễn Văn Khối cạnh công viên. Chú thích thiếu điểm cụ thể trong mặt tiền công viên và giờ quan sát."
+    },
+    {
+      "name": "Báo Mới đăng lại Tiền Phong, ngập Nguyễn Văn Khối ngày 28/10",
+      "url": "https://baomoi.com/can-canh-diem-den-ngap-ung-cu-mua-la-hoa-song-o-tphcm-c53609802.epi",
+      "status": "syndicated_copy_of_reviewed_article",
+      "note": "Đối chiếu sau phân giải nguồn cho thấy đây là bản đăng lại bài Tiền Phong ID 1791255 đã rà. Không tính nguồn độc lập."
+    },
+    {
+      "name": "Công an TP.HCM, báo cáo đợt triều cuối tháng 10",
+      "url": "https://baomoi.com/tphcm-trieu-cuong-cuoi-thang-10-khien-hang-ngan-ho-dan-bi-anh-huong-c53611356.epi",
+      "status": "retrospective_without_road_slots",
+      "note": "Bài dẫn báo cáo về thiệt hại tại Bình Quới, Bình Mỹ, Đông Thạnh và An Phú Đông. Các ghi nhận không có cả đoạn đường lẫn thời điểm quan sát."
+    },
+    {
+      "name": "Người Lao Động, mưa sáng ngày 01/11",
+      "url": "https://tuoitre.vn/nld/tp-hcm-mua-trang-troi-ngay-cuoi-tuan-196251101113353157.htm",
+      "status": "weather_report_without_flood_observation",
+      "note": "Ghi nhận thời gian mưa và khu vực mưa. Thiếu quan sát trạng thái mặt đường."
+    },
+    {
+      "name": "TTXVN, triều ngày 05/11",
+      "url": "https://baotintuc.vn/tp-ho-chi-minh-trieu-cuong-dang-cao-nhieu-tuyen-duong-ngap-sau-post586023.html",
+      "status": "no_site_specific_capture_slot",
+      "note": "Ảnh báo cho thấy đường Võ Văn Kiệt gần cầu Calmette bị ngập. Bài có mốc 16:00 cho nhóm tuyến, nhưng thiếu mốc riêng của ảnh gần cầu."
+    },
+    {
+      "name": "Mực Tím, Thanh Đa ngày 06/11",
+      "url": "https://muctim.tuoitre.vn/chieu-toi-6-11-nhieu-khu-vuc-o-tphcm-ngap-nang-do-trieu-cuong-101251106190754593.htm",
+      "status": "timed_photos_without_exact_road_location",
+      "note": "Ảnh 17:00 ghi cảnh nước vào nhà. Ảnh mặt đường có mốc 18:30 nhưng thiếu địa chỉ hoặc hình học chốt một ô."
+    },
+    {
+      "name": "HTV, ngập cạnh ga Đại học Quốc gia sáng 12/11",
+      "url": "https://htv.vn/sang-12-11-mua-lon-khien-nhieu-tuyen-duong-tp-ho-chi-minh-ngap-cuc-bo-giao-thong-un-u-222251112091035014.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh xác nhận nước trên mặt đường cạnh ga. Các ảnh về đường Bình Tây và Tôn Đức Thắng xác nhận mưa hoặc ùn xe nhưng chưa đủ để chốt nhãn ngập tại từng điểm."
+    },
+    {
+      "name": "Người Lao Động, mưa sáng 12/11",
+      "url": "https://tuoitre.vn/nld/mua-keo-dai-o-tphcm-sang-nay-va-cham-duong-ngap-giao-thong-un-tac-khap-noi-196251112100132928.htm",
+      "status": "road_without_exact_extent",
+      "note": "Bài xác nhận đợt mưa bắt đầu khoảng 06:00. Video xác nhận ngập Cầu Xây nhưng còn thiếu vị trí cụ thể. Ghi nhận các cầu và vòng xoay khác chủ yếu nói về ùn xe."
+    },
+    {
+      "name": "Thanh Niên, ngập An Lạc sáng 12/11",
+      "url": "https://thanhnien.vn/phuong-lun-nhanh-nhat-tphcm-nuoc-ngap-lenh-lang-nhieu-duong-sau-con-mua-sang-nay-185251112091516552.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh img4522 có ngày giờ EXIF và GPS khớp sáng 12/11. Các ảnh img4523–img4531 được kiểm tra có ngày máy ảnh 09/04/2026, nên không dùng các mốc EXIF đó."
+    },
+    {
+      "name": "Thanh Niên, tổng hợp Sở Nông nghiệp và Môi trường ngày 13/11",
+      "url": "https://thanhnien.vn/trieu-cuong-vuot-lich-su-o-tphcm-nhieu-phuong-xa-ngap-nang-sau-nhat-12-m-185251113160520733.htm",
+      "status": "retrospective_without_road_slots",
+      "note": "Số liệu thiệt hại và mực nước theo đợt triều. Các đoạn ngoài địa giới cũ và ngập hoa màu không thuộc bảng nhãn mặt đường."
+    },
+    {
+      "name": "Thanh Niên, đường Trần Xuân Soạn ngày 20/11",
+      "url": "https://thanhnien.vn/tphcm-2000-bao-cat-duoc-dap-san-duong-tran-xuan-soan-van-lo-ngap-185251121115429417.htm",
+      "status": "photos_without_capture_slot",
+      "note": "Ảnh mặt đường dưới cầu ngập nhưng ảnh thiếu giờ chụp; bài dùng mốc chiều hoặc chiều tối."
+    },
+    {
+      "name": "TTXVN, khu Nam chiều 20/11",
+      "url": "https://baotintuc.vn/tp-ho-chi-minh-trieu-cuong-dang-cao-nhieu-tuyen-duong-ngap-sau-post586335.html",
+      "status": "timed_road_reports_with_unresolved_cell",
+      "note": "Ghi nhận D1 từ 15:30 và Trần Xuân Soạn dưới cầu Tân Thuận 2 gần 17:00. Điểm hai tim cầu cắt đường nằm ở hai ô. Ảnh D1 cho thấy ngập nhưng còn thiếu hai đầu của đoạn 500 m hoặc một địa vật khớp bản đồ."
+    },
+    {
+      "name": "Trung tâm Quản lý Hạ tầng Kỹ thuật, bản tin ngày 20–21/11",
+      "url": "https://ttqlhtkt.hochiminhcity.gov.vn/-/tin-du-bao-trieu-cuong-chieu-ngay-13-11-2025-va-ngay-14-11-2025?inheritRedirect=true",
+      "status": "forecast_without_surface_observation",
+      "note": "Tiêu đề và nội dung ghi kỳ 20–21/11 dù slug còn ngày 13–14/11. Bản tin liệt kê tuyến dễ ngập theo ngưỡng triều, chưa có quan sát mặt đường tại từng thời điểm."
+    },
+    {
+      "name": "Tiền Phong, Rạch Cùng ngày 21/11",
+      "url": "https://tienphong.vn/nguoi-dan-dung-tam-chan-dap-bao-cat-chong-trieu-cuong-o-tphcm-post1798391.tpo",
+      "status": "ferry_access_spans_multiple_cells",
+      "note": "Bài xác nhận mặt đường bờ Bình Đông cạnh bến Phú Định ngập sâu. Vùng cạnh bến giao hai ô và giờ chụp chưa xác định từ các ảnh đã xem."
+    },
+    {
+      "name": "Lao Động, Rạch Cùng ngày 21/11",
+      "url": "https://laodong.vn/xa-hoi/trieu-cuong-dang-cao-nguoi-dan-vung-trung-thap-o-tphcm-chat-vat-di-chuyen-1613220.ldo",
+      "status": "unreadable_article_body",
+      "note": "Kết quả chỉ mục bản tiếng Hàn cho biết khoảng 17:00 có ngập tại khu bến. Chưa đọc được bài gốc và ảnh để xác định một ô."
+    },
+    {
+      "name": "Znews, Phạm Hữu Lầu tối 21/11",
+      "url": "https://lifestyle.zingnews.vn/trieu-cuong-ngap-nang-tphcm-post1604854.html",
+      "status": "numbered_frontage_without_mapped_position",
+      "note": "Bài ghi lúc khoảng 20:00 vẫn ngập. Ảnh ngập có bảng số nhà trên Phạm Hữu Lầu, nhưng bản đồ đã tra chưa định vị chắc chắn được mặt tiền này."
+    },
+    {
+      "name": "Dân trí, Phạm Hữu Lầu tối 21/11",
+      "url": "https://dantri.com.vn/thoi-su/trieu-cuong-dang-cao-nguoi-dan-tphcm-chat-vat-trong-dem-ngap-20251121211507707.htm",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Phóng sự xác nhận tình trạng ngập trên tuyến. Thân bài chưa ghi đoạn hoặc giờ riêng đủ chốt một ô–khung."
+    },
+    {
+      "name": "Trang tin Đảng bộ TP.HCM, ứng phó triều ngày 22/11",
+      "url": "https://hcmcpv.org.vn/tin-tuc/thanh-pho-ho-chi-minh-chu-dong-ung-pho-trieu-cuong-vuot-bao-dong-3-1491940477",
+      "status": "response_without_in_scope_road_observation",
+      "note": "Các đoạn ghi nhận cụ thể thuộc Thủ Dầu Một hoặc Lái Thiêu. Những biện pháp ứng phó và tín hiệu triều chung chỉ dùng làm bối cảnh."
+    }
+  ],
+  "observations": [
+    {
+      "id": "NEWS-1022-RC-DAT-TQN",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "local_date": "2025-10-22",
+      "source_ref": "https://tuoitre.vn/plo/trieu-cuong-dang-cao-nguoi-dan-bi-bom-loi-ve-nha-trong-dem-109876998.htm",
+      "place": "Ngã ba Rạch Cùng – Đình An Tài – Trịnh Quang Nghị",
+      "road": "Rạch Cùng",
+      "anchors": ["Đình An Tài"],
+      "mode": "crossing",
+      "ward": "Bình Đông",
+      "time": ["18:16", "18:17"],
+      "location_ref": "https://cdn2.tuoitre.vn/plo/image/Uploaded/conglinh/2025_10_22/dsc-6917-trieu-cuong-dang-cao-nguoi-dan-tphcm-bi-bom-loi-ve-trong-dem-9712-7364.jpg",
+      "note": "Bài xác nhận ngập ở ngã ba. Ảnh mặt đường ngập đặt liền sau mô tả ngã ba có EXIF DateTimeOriginal 22/10/2025 18:16:21. Hai cách ghép tim đường Đình An Tài và Trịnh Quang Nghị đều cho cùng ô."
+    },
+    {
+      "id": "NEWS-1023-PD-PHA",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "local_date": "2025-10-23",
+      "published": "2025-10-24 16:15",
+      "source_ref": "https://vtv.vn/ngap-sau-ngay-canh-cong-trinh-chong-ngap-o-tp-ho-chi-minh-100251024135655067.htm",
+      "place": "Mặt đường Phú Định tại lối lên bến phà Phú Định",
+      "road": "Phú Định",
+      "mode": "address_frontage",
+      "ward": "Phú Định",
+      "address_lon_lat": [106.6190201, 10.7106065],
+      "time": ["18:00", "18:00"],
+      "location_ref": "https://www.openstreetmap.org/node/1846671346",
+      "note": "Phóng sự công bố ngày 24/10 và xác định cảnh ngập hôm trước. Bài nêu mốc 18:00 tại bến phà Phú Định và nói rõ nước phủ đường giao thông. Giữ giờ theo lời phóng viên, chưa có giờ chụp độc lập."
+    },
+    {
+      "id": "NEWS-1023-NVL-NTT",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "local_date": "2025-10-23",
+      "published": "2025-10-23 20:10",
+      "source_ref": "https://tuoitre.vn/nld/trieu-cuong-dang-cao-nhieu-tuyen-duong-o-tp-hcm-ngap-nang-196251023190259846.htm",
+      "place": "Giao Nguyễn Văn Linh – Nguyễn Thị Thập",
+      "road": "Nguyễn Văn Linh",
+      "anchors": ["Nguyễn Thị Thập"],
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "location_ref": "https://cdn2.tuoitre.vn/nld/291774122806476800/2025/10/23/z7148051441126edcc8459e790c346c53431de438c7022-1761220148012773032295.jpg",
+      "note": "Chú thích ảnh xác nhận mặt đường tại giao lộ. Mốc 16:00 của bài là khởi đầu đợt triều trong khu vực; ảnh thiếu giờ chụp để bổ sung một khung mới."
+    },
+    {
+      "id": "NEWS-1023-NLB-HQV",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "local_date": "2025-10-23",
+      "published": "2025-10-23 20:10",
+      "source_ref": "https://tuoitre.vn/nld/trieu-cuong-dang-cao-nhieu-tuyen-duong-o-tp-hcm-ngap-nang-196251023190259846.htm",
+      "place": "Giao Nguyễn Lương Bằng – Hoàng Quốc Việt",
+      "road": "Nguyễn Lương Bằng",
+      "anchors": ["Hoàng Quốc Việt"],
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "location_ref": "https://cdn2.tuoitre.vn/nld/291774122806476800/2025/10/23/z7148050847449c092ded7afce352d7dd134fde77a67b7-17612201486631676461982.jpg",
+      "note": "Chú thích ảnh xác nhận giao lộ ngập; ảnh thiếu giờ chụp riêng. Lưu ở mức ô–ngày."
+    },
+    {
+      "id": "NEWS-1112-GA-DHQG",
+      "event_group_id": "HCM-20251112-RAIN",
+      "local_date": "2025-11-12",
+      "source_ref": "https://htv.vn/sang-12-11-mua-lon-khien-nhieu-tuyen-duong-tp-ho-chi-minh-ngap-cuc-bo-giao-thong-un-u-222251112091035014.htm",
+      "place": "Đường song hành Xa lộ Hà Nội, mặt đường sát ga metro Đại học Quốc gia",
+      "road": "Song Hành Xa Lộ Hà Nội",
+      "mode": "address_frontage",
+      "address_lon_lat": [106.801129, 10.866422],
+      "time": ["06:00", "08:52"],
+      "location_ref": "https://htv.mediacdn.vn/thumb_w/834/155334506109014016/2025/11/12/3745998944086953320-176291228887543120696.jpg",
+      "note": "Ảnh HTV cho thấy nước phủ mặt đường sát thân ga. Đối chiếu vị trí ga OSM node 11586280333 và đoạn song hành way 860286633. Khung suy theo đợt mưa bắt đầu khoảng 06:00 trong bài Người Lao Động cùng ngày và mốc 08:51 trong tên tệp CDN của HTV; không có giờ chụp chính xác."
+    },
+    {
+      "id": "NEWS-1112-HHL-VVK",
+      "event_group_id": "HCM-20251112-RAIN",
+      "local_date": "2025-11-12",
+      "source_ref": "https://thanhnien.vn/phuong-lun-nhanh-nhat-tphcm-nuoc-ngap-lenh-lang-nhieu-duong-sau-con-mua-sang-nay-185251112091516552.htm",
+      "place": "Hồ Học Lãm gần nút Võ Văn Kiệt",
+      "road": "Hồ Học Lãm",
+      "mode": "address_frontage",
+      "ward": "An Lạc",
+      "address_lon_lat": [106.6112583333, 10.7215833333],
+      "time": ["08:17", "08:18"],
+      "location_ref": "https://images2.thanhnien.vn/528068263637045248/2025/11/12/img4522-1762912976582911307053.jpg",
+      "note": "Ảnh gốc xác nhận ngập mặt đường. EXIF có 08:17:54, GPS 01:17:53 UTC và sai số ngang khoảng 14,25 m. Tọa độ cách tim Hồ Học Lãm khoảng 10 m; phần mặt đường quanh điểm nằm trong một ô."
+    },
+    {
+      "id": "NEWS-1120-TXS-TT2",
+      "event_group_id": "HCM-20251121-TIDE",
+      "local_date": "2025-11-20",
+      "published": "2025-11-20 19:43",
+      "source_ref": "https://baotintuc.vn/tp-ho-chi-minh-trieu-cuong-dang-cao-nhieu-tuyen-duong-ngap-sau-post586335.html",
+      "place": "Trần Xuân Soạn dưới chân cầu Tân Thuận 2",
+      "road": "Trần Xuân Soạn",
+      "anchors": ["Cầu Tân Thuận 2"],
+      "mode": "crossing",
+      "ward": "Tân Thuận",
+      "time": ["16:30", "17:00"],
+      "location_ref": "https://media3.baotintuc.vn/images/jNiC5fjfBnlcnmPwvLXitjWzW3AQ21Sg_b_ihYpuQjamghfZLld7PDebiq9Wgp7qQ0QrWZqrcXs9TINxx16IdYhXFgVa37jLa4GHikVbTn4/tc16.jpg.avif",
+      "note": "Ảnh và lời phóng viên xác nhận đường dưới cầu ngập gần 17:00. Giao của tim đường với hai nhánh cầu trải qua ranh hai ô; giữ ghi nhận ở mức vị trí ứng viên và khung."
+    },
+    {
+      "id": "NEWS-1121-RC-BENDA",
+      "event_group_id": "HCM-20251121-TIDE",
+      "local_date": "2025-11-21",
+      "published": "2025-11-21 20:12",
+      "source_ref": "https://tienphong.vn/nguoi-dan-dung-tam-chan-dap-bao-cat-chong-trieu-cuong-o-tphcm-post1798391.tpo",
+      "place": "Đường Rạch Cùng gần bến phà Phú Định, bờ Bình Đông",
+      "road": "Rạch Cùng",
+      "mode": "road",
+      "ward": "Bình Đông",
+      "note": "Phóng viên xác nhận mặt đường bờ Bình Đông ngập 30–50 cm. Giữ ghi nhận tại tuyến và ngày. Cần thêm hình học tại điểm quay và giờ quan sát để chốt ô–khung."
+    }
+  ]
+}

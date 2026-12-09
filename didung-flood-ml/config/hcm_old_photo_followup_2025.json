@@ -1,0 +1,117 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "VOV, tổng hợp đợt triều tháng 11",
+      "url": "https://vov.gov.vn/tphcm-trieu-cuong-dat-dinh-nhieu-tuyen-duong-va-khu-dan-cu-ngap-sau-dtnew-1125523",
+      "status": "retrospective_without_cell_observation",
+      "note": "Bài cập nhật ngày 17/11 nhưng dẫn số liệu và ghi nhận của đợt đầu tháng 11. Thiếu vị trí và giờ quan sát cùng một mặt đường."
+    },
+    {
+      "name": "Công an Nhân dân, phương án chống ngập khi hồ Dầu Tiếng xả lũ",
+      "url": "https://cand.vn/xay-dung-phuong-an-chong-ngap-cho-tp-ho-chi-minh-khi-ho-dau-tieng-xa-lu-post789073.html",
+      "status": "management_context_without_observation_log",
+      "note": "Bài mô tả vận hành hồ và nguy cơ hạ du, thiếu nhật ký tình trạng mặt đường theo vị trí và thời gian."
+    }
+  ],
+  "observations": [
+    {
+      "id": "PHOTO-0910-QL50-GPS",
+      "event_group_id": "HCM-20250908-09",
+      "local_date": "2025-09-10",
+      "published": "2025-09-11 05:45",
+      "source_ref": "https://thanhnien.vn/tphcm-co-mua-lon-trong-dem-nguoi-dan-chat-vat-vuot-song-tren-quoc-lo-50-185250910221109327.htm",
+      "place": "Quốc lộ 50, đoạn xã Bình Hưng gần đường số 2",
+      "road": "Quốc lộ 50",
+      "mode": "address_frontage",
+      "address_lon_lat": [106.65599166666668, 10.729777777777779],
+      "time": ["21:24", "21:25"],
+      "location_ref": "https://images2.thanhnien.vn/528068263637045248/2025/9/10/img1831-17575162907931868748252.jpg",
+      "note": "Ảnh 2 cho thấy nước phủ mặt đường ở ngay trước máy ảnh. EXIF ghi 10/09/2025 21:24:09, GPS 10°43′47.2″ Bắc, 106°39′21.57″ Đông, giờ GPS 14:24:08 UTC và sai số ngang khoảng 13,2 m. Điểm cách tim đường Quốc lộ 50 trên OSM khoảng 2,5 m; vùng rà mặt đường trọn trong một ô. Bài báo còn xác nhận tình trạng ngập trong cùng khung lúc 21:45."
+    },
+    {
+      "id": "PHOTO-1024-PTH-2792",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "local_date": "2025-10-24",
+      "published": "2025-10-25 13:08",
+      "source_ref": "https://vtv.vn/tp-ho-chi-minh-trieu-cuong-lon-nhat-trong-vong-6-nam-qua-100251025083739757.htm",
+      "place": "Hẻm 2792 Phạm Thế Hiển dẫn vào bến đò Hội Đồng",
+      "road": "Hẻm 2792 Phạm Thế Hiển",
+      "mode": "single_cell_road",
+      "time": ["18:00", "19:59"],
+      "location_ref": "https://www.openstreetmap.org/way/722053835",
+      "note": "VTV ghi nhận mặt đường trong hẻm bị ngập trong phóng sự tối 24/10. Khung giờ đối chiếu theo diễn biến ven kênh trong bài, từ lúc nước dâng khoảng 18:00 đến lúc nhiều đoạn ngập khoảng 19:00. Ảnh hẻm thiếu giờ chụp riêng. Toàn bộ tim hẻm có tên trên OSM và vùng đệm 6 m nằm trong một ô, nên chỉ gán một ô–khung."
+    },
+    {
+      "id": "PHOTO-1024-RACHCHIEC",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "local_date": "2025-10-24",
+      "published": "2025-10-24 21:27",
+      "source_ref": "https://dantri.com.vn/thoi-su/trieu-cuong-dat-dinh-o-tphcm-khien-nha-dan-ngap-nuoc-xe-co-un-tac-20251024200722865.htm",
+      "place": "Chân cầu Rạch Chiếc theo hướng từ trung tâm ra cửa ngõ phía đông",
+      "road": "Cầu Rạch Chiếc",
+      "mode": "road",
+      "time": ["18:00", "18:00"],
+      "note": "Bài ảnh ghi nước ngập tại chân cầu và mốc 18:00. Thiếu mốc xác định chính xác phần chân cầu có nước trong lưới, giữ bằng chứng ở mức địa danh."
+    },
+    {
+      "id": "PHOTO-1106-PHL-15B-EVENING",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-06",
+      "published": "2025-11-07 07:07",
+      "source_ref": "https://thanhnien.vn/hon-4-gio-song-cung-trieu-cuong-vuot-lich-su-tren-duong-pham-huu-lau-tphcm-185251106215624532.htm",
+      "place": "Giao Phạm Hữu Lầu – 15B, phía lối vào khu D1",
+      "road": "Phạm Hữu Lầu",
+      "anchors": ["Đường 15B"],
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "time": ["18:05", "18:25"],
+      "location_ref": "https://fileth.hcm.edu.vn/data/doc/2024/thphamhuulau/2024_9/24/117-quan-7-phu-luc-so-7_24920248.pdf#page=12",
+      "note": "Bài thực địa ghi đoạn gần giao 15B ngập nặng, nước kéo dài qua đỉnh triều 17:30–18:30 và đường vẫn ngập khoảng 20:00. Dùng phần nằm trong khung sau 18:00 của khoảng ngập được mô tả, không suy rộng ra toàn tuyến. Cùng nhóm đợt với nhãn khung trước đó."
+    },
+    {
+      "id": "PHOTO-1107-BQ-TT",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-07",
+      "published": "2025-11-07 20:43",
+      "source_ref": "https://thanhnien.vn/trieu-cuong-ngay-711-o-tphcm-ban-dao-thanh-da-bot-am-anh-canh-ngap-nuoc-185251107200838958.htm",
+      "place": "Mặt đường Bình Quới trước Thánh thất Bình Thạnh",
+      "road": "Bình Quới",
+      "mode": "frontage",
+      "ward": "Bình Quới",
+      "osm_way_id": 1342714940,
+      "time": ["18:00", "19:30"],
+      "location_ref": "https://www.openstreetmap.org/way/1342714940",
+      "note": "Báo ghi nước tràn vào bán đảo khoảng 18:00, ngay sau đó mặt đường trước thánh thất ngập, đến 19:30 triều rút bớt. Vùng mặt tiền trọn trong một ô và khớp kết quả rà trước trong bộ thí điểm Thanh Đa."
+    },
+    {
+      "id": "PHOTO-1107-BQ-376",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-07",
+      "published": "2025-11-07 20:43",
+      "source_ref": "https://thanhnien.vn/trieu-cuong-ngay-711-o-tphcm-ban-dao-thanh-da-bot-am-anh-canh-ngap-nuoc-185251107200838958.htm",
+      "place": "Mặt đường trước điểm tiểu học Bình Quới Tây, 376 Bình Quới",
+      "road": "Bình Quới",
+      "mode": "frontage",
+      "ward": "Bình Quới",
+      "osm_way_id": 907749708,
+      "time": ["18:00", "19:30"],
+      "location_ref": "https://th-thcsbinhquoitay.hcm.edu.vn/lienhe",
+      "note": "Bài ghi nhầm tên Bình Thới Tây, đồng thời xác định trường tiểu học nằm trên đường Bình Quới. Danh mục trường năm 2025 và website nhà trường ghi điểm tiểu học Bình Quới Tây tại 376 Bình Quới, trùng đối tượng OSM 907749708. Dùng vùng mặt tiền của điểm tiểu học."
+    },
+    {
+      "id": "PHOTO-1107-PHL-D1",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-07",
+      "published": "2025-11-07 20:45",
+      "source_ref": "https://znews.vn/trieu-cuong-dat-dinh-nguoi-dan-tphcm-vat-va-giua-bien-nuoc-post1600885.html",
+      "place": "Phạm Hữu Lầu giao đường D1 theo chú thích ảnh",
+      "road": "Phạm Hữu Lầu",
+      "anchors": ["Đường D1"],
+      "mode": "crossing",
+      "ward": "Tân Mỹ",
+      "time": ["18:00", "18:00"],
+      "location_ref": "https://sgtcc.hochiminhcity.gov.vn/Files/1115/2025_112_31%20tuyen.pdf#page=19",
+      "note": "Ảnh ghi ngập lúc 18:00. Hình học OSM và hành trình xe buýt cho thấy D1 và Phạm Hữu Lầu nối qua 15B; chưa chốt vị trí riêng trong chú thích nên giữ làm đầu mối."
+    }
+  ]
+}

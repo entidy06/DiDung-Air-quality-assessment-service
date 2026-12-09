@@ -1,0 +1,45 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "SmartRealtors",
+      "url": "https://smartrealtors.vn/cap-nhat-ban-do-ngap-nuoc-thanh-pho-2020/",
+      "status": "screening_locations_only",
+      "note": "Bản cập nhật 30/11/2026 vẽ minh họa theo danh sách 24 tuyến của Sở Xây dựng, bên cạnh một ảnh bản đồ cũ chưa xác minh được ngày. Dùng tên đường tìm bài đúng kỳ, không gán nhãn từ bản đồ."
+    },
+    {
+      "name": "Bản đồ số ứng phó triều cường của Thành Đoàn",
+      "url": "https://bandotrieucuong.tuoitrethanhphobac.vn/",
+      "status": "no_study_period_records_verified",
+      "note": "Ra mắt ngày 18/10/2026. Danh sách sự cố công khai trả mảng rỗng vào ngày 06/12/2026. Chưa xác minh được bản xuất lịch sử 09–11/2025."
+    },
+    {
+      "name": "Nền tảng báo cáo ngập của thành phố",
+      "url": "https://thongtinthoatnuoc.tphcm.gov.vn/",
+      "status": "login_required",
+      "note": "Trang mở biểu mẫu đăng nhập, chưa có bản xuất lịch sử công khai để kiểm tra."
+    },
+    {
+      "name": "TTXVN về đợt triều 20–25/10/2025",
+      "url": "https://baotintuc.vn/van-de-quan-tam/ly-giai-nguyen-nhan-tp-ho-chi-minh-bi-ngap-tren-dien-rong-20251030183647828.htm",
+      "status": "location_without_observation_slot",
+      "note": "Sở Xây dựng ghi nhận ngập tại giao Võ Văn Kiệt–Hồ Học Lãm trong đợt 20–25/10. Bài không ghi ngày và giờ riêng cho giao lộ."
+    }
+  ],
+  "observations": [
+    {
+      "id": "MAP-1003-NVQ-548",
+      "event_group_id": "HCM-20251003-RAIN",
+      "local_date": "2025-10-03",
+      "published": "2025-10-03",
+      "source_ref": "https://vietnamnet.vn/chi-sau-con-mua-duong-tphcm-lai-thanh-song-nguoi-va-xe-dua-nhau-boi-tren-pho-2448855.html",
+      "location_ref": "https://www.foody.vn/ho-chi-minh/pho-ha-noi-pho-bo-pho-ga",
+      "road": "Nguyễn Văn Quá",
+      "ward": "Đông Hưng Thuận",
+      "place": "Mặt đường trước số 548 Nguyễn Văn Quá",
+      "mode": "address_frontage",
+      "address_lon_lat": [106.6314976536095, 10.8439816632163],
+      "time": ["12:30", "14:59"],
+      "note": "Ảnh w-img-7552jpg-2110 của VietNamNet cho thấy nước trên mặt đường trước số 548. Bài ghi nhận đợt ngập sau mưa bắt đầu hơn 12 giờ và đường còn ngập trước 15 giờ. Khoảng giờ dùng để xác định khung, không phải giờ chụp hay thời lượng ngập. Địa chỉ số 548 đối chiếu danh mục cơ sở công khai. Tọa độ từ metadata bản đồ của Foody; đoạn tim đường trong bán kính 20 m, thêm đệm 6 m, chỉ giao một ô. Bài không định hai đầu đoạn dài gần 1 km nên chỉ dùng mặt đường thấy trong ảnh."
+    }
+  ]
+}

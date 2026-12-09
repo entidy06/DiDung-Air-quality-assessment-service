@@ -1,0 +1,76 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "Công an Nhân dân, đường Huỳnh Tấn Phát ngày 05/11",
+      "url": "https://cand.vn/xa-hoi/mua-lon-va-trieu-cuong-nhan-chim-nhieu-tuyen-duong-tai-tp-ho-chi-minh-i787113/",
+      "status": "exact_cell_slot_verified",
+      "note": "Chú thích ảnh ghi nhận triều lên khoảng 17:00. Biển Phú Thuận và Mắt Kính Sài Gòn cùng xuất hiện trong ảnh ngập mặt đường. Ảnh bến phà và Võ Văn Kiệt thiếu điểm hoặc khung đủ chắc để gán thêm nhãn."
+    },
+    {
+      "name": "Thanh Niên, ảnh ngập giao Huỳnh Tấn Phát – Phú Thuận ngày 21/11",
+      "url": "https://thanhnien.vn/trieu-cuong-nhan-chim-nhieu-tuyen-duong-o-tphcm-nguoi-dan-vat-va-loi-nuoc-ve-nha-185251121141548451.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh toàn cảnh giao lộ có giờ gốc 17:52:44, thấy ngập làn xe và biển WeKee trên Phú Thuận. Giờ 18:10:29 có ảnh cùng tuyến Huỳnh Tấn Phát nhưng chưa xác định địa điểm đủ chính xác."
+    },
+    {
+      "name": "Tuổi Trẻ, nước ngập ở Bình Quới ngày 25/10",
+      "url": "https://tuoitre.vn/ngap-cu-chua-rut-ngap-moi-ua-toi-dan-binh-quoi-choi-voi-20251025182142609.htm",
+      "status": "road_video_or_photo_without_verified_cell_slot",
+      "note": "Biển Bình Quới 2 xuất hiện ở ảnh bên trong khu du lịch. Ảnh có biển tạm ngừng kinh doanh cho thấy ngập trên đường nhưng chưa xác định cả điểm quan sát lẫn giờ chụp."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, đường Liên Khu 4-5 ngày 01/10",
+      "url": "https://tuoitre.vn/plo/tphcm-sang-nang-chieu-mua-lon-kem-sam-chop-109873325.htm",
+      "status": "road_video_or_photo_without_verified_cell_slot",
+      "note": "Ảnh và biển hiệu xác nhận ngập đường Liên Khu 4-5. Ba ảnh đối chiếu thiếu giờ gốc, bài đăng lúc 17:11 và ghi mưa bắt đầu hơn 13:00. Chưa xác định khung đi qua mốc 15:00."
+    },
+    {
+      "name": "Đọc Nhanh, Nguyễn Duy Trinh ngày 08/09",
+      "url": "https://docnhanh.vn/video/duong-bien-thanh-song-sau-mua-lon-keo-dai-tai-tphcm-tintuc1009994",
+      "status": "already_labeled_cell_slots",
+      "note": "Đoạn Nguyễn Tư Nghiêm đến Nguyễn Tuyển và hai khung tương ứng đã có trong v13."
+    },
+    {
+      "name": "Sài Gòn Giải Phóng, hẻm Quốc lộ 1A ngày 26/10",
+      "url": "https://www.sggp.org.vn/no-luc-ung-pho-trieu-cuong-dang-cao-post820063.html",
+      "status": "road_video_or_photo_without_verified_cell_slot",
+      "note": "Ảnh chụp trưa ngày 26/10 xác nhận một hẻm ở phường Thới An ngập. Thiếu số hẻm hoặc địa vật xác định ô."
+    },
+    {
+      "name": "Tuổi Trẻ, hai đoạn Đặng Công Bỉnh qua kênh An Hạ",
+      "url": "https://tuoitre.vn/xa-ba-diem-tp-hcm-khan-cap-dap-bao-cat-ngan-trieu-cuong-tren-duong-dang-cong-binh-20251103181229328.htm",
+      "status": "dated_range_without_verified_slots",
+      "note": "UBND xã nêu hai đoạn 350 m và 200 m bị nước tràn qua trong khoảng 23–27/10. Chưa rõ thời điểm trong từng ngày."
+    }
+  ],
+  "observations": [
+    {
+      "id": "NEWS-1105-HTP-PT-CAND",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-05",
+      "published": "2025-11-05 18:24",
+      "source_ref": "https://cand.vn/xa-hoi/mua-lon-va-trieu-cuong-nhan-chim-nhieu-tuyen-duong-tai-tp-ho-chi-minh-i787113/",
+      "place": "Giao Huỳnh Tấn Phát – Phú Thuận, góc Mắt Kính Sài Gòn",
+      "mode": "crossing",
+      "road": "Huỳnh Tấn Phát",
+      "anchors": ["Phú Thuận"],
+      "time": ["17:00", "17:59"],
+      "location_ref": "https://cdn.cand.vn/images/YpUpQza0NAnvfADp60NQqVqXDYWJXQpp-J366cAJ-9_PWJz-DHhFltgBvMR1ZMnJwQsgcuBAaoozTNKgOvYiPQyX3ivSvT2MQpYvjHTEJEAFoaFoQvZPPduI_7evzwKE/z7192133791922_ffacc7e3d2cd2888e-1762342253090.jpg.avif",
+      "note": "Chú thích gắn ảnh với mốc triều khoảng 17:00. Ảnh trời còn sáng cho thấy nước phủ mặt đường ngay cạnh biển đường Phú Thuận và cửa hàng Mắt Kính Sài Gòn. Khoảng giờ dùng để xác định khung quan sát, thiếu EXIF giờ chụp."
+    },
+    {
+      "id": "NEWS-1121-HTP-PT-TN",
+      "event_group_id": "HCM-20251120-21-TIDE",
+      "local_date": "2025-11-21",
+      "published": "2025-11-21 20:14",
+      "source_ref": "https://thanhnien.vn/trieu-cuong-nhan-chim-nhieu-tuyen-duong-o-tphcm-nguoi-dan-vat-va-loi-nuoc-ve-nha-185251121141548451.htm",
+      "place": "Giao Huỳnh Tấn Phát – Phú Thuận, hướng về tòa nhà WeKee",
+      "mode": "crossing",
+      "road": "Huỳnh Tấn Phát",
+      "anchors": ["Phú Thuận"],
+      "time": ["17:52:44", "17:52:44"],
+      "location_ref": "https://images2.thanhnien.vn/528068263637045248/2025/11/21/edit_photo_nkmpirwych-1763729844.jpg",
+      "note": "Ảnh EXIF DateTimeOriginal 17:52:44 ngày 21/11 cho thấy hai phía dải phân cách Huỳnh Tấn Phát ngập ngay tại giao lộ. Biển WeKee trên nền, địa chỉ số 7 Phú Thuận, và cửa hàng Mắt Kính Sài Gòn nhận diện hướng giao lộ. Mốc riêng của ảnh được dùng thay cho giờ kể chung của bài."
+    }
+  ]
+}

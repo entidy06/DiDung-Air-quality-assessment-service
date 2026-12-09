@@ -1,4 +1,5 @@
 /.venv/
+/.data-archive/
 /data/**
 !/data/**/
 !/data/**/.gitkeep
