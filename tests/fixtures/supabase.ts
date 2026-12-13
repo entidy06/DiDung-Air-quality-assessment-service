@@ -78,10 +78,16 @@ function authError(status: number, code: string, msg: string) {
   return Response.json({ code, msg }, { status, headers: { "X-Supabase-Api-Version": "2024-01-01" } });
 }
 
+// PostgreSQL compares instants. Keep all six digits when the API sends microseconds.
+function comparable(key: string, value: string) {
+  if (key !== "valid_at") return value;
+  return value.replace(/\.(\d{1,6})Z$/, (_, fraction: string) => "." + fraction.padEnd(6, "0") + "Z");
+}
+
 function matches(row: Row, key: string, query: string) {
   const [op, ...parts] = query.split(".");
-  const value = parts.join(".");
-  const actual = String(row[key]);
+  const value = comparable(key, parts.join("."));
+  const actual = comparable(key, String(row[key]));
   switch (op) {
     case "eq": return actual === value;
     case "in": return value.slice(1, -1).split(",").includes(actual);

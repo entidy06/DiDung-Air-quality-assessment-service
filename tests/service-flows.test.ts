@@ -152,21 +152,22 @@ describe("Account API workflows", () => {
   });
 
   it("TC-06-02 edits, toggles and deletes only the selected threshold", async () => {
+    const id = "101";
     db.tables.alert_thresholds = [
-      threshold(),
-      { ...threshold(), id: "TA2", location_id: L2 },
-      { ...threshold(users.B, L2), id: "TB1" },
+      { ...threshold(), id },
+      { ...threshold(), id: "102", location_id: L2 },
+      { ...threshold(users.B, L2), id: "201" },
     ];
     for (const change of [{ threshold_value: 120 }, { is_active: false }, { is_active: true }]) {
-      const response = await editThreshold(request("/api/me/thresholds/TA1", "PATCH", change), routeId("TA1"));
+      const response = await editThreshold(request(`/api/me/thresholds/${id}`, "PATCH", change), routeId(id));
       expect(response.status).toBe(200);
       expect(await response.json()).toMatchObject(change);
       const ownerRows = await (await thresholds()).json();
-      expect(ownerRows.find((row: { id: string }) => row.id === "TA1")).toMatchObject(change);
+      expect(ownerRows.find((row: { id: string }) => row.id === id)).toMatchObject(change);
     }
-    const result = await deleteThreshold(request("/api/me/thresholds/TA1", "DELETE"), routeId("TA1"));
+    const result = await deleteThreshold(request(`/api/me/thresholds/${id}`, "DELETE"), routeId(id));
     expect(result.status).toBe(204);
-    expect(db.tables.alert_thresholds.map(row => row.id)).toEqual(["TA2", "TB1"]);
+    expect(db.tables.alert_thresholds.map(row => row.id)).toEqual(["102", "201"]);
   });
 
   it.each([
@@ -186,16 +187,19 @@ describe("Account API workflows", () => {
   });
 
   it("TC-06-05 leaves the threshold intact after another user's request and after a storage failure", async () => {
-    db.tables.alert_thresholds = [threshold()];
+    const id = "101";
+    const path = `/api/me/thresholds/${id}`;
+    db.tables.alert_thresholds = [{ ...threshold(), id }];
     await signIn("B");
-    const attempt = await editThreshold(request("/api/me/thresholds/TA1", "PATCH", { threshold_value: 125 }), routeId("TA1"));
+    const attempt = await editThreshold(request(path, "PATCH", { threshold_value: 125 }), routeId(id));
+    expect(attempt.status).toBe(404);
     expect(await attempt.json()).toEqual({ error: expect.any(String) });
-    await deleteThreshold(request("/api/me/thresholds/TA1", "DELETE"), routeId("TA1"));
+    expect((await deleteThreshold(request(path, "DELETE"), routeId(id))).status).toBe(204);
     await signIn("A");
-    expect(await (await thresholds()).json()).toEqual([expect.objectContaining({ id: "TA1", threshold_value: 100 })]);
+    expect(await (await thresholds()).json()).toEqual([expect.objectContaining({ id, threshold_value: 100 })]);
     db.failures.set("PATCH alert_thresholds", 500);
-    expect((await editThreshold(request("/api/me/thresholds/TA1", "PATCH", { threshold_value: 125 }), routeId("TA1"))).status).toBe(500);
-    expect(db.tables.alert_thresholds).toEqual([threshold()]);
+    expect((await editThreshold(request(path, "PATCH", { threshold_value: 125 }), routeId(id))).status).toBe(500);
+    expect(db.tables.alert_thresholds).toEqual([{ ...threshold(), id }]);
   });
 
   it.each([
@@ -214,14 +218,14 @@ describe("Account API workflows", () => {
   });
 
   it("TC-07-02 marks only the selected notice and returns the saved state to a new session", async () => {
-    db.tables.notifications = [notice("N1"), notice("N4")];
+    db.tables.notifications = [notice("301"), notice("304")];
     expect((await (await notifications(request("/api/me/notifications"))).json()).unread_count).toBe(2);
-    const response = await readNotice(request("/api/me/notifications/N1/read", "PATCH"), routeId("N1"));
+    const response = await readNotice(request("/api/me/notifications/301/read", "PATCH"), routeId("301"));
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ id: "N1", is_read: true });
+    expect(await response.json()).toEqual({ id: "301", is_read: true });
     await signIn("A");
     expect(await (await notifications(request("/api/me/notifications"))).json()).toEqual({
-      items: [expect.objectContaining({ id: "N1", is_read: true }), expect.objectContaining({ id: "N4", is_read: false })],
+      items: [expect.objectContaining({ id: "301", is_read: true }), expect.objectContaining({ id: "304", is_read: false })],
       unread_count: 1,
     });
   });

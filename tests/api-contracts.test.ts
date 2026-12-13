@@ -241,6 +241,16 @@ describe("API-09 · Hợp đồng đầu vào", () => {
 const site = { id: locationId, latitude: 10.78, longitude: 106.7 };
 const reading = { location_id: locationId, valid_at: now, pm2_5: 25, us_aqi: 100 };
 const hourly = { hourly: { time: ["2026-11-30T18:00"], pm2_5: [25], us_aqi: [100] } };
+const airReading = {
+  hourly_units: { pm2_5: "μg/m³" },
+  hourly: { ...hourly.hourly, european_aqi: [50] },
+};
+const camsMetadata = {
+  last_run_initialisation_time: Date.parse("2026-11-30T12:00:00Z") / 1_000,
+  last_run_availability_time: Date.parse("2026-11-30T17:00:00Z") / 1_000,
+  data_end_time: Date.parse("2026-12-01T18:00:00Z") / 1_000,
+};
+const metadataPath = "/data/cams_global/static/meta.json";
 
 describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
   it.each([
@@ -267,13 +277,21 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
 
   it("không upsert dữ liệu khi batch sau lỗi dù batch đầu đã đủ 50 kết quả", async () => {
     const sites = Array.from({ length: 51 }, (_, index) => ({ ...site, id: String(index + 1) }));
-    respond.mockImplementationOnce(() => Response.json(sites));
-    respond.mockImplementationOnce(() => Response.json(Array.from({ length: 50 }, () => hourly)));
-    respond.mockImplementationOnce(() => Response.json([]));
-    respond.mockImplementationOnce(() => new Response(null, { status: 201 }));
+    respond.mockImplementation(({ url }) => {
+      if (url.pathname === "/rest/v1/locations") return Response.json(sites);
+      if (url.pathname === metadataPath) return Response.json(camsMetadata);
+      if (url.pathname === "/v1/air-quality") {
+        const size = url.searchParams.get("latitude")?.split(",").length;
+        return Response.json(size === 50 ? Array(50).fill(airReading) : []);
+      }
+      if (url.pathname === "/rest/v1/data_sync_log") return new Response(null, { status: 201 });
+      throw new Error("Request không có fixture");
+    });
     expect((await syncAir(jobRequest())).status).toBe(500);
-    expect(calls.filter(call => call.url.pathname === "/v1/air-quality")).toHaveLength(2);
+    const batches = calls.filter(call => call.url.pathname === "/v1/air-quality");
+    expect(batches.map(call => call.url.searchParams.get("latitude")?.split(",").length)).toEqual([50, 1]);
     expect(dbCalls("air_quality_model")).toHaveLength(0);
+    expect(dbCalls("data_sync_log")[0].body).toMatchObject({ status: "failed", records_synced: 0 });
   });
 
   it.each(["summary", "action"])("từ chối advisory có %s chỉ chứa khoảng trắng", async field => {
@@ -292,14 +310,22 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
 
   it("giữ thành công khi đã ghi dữ liệu nhưng không ghi được sync log", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    respond.mockImplementationOnce(() => Response.json([site]));
-    respond.mockImplementationOnce(() => Response.json(hourly));
-    respond.mockImplementationOnce(() => new Response(null, { status: 201 }));
-    respond.mockImplementationOnce(() => dbError("QA log rejected"));
+    respond.mockImplementation(({ url }) => {
+      if (url.pathname === "/rest/v1/locations") return Response.json([site]);
+      if (url.pathname === metadataPath) return Response.json(camsMetadata);
+      if (url.pathname === "/v1/air-quality") return Response.json(airReading);
+      if (url.pathname === "/rest/v1/air_quality_model") return new Response(null, { status: 201 });
+      if (url.pathname === "/rest/v1/data_sync_log") return dbError("QA log rejected");
+      throw new Error("Request không có fixture");
+    });
     const response = await syncAir(jobRequest());
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true, records_synced: 1 });
+    expect(calls.filter(call => call.url.pathname === metadataPath)).toHaveLength(2);
     expect(dbCalls("air_quality_model")).toHaveLength(1);
+    expect(dbCalls("air_quality_model")[0].body).toEqual([{
+      ...reading, valid_at: "2026-11-30T18:00:00Z", european_aqi: 50, source: "open-meteo",
+    }]);
     expect(dbCalls("data_sync_log")[0].body).toMatchObject({ status: "success", records_synced: 1 });
     expect(log).toHaveBeenCalledWith(expect.stringContaining("data_sync_log"), {
       source: "open-meteo-air-quality", code: "42501",
@@ -317,8 +343,8 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
     expect(log).toHaveBeenCalledOnce();
   });
 
-  it("đếm số hàng ghi thực tế, kể cả lô ghi một phần và chạy lại cùng ngày UTC", async () => {
-    const notificationCounts = [1, 0];
+  it("đếm số hàng ghi thực tế, kể cả lô ghi một phần và chạy lại cùng ngày Việt Nam", async () => {
+    const insertedRows = [[{ id: 101 }], []];
     respond.mockImplementation(call => {
       switch (call.url.pathname) {
         case "/rest/v1/alert_thresholds":
@@ -329,8 +355,9 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
         case "/rest/v1/air_quality_model":
           return Response.json([reading]);
         case "/rest/v1/notifications": {
-          const count = notificationCounts.shift();
-          return new Response(null, { status: 201, headers: { "Content-Range": `*/${count}` } });
+          if (call.method === "GET") return Response.json([]);
+          if (call.method !== "POST") throw new Error("Phương thức không có fixture");
+          return Response.json(insertedRows.shift(), { status: 201 });
         }
         case "/rest/v1/data_sync_log":
           return new Response(null, { status: 201 });
@@ -343,15 +370,16 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
       expect(result.status).toBe(200);
       expect(await result.json()).toEqual({ ok: true, records_synced: count });
     }
-    const upserts = dbCalls("notifications");
+    const upserts = dbCalls("notifications").filter(call => call.method === "POST");
     expect(upserts).toHaveLength(2);
     for (const upsert of upserts) {
       expect(upsert.url.searchParams.get("on_conflict")).toBe("dedup_key");
       expect(upsert.headers.get("prefer")).toContain("resolution=ignore-duplicates");
-      expect(upsert.headers.get("prefer")).toContain("count=exact");
+      expect(upsert.headers.get("prefer")).toContain("return=representation");
+      expect(upsert.url.searchParams.get("select")).toBe("id");
       expect(upsert.body).toEqual([
-        expect.objectContaining({ dedup_key: "1:2026-11-30" }),
-        expect.objectContaining({ dedup_key: "2:2026-11-30" }),
+        expect.objectContaining({ dedup_key: "1:2026-12-01" }),
+        expect.objectContaining({ dedup_key: "2:2026-12-01" }),
       ]);
     }
     expect(dbCalls("data_sync_log").map(call => call.body)).toEqual([
