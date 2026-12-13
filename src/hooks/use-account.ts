@@ -52,7 +52,7 @@ export function useThresholds(scope: string) {
   const edit = (row: Threshold) => { setEditing(row); setMetric(row.metric); setValue(String(row.threshold_value ?? "")); setValidation(""); };
   const save = async () => {
     const parsed = Number(value);
-    if (!value.trim() || !Number.isFinite(parsed) || parsed <= 0 || (metric === "aqi" && !Number.isInteger(parsed)) || (metric === "pm25" && Math.abs(parsed * 10 - Math.round(parsed * 10)) > 1e-7)) { setValidation("Nhập số dương hợp lệ: AQI là số nguyên, PM2.5 theo bước 0,1."); return; }
+    if (!value.trim() || !Number.isFinite(parsed) || parsed <= 0 || parsed > 3000 || (metric === "aqi" && !Number.isInteger(parsed)) || (metric === "pm25" && Math.abs(parsed * 10 - Math.round(parsed * 10)) > 1e-7)) { setValidation("Nhập số dương hợp lệ (tối đa 3.000): AQI là số nguyên, PM2.5 theo bước 0,1."); return; }
     if (!editing && !locationId) { setValidation("Chọn khu vực trước khi lưu."); return; }
     setValidation("");
     const saved = await mutation.run(() => apiRequest(editing ? `/api/me/thresholds/${encodeURIComponent(editing.id)}` : "/api/me/thresholds", { method: editing ? "PATCH" : "POST", body: JSON.stringify(editing ? { threshold_value: parsed } : { location_id: locationId, metric, threshold_value: parsed }) }), "Đã lưu ngưỡng.");

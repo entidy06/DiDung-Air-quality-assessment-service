@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiDung · Bản vẽ sửa lỗi PA4</title>
+<style>
+  :root {
+    --cream:#FCECD8; --brown:#6E3511; --olive:#597928; --forest:#486C2F;
+    --sage:#91AC67; --butter:#F1E5A1; --orange:#EF6905; --crimson:#8B2626;
+    --neu-light:#FFF9F0; --neu-dark:#D9C7AE; --radius:1.25rem;
+    --raised:8px 8px 16px var(--neu-dark),-8px -8px 16px var(--neu-light);
+    --small:4px 4px 8px var(--neu-dark),-4px -4px 8px var(--neu-light);
+    --inset:inset 6px 6px 12px var(--neu-dark),inset -6px -6px 12px var(--neu-light);
+  }
+  * { box-sizing:border-box }
+  body { margin:0; font: 15px/1.5 var(--font-sans,system-ui,sans-serif) }
+  h1,h2,h3,p,dl,dd,ul { margin:0 }
+  h1 { font-size:32px; line-height:1.2 }
+  h2 { font-size:20px; margin-bottom:17px }
+  h3 { font-size:15px }
+  button,select { font:inherit; color:inherit; border:0; background:var(--cream) }
+  button,a,select,summary { cursor:pointer }
+  :focus-visible { outline:2px solid var(--forest); outline-offset:4px }
+  .app { background:var(--cream); color:var(--brown); border-radius:var(--radius); padding:24px; display:grid; gap:24px }
+  nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+  nav a { color:var(--brown); padding:6px 10px; border-radius:12px; text-decoration:none }
+  nav a:first-child { background:var(--olive); color:var(--cream); font-weight:700 }
+  .count,.new { padding:3px 8px; border-radius:10px; background:var(--butter); color:var(--brown); font-weight:700; white-space:nowrap }
+  .toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap }
+  label { display:grid; gap:5px; font-weight:600 }
+  select { padding:9px 12px; border-radius:12px; box-shadow:var(--inset); min-width:170px }
+  .grid { display:grid; grid-template-columns:1.18fr .82fr; gap:24px; align-items:start }
+  .card { min-width:0; border-radius:var(--radius); padding:25px; box-shadow:var(--raised) }
+  .controls { display:flex; flex-wrap:wrap; gap:12px }
+  .segments { display:inline-flex; gap:4px; padding:4px; border-radius:15px; box-shadow:var(--inset) }
+  .segments button { background:transparent; border-radius:11px; padding:7px 12px; white-space:nowrap }
+  .segments [aria-pressed="true"] { background:var(--olive); color:var(--cream) }
+  .action { padding:8px 13px; box-shadow:var(--small); border-radius:12px; font-weight:700 }
+  .action:hover { box-shadow:var(--raised) }
+  .action:active { box-shadow:var(--inset) }
+  .action:disabled { opacity:.65; cursor:wait }
+  .primary { background:var(--olive); color:var(--cream) }
+  .primary:hover { background:var(--forest) }
+  .chart { width:100%; display:block; margin-top:15px }
+  .chart text { font:13px system-ui,sans-serif; fill:var(--brown) }
+  .meta { font-size:13px }
+  .meta p + p { margin-top:4px }
+  .alert { color:var(--crimson); display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center }
+  .alert button { color:var(--forest); text-decoration:underline; padding:0; font-weight:700 }
+  .list { list-style:none; padding:0; display:grid; gap:12px; margin-top:12px }
+  .list li { border-radius:14px; box-shadow:var(--inset); padding:13px; display:flex; justify-content:space-between; gap:9px; flex-wrap:wrap; align-items:center }
+  .list p { font-size:14px }
+  .list button { background:none; padding:2px 0; color:var(--forest); text-decoration:underline; font-weight:700 }
+  .list button.remove { color:var(--crimson) }
+  .inline { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+  .editor { align-items:flex-end; margin-top:18px }
+  details { font-size:14px }
+  details div { margin-top:8px }
+  @media(max-width:620px) { .grid { grid-template-columns:1fr } }
+  @media(max-width:460px) { .app { padding:18px; gap:20px } .card { padding:19px } }
+  @media(prefers-reduced-motion:no-preference) { .action { transition:box-shadow .2s } }
+</style>
+<main class="app">
+  <nav aria-label="Điều hướng khu vực riêng">
+    <a href="#dashboard" aria-current="page">Tổng quan</a>
+    <a href="#app-thresholds">Ngưỡng của tôi</a>
+    <a href="#app-notifications">Thông báo <span class="count">1</span></a>
+  </nav>
+  <header class="toolbar" id="dashboard">
+    <div><h1>Điều kiện hôm nay</h1><p>Dữ liệu để tham khảo tại Bến Nghé</p></div>
+    <label>Khu vực đang xem<select><option>Bến Nghé, TP.HCM</option><option>Thủ Đức, TP.HCM</option></select></label>
+  </header>
+  <div class="grid">
+    <section class="card" aria-labelledby="air-title">
+      <h2 id="air-title">Chất lượng không khí</h2>
+      <p class="alert" role="alert">Không tải được dữ liệu. <button type="button">Thử lại</button></p>
+    </section>
+    <section class="card" aria-labelledby="forecast-title">
+      <h2 id="forecast-title">AQI theo giờ</h2>
+      <div class="controls">
+        <div class="segments" role="group" aria-label="Khoảng thời gian"><button aria-pressed="false">Lịch sử</button><button aria-pressed="true">Dự báo</button></div>
+        <div class="segments" role="group" aria-label="Chỉ số"><button aria-pressed="true">PM2.5</button><button aria-pressed="false">US AQI</button></div>
+      </div>
+      <svg class="chart" viewBox="0 0 360 130" role="img" aria-label="Dự báo PM2.5 từ 10 giờ đến 15 giờ">
+        <path d="M44 20H344M44 54H344M44 88H344" fill="none" stroke="var(--sage)" />
+        <text x="2" y="24">40</text><text x="2" y="58">20</text><text x="10" y="92">0</text>
+        <path d="M44 53L104 46L164 58L224 41L284 51L344 50" fill="none" stroke="var(--olive)" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" />
+        <text x="44" y="114" text-anchor="middle">10:00</text><text x="164" y="114" text-anchor="middle">12:00</text><text x="284" y="114" text-anchor="middle">14:00</text>
+      </svg>
+      <div class="meta">
+        <p>PM2.5 (µg/m³) · Open-Meteo / CAMS · Dữ liệu mô hình</p>
+        <p>Phát hành 08:00 · UTC+7</p>
+        <p>Hiệu lực 10:00–15:00 · UTC+7</p>
+      </div>
+    </section>
+  </div>
+  <div class="grid">
+    <section class="card" id="app-thresholds" aria-labelledby="locations-title">
+      <h2 id="locations-title">Khu vực đã lưu</h2>
+      <ul class="list">
+        <li><strong>Bến Nghé</strong><div class="inline"><button type="button" aria-label="Sửa Bến Nghé">Sửa</button><button class="remove" type="button" aria-label="Xóa Bến Nghé">Xóa</button></div></li>
+        <li><strong>Thủ Đức</strong><div class="inline"><button type="button" aria-label="Sửa Thủ Đức">Sửa</button><button class="remove" type="button" aria-label="Xóa Thủ Đức">Xóa</button></div></li>
+      </ul>
+      <div class="inline editor"><label>Khu vực<select><option>Chọn khu vực</option><option>Tân Bình</option></select></label><button class="action primary" type="button">Thêm khu vực</button></div>
+    </section>
+    <section class="card" id="app-notifications" aria-labelledby="notifications-title">
+      <h2 id="notifications-title">Thông báo của bạn</h2>
+      <p>1 chưa đọc</p>
+      <ul class="list">
+        <li><div><h3>AQI vượt ngưỡng bạn đặt</h3><p>Chỉ số AQI hiện tại là 101.</p><p class="meta">09:00 · UTC+7</p></div><div class="inline"><span class="new">Chưa đọc</span><button type="button">Đánh dấu đã đọc</button></div></li>
+        <li><div><h3>PM2.5 vượt ngưỡng bạn đặt</h3><p class="meta">Hôm qua · 18:00</p></div><small>Đã đọc</small></li>
+      </ul>
+    </section>
+  </div>
+  <details>
+    <summary>Trạng thái tải, trống và lỗi</summary>
+    <div class="meta">
+      <p>Thẻ đang tải · Đang tải dữ liệu…</p>
+      <p>Dự báo chưa xác minh · Thời điểm phát hành không khả dụng.</p>
+      <p>Thông báo trống · Bạn chưa có thông báo nào.</p>
+      <p>Danh sách trống · Bạn chưa lưu khu vực nào.</p>
+      <p>Chỉnh sửa khu vực · Bộ chọn hiện khu vực đang sửa, nút Lưu thay đổi và Hủy.</p>
+      <p class="alert">Không lưu được thay đổi. <button type="button">Thử lại</button></p>
+    </div>
+  </details>
+</main>
+</html>

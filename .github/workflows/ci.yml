@@ -24,5 +24,29 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Unit and API tests
+        run: npm test
+
       - name: Build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:4332
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: fixture-publishable
+          NEXT_PUBLIC_MAPBOX_TOKEN: ""
         run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser smoke tests
+        id: browser
+        env:
+          PLAYWRIGHT_APP_BUILT: "1"
+        run: npm run test:e2e
+
+      - name: Upload browser failure traces
+        if: failure() && steps.browser.conclusion == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-results
+          path: test-results/
+          if-no-files-found: ignore

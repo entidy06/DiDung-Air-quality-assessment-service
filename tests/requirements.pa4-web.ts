@@ -1,0 +1,277 @@
+import { expect, test, type Page } from "@playwright/test";
+import { isolateBrowser, login, waitForDashboard } from "./fixtures/browser";
+import { APP_URL, L1, L2, L3, L4 } from "./fixtures/supabase";
+
+test.beforeEach(({ context }) => isolateBrowser(context));
+test.use({ reducedMotion: "reduce" });
+
+test("TC-02-02 SCR-03 offers a PM2.5/US AQI metric switch", async ({ page }) => {
+  await login(page);
+  await waitForDashboard(page);
+  const trend = page.getByRole("region", { name: "AQI theo giờ" });
+  await expect(trend.getByText(/PM2\.5/)).toBeVisible({ timeout: 2_500 });
+  await expect(trend.getByText(/US AQI/).first()).toBeVisible({ timeout: 2_500 });
+});
+
+test("TC-03-03 SCR-04 displays the history returned for the selected location", async ({ page }) => {
+  await login(page);
+  await waitForDashboard(page);
+  await page.getByLabel("Khu vực đang xem").selectOption(L1);
+  const trend = page.getByRole("region", { name: "AQI theo giờ" });
+  const response = page.waitForResponse(result => {
+    const url = new URL(result.url());
+    return url.pathname === "/api/air-quality/history" && url.searchParams.get("locationId") === L1;
+  });
+  await trend.getByRole("button", { name: "Lịch sử" }).click();
+  expect((await response).ok()).toBe(true);
+  await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
+  await expect(trend).toContainText("UTC+7");
+});
+
+test("TC-06-04 rejects invalid threshold values on the web and saves valid ones", async ({ page }) => {
+  await login(page);
+  await waitForDashboard(page);
+  const requests: unknown[] = [];
+  await page.route("**/api/me/thresholds", route => {
+    if (route.request().method() === "POST") requests.push(route.request().postDataJSON());
+    return route.fallback();
+  });
+  const form = page.getByRole("region", { name: "Ngưỡng của tôi" });
+  const metric = form.getByRole("combobox", { name: "Chỉ số" });
+  const input = form.getByRole("spinbutton", { name: "Ngưỡng" });
+  const save = form.getByRole("button", { name: "Thêm ngưỡng" });
+
+  for (const [type, invalid, valid] of [["aqi", ["0", "-1", "10.5"], "1"], ["pm25", ["0", "-0.1", "0.15"], "0.1"]] as const) {
+    await metric.selectOption(type);
+    for (const value of invalid) {
+      await input.fill(value);
+      expect(await input.evaluate((node: HTMLInputElement) => node.checkValidity())).toBe(false);
+      await save.click();
+    }
+    await input.fill(valid);
+    expect(await input.evaluate((node: HTMLInputElement) => node.checkValidity())).toBe(true);
+    const saved = page.waitForResponse(result =>
+      new URL(result.url()).pathname === "/api/me/thresholds" && result.request().method() === "POST");
+    await save.click();
+    expect((await saved).status()).toBe(201);
+  }
+  expect(requests).toEqual([
+    expect.objectContaining({ metric: "aqi", threshold_value: 1 }),
+    expect.objectContaining({ metric: "pm25", threshold_value: 0.1 }),
+  ]);
+});
+
+test.describe("UC-05 saved locations", () => {
+  const path = "/api/me/locations";
+  const card = (page: Page) => page.getByRole("region", { name: "Khu vực đã lưu" });
+
+  async function seedLocations(page: Page, ...ids: string[]) {
+    const result = await page.request.get(path);
+    expect(result.status()).toBe(200);
+    const saved: { id: string }[] = await result.json();
+    for (const { id } of saved) expect((await page.request.delete(`${path}/${id}`)).status()).toBe(204);
+    for (const location_id of ids) expect((await page.request.post(path, { data: { location_id } })).status()).toBe(201);
+    await page.reload();
+    await waitForDashboard(page);
+  }
+
+  test("TC-05-01 saves and restores areas across browser sessions and opens their weather", async ({ page, browser }) => {
+    await login(page);
+    await seedLocations(page, L1);
+    const panel = card(page);
+    const picker = panel.getByRole("combobox", { name: "Khu vực", exact: true });
+    await page.getByRole("link", { name: "Khu vực đã lưu" }).click();
+    await expect(page).toHaveURL(/#app-saved-locations$/);
+    await picker.selectOption(L2);
+    await panel.getByRole("button", { name: "Thêm khu vực" }).click();
+    await expect(panel.getByRole("button", { name: "Thủ Đức", exact: true })).toBeVisible();
+
+    const alice = await browser.newContext({ baseURL: APP_URL });
+    const bob = await browser.newContext({ baseURL: APP_URL });
+    try {
+      await Promise.all([isolateBrowser(alice), isolateBrowser(bob)]);
+      const alicePage = await alice.newPage();
+      const bobPage = await bob.newPage();
+      await login(alicePage);
+      await login(bobPage, "B");
+      await seedLocations(bobPage, L3);
+      await expect(card(alicePage).getByRole("listitem")).toHaveCount(2);
+      await expect(card(alicePage).getByRole("button", { name: "Bến Nghé", exact: true })).toBeVisible();
+      await expect(card(alicePage).getByRole("button", { name: "Thủ Đức", exact: true })).toBeVisible();
+      await expect(card(bobPage).getByRole("listitem")).toHaveCount(1);
+      await expect(card(bobPage).getByRole("listitem")).toContainText("Khu chưa có dữ liệu");
+      await expect(card(bobPage).getByRole("button", { name: "Thủ Đức", exact: true })).toHaveCount(0);
+
+      const selected = alicePage.getByLabel("Khu vực đang xem");
+      await selected.selectOption(L2);
+      const weatherFixture = { precipitation_probability: 30, relative_humidity: 74, wind_speed: 9,
+        precipitation: 0, source: "Open-Meteo", valid_at: new Date().toISOString() };
+      await alicePage.route(url => url.pathname === "/api/weather/current" && url.searchParams.get("locationId") === L1,
+        route => route.fulfill({ json: weatherFixture }));
+      const area = card(alicePage).getByRole("button", { name: "Bến Nghé", exact: true });
+      await expect(area).toHaveAttribute("aria-expanded", "false");
+      await area.click();
+      await expect(card(alicePage).getByRole("heading", { name: "Thời tiết tại Bến Nghé" })).toBeVisible();
+      await expect(card(alicePage)).toContainText("74%");
+      await expect(card(alicePage)).toContainText("Open-Meteo");
+      await expect(selected).toHaveValue(L2);
+      await card(alicePage).getByRole("button", { name: "Thủ Đức", exact: true }).click();
+      await expect(area).toHaveAttribute("aria-expanded", "false");
+      await expect(card(alicePage)).toContainText("Chưa có dữ liệu thời tiết cho khu vực này.");
+    } finally {
+      await Promise.all([alice.close(), bob.close()]);
+    }
+  });
+
+  test("TC-05-02 edits and then removes a saved area from the dashboard", async ({ page }) => {
+    await login(page);
+    await seedLocations(page, L1, L2);
+    const panel = card(page);
+    await panel.getByRole("button", { name: "Sửa Bến Nghé" }).click();
+    await panel.getByRole("combobox", { name: "Sửa Bến Nghé" }).selectOption(L3);
+    await panel.getByRole("button", { name: "Lưu thay đổi" }).click();
+    await expect(panel.getByRole("listitem").filter({ hasText: "Khu chưa có dữ liệu" })).toBeVisible();
+    await page.reload();
+    await panel.getByRole("button", { name: "Xóa Khu chưa có dữ liệu" }).click();
+    await expect(panel.getByRole("status").filter({ hasText: "Đã xóa khu vực." })).toBeVisible();
+    await page.reload();
+    await expect(panel.getByRole("listitem")).toHaveCount(1);
+    await expect(panel).toContainText("Thủ Đức");
+  });
+
+  test("TC-05-03 offers active, unsaved locations from the dashboard editor", async ({ page }) => {
+    await login(page);
+    await seedLocations(page, L1, L2);
+    const panel = card(page);
+    const picker = panel.getByRole("combobox", { name: "Khu vực", exact: true });
+    await expect(picker.locator(`option[value="${L3}"]`)).toHaveCount(1);
+    await expect(picker.locator(`option[value="${L1}"], option[value="${L2}"], option[value="${L4}"]`)).toHaveCount(0);
+    await expect(panel.getByRole("button", { name: "Thêm khu vực" })).toBeDisabled();
+    await panel.getByRole("button", { name: "Sửa Thủ Đức" }).click();
+    const editPicker = panel.getByRole("combobox", { name: "Sửa Thủ Đức" });
+    await expect(editPicker).toHaveValue(L2);
+    await expect(editPicker.locator(`option[value="${L1}"]`)).toHaveCount(0);
+    await expect(panel.getByRole("button", { name: "Lưu thay đổi" })).toBeDisabled();
+  });
+
+  test("TC-05-05 shows a save error and retains the saved list through reload", async ({ page }) => {
+    await login(page);
+    await seedLocations(page, L1);
+    await page.route(`**${path}`, route => route.request().method() === "POST"
+      ? route.fulfill({ status: 500, json: { error: "Không lưu được thay đổi. Hãy thử lại." } }) : route.fallback());
+    const panel = card(page);
+    await panel.getByRole("combobox", { name: "Khu vực", exact: true }).selectOption(L2);
+    await panel.getByRole("button", { name: "Thêm khu vực" }).click();
+    await expect(panel.getByRole("alert")).toHaveText("Không lưu được thay đổi. Hãy thử lại.");
+    await expect(panel.getByRole("listitem")).toHaveCount(1);
+    await expect(panel).toContainText("Bến Nghé");
+    await page.reload();
+    await expect(panel.getByRole("listitem")).toHaveCount(1);
+    await expect(panel).toContainText("Bến Nghé");
+  });
+});
+
+test("TC-07-05 opens the notification center from its protected entry point", async ({ page }) => {
+  await login(page);
+  await page.goto("/notifications");
+  await expect(page.getByRole("heading", { name: "Thông báo của bạn" })).toBeVisible({ timeout: 2_500 });
+});
+
+test("TC-09-02 preserves model and timezone labels in history and map", async ({ page }) => {
+  await login(page);
+  await waitForDashboard(page);
+  await page.getByLabel("Khu vực đang xem").selectOption(L1);
+  const trend = page.getByRole("region", { name: "AQI theo giờ" });
+  await trend.getByRole("button", { name: "Lịch sử" }).click();
+  await expect(trend).toContainText("UTC+7");
+  await expect(trend.getByText(/Dữ liệu mô hình/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Bản đồ khu vực" })).toContainText("Open-Meteo / CAMS");
+});
+
+test("TC-09-03 displays the upstream Open-Meteo run time, separate from fetch time", async ({ page }) => {
+  await page.route("**/api/air-quality/forecast?*", route => route.fulfill({ json: {
+    data_type: "modeled", issue_time: "2026-12-03T01:00:00Z", fetched_at: "2026-12-03T02:45:00Z",
+    items: [{ valid_at: "2026-12-03T04:00:00Z", us_aqi: 71, pm2_5: 19 }],
+  } }));
+  await login(page);
+  await waitForDashboard(page);
+  const trend = page.getByRole("region", { name: "AQI theo giờ" });
+  await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
+  await expect(trend.getByText(/phát hành.*08:00/i)).toBeVisible({ timeout: 2_500 });
+});
+
+test("TC-09-04 missing valid time stays unknown on the Open-Meteo dashboard", async ({ page }) => {
+  await page.route("**/api/air-quality/current?*", route => route.fulfill({ json: {
+    us_aqi: 62, pm2_5: 18.4, source: null, data_type: "modeled",
+    valid_at: null, fetched_at: "2026-12-03T02:45:00Z",
+  } }));
+  await login(page);
+  await waitForDashboard(page);
+  const air = page.getByRole("region", { name: "Chất lượng không khí" });
+  await expect(air).toContainText(/Chưa có thời điểm dữ liệu|Chưa có dữ liệu/);
+  await expect(air).toContainText("Open-Meteo / CAMS");
+  await expect(air.getByText(/09:45/)).toHaveCount(0, { timeout: 2_500 });
+});
+
+test("TC-10-04 retries a failed card and restores its data", async ({ page }) => {
+  let attempts = 0;
+  await page.route("**/api/air-quality/current?*", route => {
+    attempts++;
+    if (attempts === 1) return route.fulfill({ status: 500, json: { error: "Fixture unavailable" } });
+    return route.fulfill({ json: { us_aqi: 62, pm2_5: 18.4, source: "open-meteo", data_type: "modeled",
+      valid_at: "2026-12-03T02:00:00Z", fetched_at: "2026-12-03T02:45:00Z" } });
+  });
+  await login(page);
+  await waitForDashboard(page);
+  const air = page.getByRole("region", { name: "Chất lượng không khí" });
+  await expect(air.getByRole("alert")).toBeVisible();
+  await air.getByRole("button", { name: /^(?:Thử lại|Làm mới)(?:\s.*)?$/i }).click({ timeout: 2_500 });
+  await expect(air.getByText("62", { exact: true })).toBeVisible();
+  expect(attempts).toBe(2);
+});
+
+test("TC-13-01 shows the fixture guidance for unhealthy AQI and identifies general advice", { tag: "@optional" }, async ({ page }) => {
+  await page.route("**/api/air-quality/current?*", route => route.fulfill({ json: { us_aqi: 151, pm2_5: 32,
+    source: "open-meteo", data_type: "modeled", valid_at: "2026-12-03T02:00:00Z", fetched_at: "2026-12-03T02:45:00Z" } }));
+  await page.route("**/api/advisories/current?*", route => route.fulfill({ json: { summary: "Cân nhắc rút ngắn thời gian ở ngoài trời",
+    action: "Xem lại kế hoạch hoạt động ngoài trời.", note: null, model: "fixture-advice",
+    valid_at: "2026-12-03T02:00:00Z" } }));
+  await login(page);
+  await waitForDashboard(page);
+  const air = page.getByRole("region", { name: "Chất lượng không khí" });
+  await expect(air.getByText("151", { exact: true })).toBeVisible();
+  await expect(air.getByText("xấu", { exact: true })).toBeVisible();
+  const advice = page.getByRole("region", { name: "Lời gợi ý" });
+  await expect(advice).toContainText("Cân nhắc rút ngắn thời gian ở ngoài trời");
+  await expect(advice).toContainText("Gợi ý tổng quát");
+});
+
+test("TC-13-02 missing AQI and advice stay unavailable on the dashboard", { tag: "@optional" }, async ({ page }) => {
+  await page.route("**/api/air-quality/current?*", route => route.fulfill({ json: { us_aqi: null, pm2_5: null,
+    source: "open-meteo", data_type: "modeled", valid_at: "2026-12-03T02:00:00Z", fetched_at: "2026-12-03T02:45:00Z" } }));
+  await page.route("**/api/advisories/current?*", route => route.fulfill({ status: 404, json: { error: "Missing advice" } }));
+  await login(page);
+  await waitForDashboard(page);
+  const air = page.getByRole("region", { name: "Chất lượng không khí" });
+  await expect(air).toContainText("Chưa có dữ liệu");
+  await expect(air.getByText("tốt", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Lời gợi ý" })).toContainText("Chưa có lời gợi ý");
+});
+
+test("TC-14-01 guest, standard user and administrator get different admin access", { tag: "@optional" }, async ({ page, browser }) => {
+  await page.goto("/admin");
+  await expect(page).toHaveURL(APP_URL + "/auth?next=/admin");
+  await login(page);
+  await page.goto("/admin");
+  await expect(page).toHaveURL(APP_URL + "/forbidden");
+  const context = await browser.newContext({ baseURL: APP_URL });
+  try {
+    await isolateBrowser(context);
+    const admin = await context.newPage();
+    await login(admin, "ADM");
+    await expect(admin).toHaveURL(APP_URL + "/admin");
+    await expect(admin.getByRole("heading", { name: "Tổng quan", exact: true })).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});

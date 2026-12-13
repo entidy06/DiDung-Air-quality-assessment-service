@@ -1,6 +1,18 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+function isValidThreshold(metric: string, value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value > 0 &&
+    value <= 3000 &&
+    (metric === "aqi"
+      ? Number.isInteger(value)
+      : Math.abs(value * 10 - Math.round(value * 10)) <= 1e-7)
+  );
+}
+
 export async function GET() {
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -29,7 +41,7 @@ export async function POST(request: Request) {
 
   const body = await request.json();
   const { location_id, metric, threshold_value } = body;
-  if (!location_id || !["pm25", "aqi"].includes(metric) || typeof threshold_value !== "number") {
+  if (!location_id || !["pm25", "aqi"].includes(metric) || !isValidThreshold(metric, threshold_value)) {
     return NextResponse.json(
       { error: "Thiếu hoặc sai location_id / metric (pm25|aqi) / threshold_value" },
       { status: 400 },
