@@ -1,0 +1,20 @@
+{
+  "year": 2024,
+  "keys": 182,
+  "kept": 158,
+  "status": {
+    "kept": 158,
+    "peak_count": 20,
+    "no_observation": 3,
+    "no_d1_forecast": 1
+  },
+  "counts": {
+    "forecast": {
+      "outside_issue_window": 349,
+      "older_editions": 0
+    },
+    "observed": {
+      "older_editions": 0
+    }
+  }
+}

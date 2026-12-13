@@ -1,0 +1,99 @@
+{
+  "created": "2026-12-13T16:57:10.782534+07:00",
+  "environment": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "logical_cpu_count": 12,
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "schema": {
+    "version": 2,
+    "features": [
+      "forecast_peak_m",
+      "station_code",
+      "forecast_peak_gap_m"
+    ],
+    "station_codes": {
+      "phu_an": 0,
+      "nha_be": 1
+    },
+    "height_unit": "m",
+    "decision": "D-1 12:00 Asia/Ho_Chi_Minh",
+    "target": "observed_peak_m - forecast_peak_m",
+    "season": "09-01 to 11-30 inclusive",
+    "splits": {
+      "2024": "train",
+      "2025": "validation",
+      "2026": "test"
+    },
+    "grade_thresholds_m": [
+      1.4,
+      1.5,
+      1.6
+    ]
+  },
+  "dependencies": {
+    "code": {
+      "download_data.py": "a3bbb11b661f5211f14ae6c329e3c7292ff52dcb72d2d05f9e42188dd326c1b3",
+      "hcm_old_tide.py": "44f6b5b9846d62f42c4ef6bb16b896a2b7a796a03f70a88c5292eb6e931c308d",
+      "tide_benchmark.py": "85c4eadd3e2ec87e607a9625de87b40938ea4e344475c878daa48c002e90b42d",
+      "tide_clean.py": "b24c5e4d62fdd7379ea9406c7a1ee6074c7c3cb66ff35bb4a705b8a90c7fadee",
+      "tide_eda.py": "f0de32c7e538dacedd7a10e9313627d5d40defd1ced7668234c5c5f7fa038b48",
+      "tide_evaluate.py": "f38ff4ea990221a235b1219dee14e7035d6b5915a258ac877af7aa284847437a",
+      "tide_features.py": "fbbef90f41b1945d71896460dc6abb406a7d6aafb9ed3e4648e12a40f1c800b5",
+      "tide_strategies.py": "f708cfb81a0ca6bb659eac5c0d5d53c77353fa5e703f69055cb3dfc2632eecde",
+      "v2_tide_archive.py": "b7242267384fdaf1af5e200588e683116d217725cc7caf6e067be636adc529ec",
+      "v2_tide_benchmark.py": "b31abc0e6e76729dc5fe19530627694358f1514b38948b027a4c386a3858f6f3",
+      "v2_tide_data.py": "0893e57eae1809178609efdf9f95c3a28ad54271ef0b24d98047101079ee669f",
+      "v2_tide_models.py": "fed7e4ba20ce0e5261ff6755ec7f0c3868bccfddfd1b4c0f6e65755ea864f482"
+    },
+    "inventory": {
+      "2024": "5a9fd9eee4eaaff319a4964791dcdfee04cb0a00203b3b033188a7d840319618",
+      "2025": "b4f6382150989e1b3a6243327a4bd3c97c543d6a7240a7169c8d8fa6f8828336",
+      "2026": "dc38e589ca68045d39bce501a758f718ea46b7a43eec516583ebe3a557d107eb"
+    },
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "matplotlib": "3.11.2"
+    },
+    "parser": "pdftotext version 26.11.0"
+  },
+  "prepared": {
+    "train/X.parquet": "b2fccee455a83c9a16eb364cc39f0f578b84d148e9ea3ee79e1c49946b6bf303",
+    "train/coverage.csv": "31b34683ab1d9634ffc7578813696b609104a92a126972f8fba86982e2670829",
+    "train/daily_pairs.parquet": "14373b8e6ff2786d505464362f7d8764660569c1e43ce6548dcefdd9a1664f10",
+    "train/eda.json": "fdf1ff1e266628eff89d97860dd8fda64e4164bb237e4fb043fe1071bd144c9d",
+    "train/grades_by_month.csv": "3bc92905142d89a6111f4e12ada9425115b9c028f80ba0863739583fefff2170",
+    "train/key_audit.csv": "e835c37a023da8332caa1ffb052e686e977754e47b5a90bd9cdb0b2fa4f2a49f",
+    "train/quality.json": "ff77d8b974bf338134849216c61dc4c9598ea9fa710e72f8a678aee2eaff9fbd",
+    "train/quality_by_month.csv": "27e24a84989e0bfb020e1f9edc4aab0edf371aaa947f38f5110dc882a7021403",
+    "train/sources.csv": "2925535ee2bdb5d9a083d3a466c041efe7254bbbda6acba79b24d40e1d74acb5",
+    "train/splits.csv": "e33e4c592948085eea86429d094f8b7eb0ba329eb1116a92eb497c642cc1112e",
+    "train/targets.parquet": "10f94e4126d9eff79fcf506f450797657329e3ed44a8906ebf9316155c80bb88",
+    "validation/X.parquet": "deccfd47f513103bdfff3fe9eb7e27fc908e402f62d4fcd856164ced40192c94",
+    "validation/coverage.csv": "06bc2ef4cbd97a4184f5653c6a2a4c1c404a2b6bfbf0262e635d2628e502b0b1",
+    "validation/daily_pairs.parquet": "c74025369238cff364a6baff4a80ab15f90e9c091d1c51b51e4980acb9a87d73",
+    "validation/eda.json": "e2a0d018e8325608835f07564f0dc4a837b7cb92fd16272e78d5c8fa8c10e1d0",
+    "validation/grades_by_month.csv": "a0b00f9c6f3ef3fec9163600d4c80b663318ee14900c61fc204a4226bf08e1e9",
+    "validation/key_audit.csv": "54f98bbf1f73b315316a322a6ca3c52e4fa8de3df94431f53e41bddfc4884387",
+    "validation/quality.json": "6c270802fbb4e7eafe21afe902fbb5493e3cc93c5396c3fe9e8afa2608bfecb2",
+    "validation/quality_by_month.csv": "6db1059e7a92b171a08d5126f4e85d3abfa7978ab35bc14ae83f822bee5d4d16",
+    "validation/sources.csv": "b404a57f156205536a2d3b039e73086b96e891abf8022a34bd17941e48352d17",
+    "validation/splits.csv": "030417db7622077c2d44a2d47cf830893e7e6410d182d69d6945b55a380b292d",
+    "validation/targets.parquet": "59fbc63a6f2381ea22a08f7b99e3c53aac2467bf005948fc682728f904fdb55d",
+    "layout/sources.csv": "3e62c9beb32316e7501805b3a20070d2d658d47b55b0f5c57d0281a6697bdfd6"
+  }
+}

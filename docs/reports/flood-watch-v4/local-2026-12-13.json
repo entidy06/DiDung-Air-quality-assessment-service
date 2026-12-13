@@ -1,0 +1,126 @@
+{
+  "decision": 1797051600000,
+  "modelHash": "3e72c3beb0a4643538df643ccb9d4187133564c968d45c756c6f6e86dca3261c",
+  "pdfHash": "e04cb920710f7bd3b212dfce7da3c0ce335c7ae2fcd3f5245a88867113bfe3ce",
+  "forecasts": [
+    {
+      "station": "phu_an",
+      "issued": "2026-12-12T09:00:00+07:00",
+      "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2026/12-2026/HCMC_TVHN_20261212.pdf",
+      "data": {
+        "peaks": [
+          {
+            "at": "2026-12-12T19:30:00+07:00",
+            "level": 1.37
+          },
+          {
+            "at": "2026-12-12T05:00:00+07:00",
+            "level": 1.2
+          },
+          {
+            "at": "2026-12-13T20:30:00+07:00",
+            "level": 1.35
+          },
+          {
+            "at": "2026-12-13T06:00:00+07:00",
+            "level": 1.22
+          }
+        ],
+        "incomplete": [],
+        "limits": [
+          1.4,
+          1.5,
+          1.6
+        ]
+      }
+    },
+    {
+      "station": "nha_be",
+      "issued": "2026-12-12T09:00:00+07:00",
+      "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2026/12-2026/HCMC_TVHN_20261212.pdf",
+      "data": {
+        "peaks": [
+          {
+            "at": "2026-12-12T18:30:00+07:00",
+            "level": 1.38
+          },
+          {
+            "at": "2026-12-12T04:00:00+07:00",
+            "level": 1.24
+          },
+          {
+            "at": "2026-12-13T19:30:00+07:00",
+            "level": 1.35
+          },
+          {
+            "at": "2026-12-13T04:30:00+07:00",
+            "level": 1.24
+          }
+        ],
+        "incomplete": [],
+        "limits": [
+          1.4,
+          1.5,
+          1.6
+        ]
+      }
+    }
+  ],
+  "estimates": [
+    {
+      "station": "phu_an",
+      "high": 1.35,
+      "low": 1.22,
+      "ridge": 1.3572636573257244,
+      "correction_m": 0.007263657325724315
+    },
+    {
+      "station": "nha_be",
+      "high": 1.35,
+      "low": 1.24,
+      "ridge": 1.36411195121314,
+      "correction_m": 0.014111951213140017
+    }
+  ],
+  "outsideTrainingSeason": true,
+  "daily": {
+    "run": "2026-12-12T00:00:00Z",
+    "zone": "ifs:10.72056:106.69611",
+    "threshold": {
+      "mm": 5.3,
+      "wet": 379,
+      "days": 88,
+      "q": 0.9
+    },
+    "slots": [
+      0,
+      0,
+      0,
+      0.2,
+      0.1,
+      0.2,
+      0,
+      0
+    ]
+  },
+  "short": {
+    "run": "2026-12-11T06:00:00Z",
+    "zone": "ifs:10.72056:106.69611",
+    "threshold": {
+      "mm": 4.8,
+      "wet": 374,
+      "days": 89,
+      "q": 0.9
+    },
+    "slots": [
+      0,
+      0,
+      0,
+      0.2,
+      0.30000000000000004,
+      0.8999999999999999,
+      0,
+      0
+    ]
+  }
+}

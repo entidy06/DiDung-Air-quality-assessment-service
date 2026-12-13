@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-13T17:50:12.171573+07:00",
+  "results": {
+    "test/editions.csv": "8f152b61eff57bbf774f15a333d750370a876305dcabe7ee7fdcb31231906236",
+    "test/forecast_log.jsonl": "f487d3b4908aa41db3fb73623ca0d721cb73c19b32554837bc4e13df1f976112",
+    "test/key_audit.csv": "bfe0d5adc1b8b1c21971689e330d65dace7e7e4115360e8cccb5b0e217b9acc0",
+    "test/lineage.csv": "b3e0dee93c0dff845fa20fb0f973210cefcec8be7eb151799ef3e87cd9958a40",
+    "test/metrics.csv": "eb02d6ae8eefe7dac97a8f8e0401d29d5621913c6fa7e66963e1d8ddbfd98fbe",
+    "test/predictions.csv": "07c0f9f99238b105031a9e5f1e7403dbe066ebf686dfa0e17e710ee6a4316e4b",
+    "test/sources.csv": "bfff0fa1fee582100498b34f62c95a9d89a4647af805967958ed18d9bff8c741",
+    "test/summary.json": "ce877e8d12948c3d8e6fbf40eade071d4f665353bdb03163f2dd75481b84cc2a"
+  }
+}

@@ -1,5 +1,78 @@
 # Dữ liệu và EDA ngập DiDung
 
+## V3 · Sáu fold theo tháng và đánh giá ngày 02–12/12/2026
+
+[Báo cáo V3](../docs/reports/tide-d1-v3/README.md) · [Đặc tả](../docs/specs/2026-12-13-tide-regression-v3.md) · [CLI](src/v3_tide_benchmark.py) · [Đặc trưng](src/v3_features.py) · [Chia tập và EDA](src/v3_prepare.py) · [Ridge và chọn bộ biến](src/v3_models.py) · [Tháng 12](src/v3_holdout.py)
+
+Chạy từ `didung-flood-ml/` bằng Python 3.12, các gói trong [requirements.txt](requirements.txt) và Poppler có pdftotext. Cần thư mục gốc `reports/tide_regression_v2/three_seasons_v2/` cùng 279 PDF và ba danh mục của V2 đúng mã băm. Gói V3 offline đi kèm có cả dữ liệu V2 và 12 PDF bổ sung. Giữ nguyên cấu trúc thư mục khi giải nén. Chọn tên lượt chạy mới.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
+.venv/bin/python src/v3_tide_benchmark.py prepare --run-id study_v3
+.venv/bin/python src/v3_tide_benchmark.py fit --run-id study_v3 --fold 1 --config ABCD
+.venv/bin/python src/v3_tide_benchmark.py benchmark --run-id study_v3
+.venv/bin/python src/v3_tide_benchmark.py refit --run-id study_v3
+.venv/bin/python src/v3_tide_benchmark.py fetch --run-id study_v3
+.venv/bin/python src/v3_tide_benchmark.py evaluate --run-id study_v3
+```
+
+- Prepare kiểm tra đầu vào và ghi X, nhãn, sổ nguồn, EDA, danh sách khóa của sáu fold. Fit tùy chọn chạy riêng một cấu hình trước khi khóa. Các tên hợp lệ gồm `raw`, `V2`, `A`, `B`, `C`, `D`, `AB`, `ABD`, `ABCD`. A là sai số quá khứ, B là xu hướng và chỉnh sửa bản tin, C là mưa, D là chu kỳ.
+- Benchmark ghi 54 lượt đối chiếu, sau đó khóa lựa chọn. Refit học lại trên 477 mẫu và khóa JSON. Fetch chỉ lấy các bản tin bổ sung sau khi kiểm tra mã băm. Nếu thiếu cache, cần kết nối đến kho bản tin TP.HCM. Kiểm tra danh mục trước khi evaluate. Lệnh evaluate từ chối mở lại cùng lượt.
+- Lượt gốc `reports/tide_regression_v3/three_seasons_v3/` đã chấm tháng 12. Tái lập bằng tên mới vẫn là đánh giá trên dữ liệu đã xem. Không gán kết quả chạy lại cho một kỳ độc lập mới.
+- Đọc [JSON](../docs/reports/tide-d1-v3/refit/model.json) bằng `v3_models.infer(payload, frame)` với thư mục `src` trên đường dẫn import. Frame gồm các cột ghi trong `model.features`. Với lựa chọn hiện tại, cần đỉnh dự báo lớn nhất theo mét, mã trạm (0 Phú An, 1 Nhà Bè) và chênh hai đỉnh dự báo theo mét. Cộng hiệu chỉnh trả về đúng một lần vào đỉnh gốc. Chỉ dùng cho hai trạm trong phạm vi đã đặc tả.
+
+## V2 · Hiệu chỉnh đỉnh triều qua ba mùa 2024–2026
+
+[Kết quả V2](../docs/reports/tide-d1-v2/README.md) · [Spec sáu phần](../docs/specs/2026-12-13-tide-regression-v2.md) · [CLI](src/v2_tide_benchmark.py) · [Đọc bản tin](src/v2_tide_data.py) · [Mô hình và tiêu chí chọn](src/v2_tide_models.py)
+
+Chạy trong `didung-flood-ml/` với Python 3.12, [môi trường hiện có](requirements.txt) và Poppler có `pdftotext`. Tên lần chạy mới chỉ gồm chữ ASCII, số, gạch ngang hoặc gạch dưới. Ví dụ dưới đây giữ nguyên lượt gốc `three_seasons_v2`.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
+.venv/bin/python src/v2_tide_benchmark.py download
+.venv/bin/python src/v2_tide_benchmark.py prepare --run-id study_v2
+.venv/bin/python src/v2_tide_benchmark.py fit --run-id study_v2 --strategy weighted_ridge --alpha 100
+.venv/bin/python src/v2_tide_benchmark.py benchmark --run-id study_v2
+```
+
+1. [Download](src/v2_tide_archive.py) ưu tiên PDF trong `data/raw/tide/hcm/`, lưu bản tin mới và danh mục theo năm trong `data/raw/tide/v2/`. Cần mạng nếu chưa có đủ dữ liệu. Khi đủ cache, lệnh đối chiếu mã băm. Các bước còn lại chạy ngoại tuyến.
+2. Prepare tạo dữ liệu sạch, nhật ký, thống kê, X và nhãn riêng cho train 2024 và validation 2025. Năm 2026 chỉ kiểm tra tệp và cấu trúc bảng ở bước này. Đầu ra nằm trong `reports/tide_regression_v2/<run-id>/`.
+3. Fit là bước tùy chọn, có thể chạy nhiều lần trước khi khóa. Chọn `raw`, `median`, `ols`, `ridge` hoặc `weighted_ridge`. Chỉ hai biến thể Ridge nhận α dương, mặc định 1. Benchmark so 13 cấu hình rồi khóa quyết định. Lệnh `all --run-id study_v2_new` gộp prepare và benchmark cho lượt mới.
+4. Để tái lập kết quả cuối, chạy `.venv/bin/python src/v2_tide_benchmark.py evaluate --run-id study_v2` đúng một lần sau benchmark. Lệnh xác minh SHA-256, ghi dấu mở test, huấn luyện lại trên 2024–2025 và chấm mùa 2026. Không dùng điểm 2026 để chỉnh mô hình tiếp theo. Kỳ này đã được xem vào ngày 13/12/2026.
+
+Đọc `final/model.json` bằng `v2_tide_models.load_model`. Truyền cho `predict_residual` ma trận số theo thứ tự `features` trong JSON, gồm đỉnh dự báo cao nhất (m), mã trạm và chênh hai đỉnh (m). Cộng kết quả vào đỉnh dự báo đúng một lần. `research_models` chỉ phục vụ đối chiếu. Cách quay lại V1 nằm bên dưới.
+
+## Hiệu chỉnh đỉnh triều ngày mai tại Phú An và Nhà Bè
+
+[Báo cáo V1 và kết quả từng trạm](../docs/reports/tide-d1-v1/README.md) · [Đặc tả sáu module](../docs/specs/2026-12-13-didung-canh-bao-mua-trieu-theo-diem.md) · [Script điều phối](src/tide_benchmark.py)
+
+Chạy từ `didung-flood-ml/` với Python 3.12, môi trường trong [requirements.txt](requirements.txt) và Git. Cần hai tệp `data/processed/hcm_old_3h_v3/tide_station_3h.parquet` và `data/processed/thanh_da_pilot_v2/station_tide_extrema.parquet`. Đối chiếu SHA-256 với [manifest V1](../docs/reports/tide-d1-v1/manifest.json) để tái lập đúng dữ liệu. Quy trình này chạy ngoại tuyến, độc lập với các bước tải và dựng dữ liệu bên dưới.
+
+### Khảo sát một phương pháp hoặc một nhóm
+
+Chọn tên lần chạy mới, chỉ dùng chữ cái ASCII, số, gạch ngang và gạch dưới. Lệnh đầu tạo bảng sạch, EDA trên train và ba đặc trưng. Các lệnh tiếp theo dùng lại dữ liệu và chỉ chấm validation tháng 10/2025.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
+.venv/bin/python src/tide_benchmark.py prepare --run-id study01
+.venv/bin/python src/tide_benchmark.py fit --run-id study01 --strategy ridge --alpha 1
+.venv/bin/python src/tide_benchmark.py fit --run-id study01 --strategy median
+.venv/bin/python src/tide_benchmark.py benchmark --run-id study01 --strategies raw,ols,ridge --alphas 0.1,1,10
+```
+
+Mỗi lượt khảo sát ghi thư mục riêng trong `reports/tide_regression/study01/explore/`. Có thể đổi giữa `raw`, `median`, `ols` và `ridge`. Chỉ Ridge nhận α. Để bổ sung thuật toán, xem [giao diện và REGISTRY](src/tide_strategies.py), quy tắc khôi phục JSON và [quy tắc chọn mô hình](src/tide_evaluate.py). Cần đặc tả lại tiêu chí trước khi đưa phương pháp mới vào đánh giá chính thức.
+
+### Khóa cấu hình và tái lập điểm cuối
+
+```bash
+.venv/bin/python src/tide_benchmark.py benchmark --run-id study01
+.venv/bin/python src/tide_benchmark.py evaluate --run-id study01
+```
+
+- Benchmark đầy đủ so sánh tám cấu hình, mặc định đo 100 lần mỗi cấu hình. Xem `benchmark/validation_metrics.csv`, `timing.csv` và `selection.json` dưới thư mục benchmark. Lệnh `all --run-id study02` gộp prepare và benchmark đầy đủ trên tên mới, dừng trước evaluate.
+- Evaluate kiểm tra phiên bản thư viện, mã, dữ liệu và quyết định đã khóa. Lệnh tạo dấu mở tháng 11 một lần cho mỗi tên, sau đó xuất `final/report.md`, `predictions.csv`, `metrics.csv`, `model.json` và `roundtrip.json` trong thư mục final. Trong JSON, `model` là phương pháp được giữ, `research_models` lưu tham số đối chiếu. Đơn vị dự báo và hiệu chỉnh là mét.
+- Lượt gốc `didung_d1_v1` đã mở tháng 11/2025. Chạy lại trên dữ liệu này chỉ phục vụ tái lập. Dành một kỳ mới chưa xem để đánh giá phương pháp mới. Git bỏ qua `reports/`, các số liệu chính được lưu cùng báo cáo V1.
+
 ## Bộ dữ liệu hiện hành của TP.HCM trước sáp nhập
 
 Chạy từ `didung-flood-ml`. Dữ liệu dùng địa giới TP.HCM trước sáp nhập và ngày địa phương từ 01/09 đến 30/11/2025.

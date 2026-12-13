@@ -7,6 +7,8 @@ import { useAccountIdentity, useProfile, useThresholds } from "@/hooks/use-accou
 import { useAirQuality, useAirTrend, useMapSnapshot, useWeather } from "@/hooks/use-environment";
 import { useLocationStore } from "@/stores/location-store";
 import { useMapCanvas } from "@/hooks/use-map-canvas";
+import { useFloodMap } from "@/hooks/use-flood-map";
+import { FloodControls, FloodPanel } from "./flood-panel";
 
 function Status({ status, error, empty = "Chưa có dữ liệu cho khu vực này." }: { status: string; error: string | null; empty?: string }) {
   if (status === "ready") return null;
@@ -63,11 +65,19 @@ function AdviceCard() {
 
 function MapCard() {
   const vm = useMapSnapshot();
-  const { container, error, configured } = useMapCanvas(vm.items, vm.selectedId, vm.select);
-  return <section className="exp-card exp-raised" id="app-map" aria-labelledby="exp-map-title"><h2 id="exp-map-title">Bản đồ khu vực</h2><Status status={vm.status} error={vm.error} />
-    {configured ? <div className="exp-map-canvas" ref={container} aria-label="Bản đồ AQI tại TP.HCM" /> : <p className="exp-status">Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên.</p>}
+  const flood = useFloodMap();
+  const { container, error, configured, focus } = useMapCanvas(vm.items, vm.selectedId, vm.select, flood);
+  return <section className={"exp-card exp-raised"+(flood.enabled?" flood-card":"")} id="app-map" aria-labelledby="exp-map-title">
+    <div className={flood.enabled?"flood-row":undefined}><h2 id="exp-map-title">Bản đồ khu vực</h2>
+      {flood.enabled && <div className="flood-tabs" aria-label="Lớp bản đồ">
+        <button type="button" aria-pressed={!flood.active} onClick={()=>flood.setActive(false)}>AQI</button>
+        <button type="button" aria-pressed={flood.active} onClick={()=>flood.setActive(true)}>Nguy cơ ngập</button>
+      </div>}
+    </div>
+    {flood.active?<FloodControls vm={flood}/>:<Status status={vm.status} error={vm.error} />}
+    {configured ? <div className="exp-map-canvas" ref={container} aria-label={flood.active?"Bản đồ nguy cơ ngập":"Bản đồ AQI tại TP.HCM"} /> : <p className="exp-status">{flood.active?"Chưa cấu hình Mapbox. Xem danh sách đường bên dưới.":"Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên."}</p>}
     {error && <p className="exp-status exp-error" role="alert">{error}</p>}
-    <p className="exp-data-label">Open-Meteo / CAMS · Dữ liệu mô hình. Nhiều khu vực có thể cùng giá trị AQI.</p>
+    {flood.active?<FloodPanel vm={flood} focus={focus}/>:<p className="exp-data-label">Open-Meteo / CAMS · Dữ liệu mô hình. Nhiều khu vực có thể cùng giá trị AQI.</p>}
   </section>;
 }
 

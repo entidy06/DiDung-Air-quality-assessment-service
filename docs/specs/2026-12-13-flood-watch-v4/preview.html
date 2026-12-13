@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiDung · Bản vẽ bản đồ nguy cơ ngập</title>
+<style>
+body{margin:0;color:var(--foreground);font-family:var(--font-sans,system-ui)}
+main{max-width:850px;margin:auto}
+.demo{--c:#FCECD8;--b:#6E3511;--f:#486C2F;--s:#91AC67;--y:#F1E5A1;--o:#EF6905;--r:#8B2626;--shadow:4px 4px 8px #D9C7AE,-4px -4px 8px #FFF9F0;--well:inset 6px 6px 12px #D9C7AE,inset -6px -6px 12px #FFF9F0;border-radius:var(--radius,20px);background:var(--c);color:var(--b);font:14px/1.45 system-ui,sans-serif;padding:16px;overflow-wrap:anywhere}
+.demo *{box-sizing:border-box}
+h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:-.65px}h2{font-size:16px}h3{font-size:18px}
+.flex,.tabs,.period,.legend,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flex{justify-content:space-between}
+.tag{border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--y)}
+.tabs,.period{border-radius:16px;box-shadow:var(--well);padding:5px;gap:3px;flex-wrap:nowrap}
+.tabs{font-size:13px}.tabs span,.period span{flex:auto;text-align:center;padding:7px 12px;font-weight:650;border-radius:12px}
+.on{background:var(--f);color:var(--c)}
+.period{font-size:14px;margin:12px 0}
+.tiny{font-size:12px}
+.date{margin:12px 0 8px;font-size:13px}
+.map{position:relative;overflow:hidden;border-radius:18px;background:var(--c);isolation:isolate}
+.map::after{position:absolute;inset:0;content:"";box-shadow:var(--well);border-radius:inherit;pointer-events:none}
+svg{width:100%;display:block;height:296px}
+svg text{font:600 13px system-ui,sans-serif;fill:var(--b);paint-order:stroke;stroke:var(--c);stroke-width:4px;stroke-linejoin:round}
+svg .major{font-size:15px;font-weight:750}svg .water{font-size:12px;letter-spacing:1px;stroke:none;font-style:italic}
+svg .num{font-size:14px;font-weight:800;stroke:none;text-anchor:middle}
+.north,.key{position:absolute;z-index:1;border-radius:12px;box-shadow:var(--shadow);background:var(--c);font-weight:bold}
+.north{right:12px;top:12px;padding:8px 12px}
+.key{bottom:10px;left:10px;padding:4px 8px;font-size:11px}
+.legend{font-size:13px;gap:8px 16px;margin:10px 0 14px}
+.legend span,.row{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;display:inline-block;background:var(--o);border-radius:50%}
+.diamond{border-radius:2px;background:var(--f);transform:rotate(45deg);margin:0 2px}
+.line{width:22px;height:6px;background:var(--r);border-radius:6px}
+.box{box-shadow:var(--shadow);border-radius:18px;padding:14px;margin:12px 0}
+.badge{display:inline-grid;place-items:center;height:24px;width:24px;flex:none;border-radius:9px;background:var(--r);color:var(--c);font-weight:bold;font-size:13px}
+.title{display:flex;align-items:center;gap:8px}
+.sub{margin:4px 0 0;font-size:13px}
+.metrics{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin:12px 0 8px}
+.metric{box-shadow:var(--well);padding:11px 13px;border-radius:14px;font-size:13px}
+.value{display:block;font-size:18px;letter-spacing:-.4px;margin:3px 0}
+summary{font-weight:650;font-size:13px;cursor:pointer}
+summary:focus-visible{outline:2px solid var(--f);outline-offset:3px}
+details p{margin:6px 0;font-size:13px}
+.item{padding:8px 2px}
+.item summary{font-size:14px;list-style:none}
+.item summary::after{content:"⌄";margin-left:auto}
+.item[open] summary::after{content:"⌃"}
+.footer{margin-top:10px;font-size:12px}
+summary .row{gap:9px}
+a{color:var(--b)}
+@media(max-width:560px){.tabs{width:100%}.period span{padding:7px 2px;font-size:12px}.metrics{grid-template-columns:1fr}.legend{gap:7px 12px;font-size:12px}.date{gap:3px}.map svg{height:285px}.key{font-size:10px}.north{padding:4px 7px}.box{padding:12px}.item summary{font-size:13px}.item .tag{font-size:11px;padding:3px 6px}.item .row{gap:5px}}
+</style></head>
+<body><main><section class="demo">
+<div class="flex"><h1>Bản đồ khu vực</h1><div class="tabs"><span>AQI</span><span class="on">Nguy cơ ngập</span></div></div>
+<div class="flex date"><span class="tag">Bản vẽ · Nguy cơ giả lập</span><span>Chốt 12:00 · 09/11/2026</span></div>
+<div class="period"><span>12:00 – 15:00</span><span>15:00 – 18:00</span><span class="on">Ngày mai · 10/11</span></div>
+<div class="map">
+<svg viewBox="0 0 640 310" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sơ đồ minh họa Quận 7 cũ, đoạn Trần Xuân Soạn và hai giao lộ được đánh dấu.">
+<defs>
+<pattern id="blocks" width="57" height="39" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><rect x="3" y="3" width="50" height="32" rx="5" fill="#D9C7AE" opacity=".52"/><path d="M26 3v32M3 17h50" stroke="#FCECD8" stroke-width="2.5"/></pattern>
+<path id="roads" d="M-10 102L189 87L291 84Q315 81 328 49L360 -14M217 -4L218 253L204 320M253 75L248 291M270 22L270 254M310 79L309 217L332 320M327 5Q324 79 360 142L386 218L403 325M396 -5L403 87L421 156L459 319M490 -20L510 112L500 269M0 139L205 119L379 113L500 107L660 100M-5 203L150 199L265 193L359 198L522 176L660 193M10 272L249 236L394 247L520 258L665 219M105 22L156 318M8 12L48 311M85 307L70 127L13 37M0 168L119 143L193 171L395 156L532 127L628 122M429 250L510 296M494 165L641 147M365 24L531 65"/>
+</defs>
+<rect width="640" height="310" fill="url(#blocks)"/>
+<g fill="#91AC67" opacity=".38"><path d="M129 142l52-9 3 25-51 11zM425 127l43-6 3 20-41 4zM344 268h37l7 26h-35zM20 215h51v34H20z"/><path d="M0 54C130 97 225 47 268 53S302 4 338 -8H0Z"/></g>
+<g fill="none" stroke="#91AC67" stroke-linecap="round"><path d="M-15 50C80 55 101 76 215 58S282 64 324 -12M587 -10Q511 70 552 123T600 326" stroke-width="26"/><path d="M-10 260C54 250 60 319 195 275S330 249 355 321" stroke-width="12"/></g>
+<use href="#roads" fill="none" stroke="#D9C7AE" stroke-width="11"/>
+<use href="#roads" fill="none" stroke="#FFF9F0" stroke-width="7"/>
+<text class="water" x="135" y="68" transform="rotate(-6 135 68)">Kênh Tẻ</text>
+<text x="208" y="103" transform="rotate(90 208 103)">Lâm Văn Bền</text>
+<text x="251" y="181">Nguyễn Thị Thập</text>
+<text x="302" y="233">Phú Thuận</text>
+<text x="354" y="82" transform="rotate(66 354 82)">Huỳnh Tấn Phát</text>
+<text x="246" y="213" transform="rotate(90 246 213)">Tân Mỹ</text>
+<text x="63" y="192">Nguyễn Văn Linh</text>
+<text x="474" y="93">Quận 7 cũ</text>
+<path d="M218 86 L250 85 Q289 84 306 76 Q318 70 328 49" stroke="#FCECD8" stroke-width="15" fill="none" stroke-linecap="round"/>
+<path d="M218 86 L250 85 Q289 84 306 76 Q318 70 328 49" stroke="#8B2626" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text class="major" x="184" y="36">Trần Xuân Soạn</text>
+<g transform="translate(285 81)"><circle r="20" fill="#FCECD8"/><circle r="15" fill="#8B2626"/><text class="num" y="5" style="fill:#FCECD8">1</text></g>
+<g transform="translate(386 247)"><circle r="18" fill="#FCECD8"/><circle r="14" fill="#EF6905"/><text class="num" y="5">2</text></g>
+<g transform="translate(250 194)"><rect x="-14" y="-14" width="28" height="28" rx="5" transform="rotate(45)" fill="#486C2F" stroke="#FCECD8" stroke-width="3"/><text class="num" y="5" style="fill:#FCECD8">3</text></g>
+</svg>
+<span class="north">↑ B</span><span class="key">Sơ đồ minh họa · Không theo tỉ lệ</span>
+</div>
+<div class="legend"><span><i class="dot"></i>Mưa</span><span><i class="dot diamond"></i>Triều</span><span><i class="line"></i>Mưa và triều</span></div>
+<div class="flex"><h2>3 vị trí cần theo dõi</h2><span class="tiny">3 vị trí khác chờ định vị</span></div>
+<article class="box">
+<div class="flex"><div class="title"><span class="badge">1</span><h3>Trần Xuân Soạn</h3></div><span class="tag">Mưa và triều trong ngày</span></div>
+<p class="sub">Từ Lâm Văn Bền đến Huỳnh Tấn Phát</p>
+<p class="sub">Điểm trên đoạn · 10.7531600° B, 106.7195904° Đ</p>
+<div class="metrics">
+<div class="metric">Mưa vùng · Open-Meteo<b class="value">18 mm / 3 giờ</b>15:00 – 18:00 · Ngưỡng 14 mm</div>
+<div class="metric">Đỉnh ngày · Trạm Nhà Bè<b class="value">1,570 m → 1,573 m</b>Bản tin gốc → Ridge V2</div>
+</div>
+<p class="sub">Hai tín hiệu cùng ngày có thể xảy ra khác giờ. Liên hệ trạm với đường ở đây là giả định.</p>
+<details style="margin-top:9px"><summary>Nguồn và cách đánh giá</summary><p>Ví dụ giả định đoạn nhạy với cả mưa và triều. Lượng mưa vùng vượt P90. Cực đại gốc tại trạm chạm báo động II. Ridge chỉ hiệu chỉnh cực đại ngày.</p><p>Mốc đầu 10.7518694° B, 106.7158332° Đ · Mốc cuối 10.7558794° B, 106.7212772° Đ.</p></details>
+</article>
+<details class="item"><summary class="row"><span class="badge" style="background:var(--o);color:var(--b)">2</span>Huỳnh Tấn Phát – Phú Thuận <span class="tag">Mưa</span></summary><p>10.7307983° B, 106.7319535° Đ · Mưa vùng 18 mm trong ba giờ, trên ngưỡng 14 mm. Chưa xác minh liên hệ trạm.</p></details>
+<details class="item"><summary class="row"><span class="badge" style="background:var(--f)">3</span>Nguyễn Thị Thập – Tân Mỹ <span class="tag">Triều</span></summary><p>10.7381708° B, 106.7183624° Đ · Giả định đã xác minh liên hệ trạm. Chưa đủ căn cứ gán tác động của mưa.</p></details>
+<p class="footer">Dự báo thử nghiệm chỉ bao phủ các vị trí đã rà. Nơi không đánh dấu vẫn có thể ngập. Sơ đồ minh họa dùng nút đường từ <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.</p>
+</section></main></body></html>

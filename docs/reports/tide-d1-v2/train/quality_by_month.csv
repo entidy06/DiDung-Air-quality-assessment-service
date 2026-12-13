@@ -1,0 +1,17 @@
+station_id,month,status,n
+nha_be,9,kept,25
+nha_be,9,no_d1_forecast,1
+nha_be,9,no_observation,1
+nha_be,9,peak_count,3
+nha_be,10,kept,27
+nha_be,10,no_observation,1
+nha_be,10,peak_count,3
+nha_be,11,kept,28
+nha_be,11,peak_count,2
+phu_an,9,kept,25
+phu_an,9,no_observation,1
+phu_an,9,peak_count,4
+phu_an,10,kept,26
+phu_an,10,peak_count,5
+phu_an,11,kept,27
+phu_an,11,peak_count,3

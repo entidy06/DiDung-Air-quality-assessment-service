@@ -1,0 +1,718 @@
+{
+  "started_at": "2026-12-13T16:31:20.360687+07:00",
+  "command": [
+    "src/tide_benchmark.py",
+    "benchmark",
+    "--run-id",
+    "didung_d1_v1"
+  ],
+  "environment": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "logical_cpu_count": 12,
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "git_sha": "e73a1da99a07bf8568d325a627c958f6708b0bb4",
+  "git_status": "?? src/tide_benchmark.py\n?? src/tide_clean.py\n?? src/tide_eda.py\n?? src/tide_evaluate.py\n?? src/tide_features.py\n?? src/tide_strategies.py",
+  "prepared_manifest_sha256": "4a6a16e11d558508d692f88a4c204ab08d23dad96ee92d7189b4774131b146a7",
+  "completed_at": "2026-12-13T16:31:20.473901+07:00",
+  "seconds": 0.11589726400052314,
+  "validation_keys": [
+    [
+      "nha_be",
+      "2025-10-03"
+    ],
+    [
+      "nha_be",
+      "2025-10-04"
+    ],
+    [
+      "nha_be",
+      "2025-10-05"
+    ],
+    [
+      "nha_be",
+      "2025-10-07"
+    ],
+    [
+      "nha_be",
+      "2025-10-08"
+    ],
+    [
+      "nha_be",
+      "2025-10-09"
+    ],
+    [
+      "nha_be",
+      "2025-10-10"
+    ],
+    [
+      "nha_be",
+      "2025-10-11"
+    ],
+    [
+      "nha_be",
+      "2025-10-12"
+    ],
+    [
+      "nha_be",
+      "2025-10-13"
+    ],
+    [
+      "nha_be",
+      "2025-10-14"
+    ],
+    [
+      "nha_be",
+      "2025-10-16"
+    ],
+    [
+      "nha_be",
+      "2025-10-18"
+    ],
+    [
+      "nha_be",
+      "2025-10-19"
+    ],
+    [
+      "nha_be",
+      "2025-10-20"
+    ],
+    [
+      "nha_be",
+      "2025-10-21"
+    ],
+    [
+      "nha_be",
+      "2025-10-22"
+    ],
+    [
+      "nha_be",
+      "2025-10-23"
+    ],
+    [
+      "nha_be",
+      "2025-10-24"
+    ],
+    [
+      "nha_be",
+      "2025-10-25"
+    ],
+    [
+      "nha_be",
+      "2025-10-26"
+    ],
+    [
+      "nha_be",
+      "2025-10-27"
+    ],
+    [
+      "nha_be",
+      "2025-10-28"
+    ],
+    [
+      "nha_be",
+      "2025-10-29"
+    ],
+    [
+      "phu_an",
+      "2025-10-03"
+    ],
+    [
+      "phu_an",
+      "2025-10-04"
+    ],
+    [
+      "phu_an",
+      "2025-10-05"
+    ],
+    [
+      "phu_an",
+      "2025-10-07"
+    ],
+    [
+      "phu_an",
+      "2025-10-08"
+    ],
+    [
+      "phu_an",
+      "2025-10-09"
+    ],
+    [
+      "phu_an",
+      "2025-10-10"
+    ],
+    [
+      "phu_an",
+      "2025-10-11"
+    ],
+    [
+      "phu_an",
+      "2025-10-12"
+    ],
+    [
+      "phu_an",
+      "2025-10-13"
+    ],
+    [
+      "phu_an",
+      "2025-10-16"
+    ],
+    [
+      "phu_an",
+      "2025-10-18"
+    ],
+    [
+      "phu_an",
+      "2025-10-19"
+    ],
+    [
+      "phu_an",
+      "2025-10-20"
+    ],
+    [
+      "phu_an",
+      "2025-10-21"
+    ],
+    [
+      "phu_an",
+      "2025-10-22"
+    ],
+    [
+      "phu_an",
+      "2025-10-23"
+    ],
+    [
+      "phu_an",
+      "2025-10-24"
+    ],
+    [
+      "phu_an",
+      "2025-10-25"
+    ],
+    [
+      "phu_an",
+      "2025-10-26"
+    ],
+    [
+      "phu_an",
+      "2025-10-27"
+    ],
+    [
+      "phu_an",
+      "2025-10-28"
+    ],
+    [
+      "phu_an",
+      "2025-10-29"
+    ]
+  ],
+  "selected": "raw",
+  "ridge_alpha": 100.0,
+  "reasons": {
+    "median": [
+      "MAE gộp không giảm",
+      "MAE tăng tại phu_an",
+      "tăng bỏ sót cấp III"
+    ],
+    "ols": [
+      "MAE gộp không giảm",
+      "MAE tăng tại phu_an",
+      "MAE tăng tại nha_be",
+      "tăng bỏ sót cấp III"
+    ],
+    "ridge": [
+      "MAE gộp không giảm",
+      "MAE tăng tại phu_an",
+      "MAE tăng tại nha_be",
+      "tăng bỏ sót cấp III"
+    ]
+  },
+  "validation_grade_III": 15,
+  "validation_scores": {
+    "raw": [
+      {
+        "strategy": "raw",
+        "alpha": null,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 6.29787234042553,
+        "rmse_cm": 8.289958037005922,
+        "bias_cm": 2.255319148936169,
+        "improvement_pct": 0.0,
+        "correct": 33,
+        "below": 6,
+        "above": 8,
+        "missed_III": 5,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "raw",
+        "alpha": null,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 5.956521739130432,
+        "rmse_cm": 7.731921410338579,
+        "bias_cm": 2.217391304347823,
+        "improvement_pct": 0.0,
+        "correct": 17,
+        "below": 3,
+        "above": 3,
+        "missed_III": 2,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "raw",
+        "alpha": null,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 6.624999999999997,
+        "rmse_cm": 8.791567929935287,
+        "bias_cm": 2.2916666666666647,
+        "improvement_pct": 0.0,
+        "correct": 16,
+        "below": 3,
+        "above": 5,
+        "missed_III": 3,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "median": [
+      {
+        "strategy": "median",
+        "alpha": null,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 7.0212765957446805,
+        "rmse_cm": 9.232228471674185,
+        "bias_cm": 4.212765957446808,
+        "improvement_pct": -11.486486486486509,
+        "correct": 28,
+        "below": 13,
+        "above": 6,
+        "missed_III": 9,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "median",
+        "alpha": null,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 7.434782608695652,
+        "rmse_cm": 9.670663841248683,
+        "bias_cm": 6.217391304347827,
+        "improvement_pct": -24.817518248175244,
+        "correct": 12,
+        "below": 10,
+        "above": 1,
+        "missed_III": 6,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "median",
+        "alpha": null,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 6.624999999999997,
+        "rmse_cm": 8.791567929935287,
+        "bias_cm": 2.2916666666666647,
+        "improvement_pct": 0.0,
+        "correct": 16,
+        "below": 3,
+        "above": 5,
+        "missed_III": 3,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "ols": [
+      {
+        "strategy": "ols",
+        "alpha": null,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 7.853743082033307,
+        "rmse_cm": 10.279320308242717,
+        "bias_cm": 6.744690640337032,
+        "improvement_pct": -24.70470434309646,
+        "correct": 24,
+        "below": 22,
+        "above": 1,
+        "missed_III": 13,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "ols",
+        "alpha": null,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 7.651485145218366,
+        "rmse_cm": 10.1071091213274,
+        "bias_cm": 6.972335761988985,
+        "improvement_pct": -28.45559002921351,
+        "correct": 9,
+        "below": 13,
+        "above": 1,
+        "missed_III": 7,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "ols",
+        "alpha": null,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 8.047573604814293,
+        "rmse_cm": 10.441691198018317,
+        "bias_cm": 6.5265307320872425,
+        "improvement_pct": -21.47280912927239,
+        "correct": 15,
+        "below": 9,
+        "above": 0,
+        "missed_III": 6,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "ridge-0.01": [
+      {
+        "strategy": "ridge",
+        "alpha": 0.01,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 7.853355688024037,
+        "rmse_cm": 10.278884250474203,
+        "bias_cm": 6.744121585667279,
+        "improvement_pct": -24.69855315443576,
+        "correct": 24,
+        "below": 22,
+        "above": 1,
+        "missed_III": 13,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 0.01,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 7.651009464539013,
+        "rmse_cm": 10.106569742291192,
+        "bias_cm": 6.971667873372035,
+        "improvement_pct": -28.447604149195165,
+        "correct": 9,
+        "below": 13,
+        "above": 1,
+        "missed_III": 7,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 0.01,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 8.047270818863852,
+        "rmse_cm": 10.441350871345396,
+        "bias_cm": 6.526056393283557,
+        "improvement_pct": -21.468238775303483,
+        "correct": 15,
+        "below": 9,
+        "above": 0,
+        "missed_III": 6,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "ridge-0.1": [
+      {
+        "strategy": "ridge",
+        "alpha": 0.1,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 7.849876902328527,
+        "rmse_cm": 10.274970878095449,
+        "bias_cm": 6.739011416822162,
+        "improvement_pct": -24.64331567886515,
+        "correct": 24,
+        "below": 22,
+        "above": 1,
+        "missed_III": 13,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 0.1,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 7.6467383339463115,
+        "rmse_cm": 10.101728981546646,
+        "bias_cm": 6.965670891155967,
+        "improvement_pct": -28.375899037054925,
+        "correct": 9,
+        "below": 13,
+        "above": 1,
+        "missed_III": 7,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 0.1,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 8.044551363694813,
+        "rmse_cm": 10.43829666433917,
+        "bias_cm": 6.521796087252265,
+        "improvement_pct": -21.427190395393456,
+        "correct": 15,
+        "below": 9,
+        "above": 0,
+        "missed_III": 6,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "ridge-1.0": [
+      {
+        "strategy": "ridge",
+        "alpha": 1.0,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 7.8158404578649305,
+        "rmse_cm": 10.23691263373972,
+        "bias_cm": 6.689006256642268,
+        "improvement_pct": -24.10287213501751,
+        "correct": 24,
+        "below": 22,
+        "above": 1,
+        "missed_III": 13,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 1.0,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 7.6049939856954465,
+        "rmse_cm": 10.054638504338756,
+        "bias_cm": 6.907056932674184,
+        "improvement_pct": -27.67508151167544,
+        "correct": 9,
+        "below": 13,
+        "above": 1,
+        "missed_III": 7,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 1.0,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 8.017901660360685,
+        "rmse_cm": 10.408597202375367,
+        "bias_cm": 6.480041025445016,
+        "improvement_pct": -21.024930722425488,
+        "correct": 15,
+        "below": 9,
+        "above": 0,
+        "missed_III": 6,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "ridge-10.0": [
+      {
+        "strategy": "ridge",
+        "alpha": 10.0,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 7.536868341932345,
+        "rmse_cm": 9.941402212275015,
+        "bias_cm": 6.278643048560064,
+        "improvement_pct": -19.67324732122307,
+        "correct": 23,
+        "below": 22,
+        "above": 2,
+        "missed_III": 13,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 10.0,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 7.26594343117718,
+        "rmse_cm": 9.68804015452749,
+        "bias_cm": 6.430862546735426,
+        "improvement_pct": -21.982991910273885,
+        "correct": 9,
+        "below": 13,
+        "above": 1,
+        "missed_III": 7,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 10.0,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 7.796504714739377,
+        "rmse_cm": 10.178291148015907,
+        "bias_cm": 6.132766029475341,
+        "improvement_pct": -17.683090033801957,
+        "correct": 14,
+        "below": 9,
+        "above": 1,
+        "missed_III": 6,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ],
+    "ridge-100.0": [
+      {
+        "strategy": "ridge",
+        "alpha": 100.0,
+        "station": "all",
+        "n": 47,
+        "days": 24,
+        "mae_cm": 6.9275015793874095,
+        "rmse_cm": 9.228612463722692,
+        "bias_cm": 4.968276469705818,
+        "improvement_pct": -9.997491294327139,
+        "correct": 27,
+        "below": 17,
+        "above": 3,
+        "missed_III": 12,
+        "grade_0": 16,
+        "grade_1": 7,
+        "grade_2": 9,
+        "grade_3": 15
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 100.0,
+        "station": "phu_an",
+        "n": 23,
+        "days": 23,
+        "mae_cm": 6.49384122583345,
+        "rmse_cm": 8.78919001890945,
+        "bias_cm": 4.971595835976076,
+        "improvement_pct": -9.020692112532432,
+        "correct": 13,
+        "below": 9,
+        "above": 1,
+        "missed_III": 6,
+        "grade_0": 6,
+        "grade_1": 5,
+        "grade_2": 5,
+        "grade_3": 7
+      },
+      {
+        "strategy": "ridge",
+        "alpha": 100.0,
+        "station": "nha_be",
+        "n": 24,
+        "days": 24,
+        "mae_cm": 7.343092751543286,
+        "rmse_cm": 9.6309304866463,
+        "bias_cm": 4.965095410363488,
+        "improvement_pct": -10.839135872351529,
+        "correct": 14,
+        "below": 8,
+        "above": 2,
+        "missed_III": 6,
+        "grade_0": 10,
+        "grade_1": 2,
+        "grade_2": 4,
+        "grade_3": 8
+      }
+    ]
+  },
+  "rule": "MAE pooled ↓, no station MAE increase, no extra missed III; RMSE then median/ols/ridge"
+}

@@ -1,0 +1,124 @@
+{
+  "version": 2,
+  "features": [
+    "forecast_peak_m",
+    "station_code",
+    "forecast_peak_gap_m"
+  ],
+  "station_codes": {
+    "phu_an": 0,
+    "nha_be": 1
+  },
+  "height_unit": "m",
+  "decision": "D-1 12:00 Asia/Ho_Chi_Minh",
+  "target": "observed_peak_m - forecast_peak_m",
+  "season": "09-01 to 11-30 inclusive",
+  "splits": {
+    "2024": "train",
+    "2025": "validation",
+    "2026": "test"
+  },
+  "grade_thresholds_m": [
+    1.4,
+    1.5,
+    1.6
+  ],
+  "validation_choice": [
+    "ridge",
+    100.0
+  ],
+  "selection_sha256": "492164623d8925651b68399a1e6531b7a0fbdc7183a9668bac92c7fdeac89870",
+  "refit_n": 316,
+  "refit_cutoff": "2026-08-31T12:00:00+07:00",
+  "effective": "ridge",
+  "reasons": [],
+  "model": {
+    "strategy": "ridge",
+    "alpha": 100.0,
+    "intercept_m": 0.0043670886075949395,
+    "coefficients_m": [
+      -0.010282118539013096,
+      0.003059932697644988,
+      -0.007079202451164724
+    ],
+    "mean": [
+      1.4228164556962026,
+      0.5,
+      0.18303797468354432
+    ],
+    "scale": [
+      0.18602430556477192,
+      0.5,
+      0.19436918043959245
+    ],
+    "constant_feature_warning": []
+  },
+  "research_models": {
+    "raw": {
+      "strategy": "raw",
+      "correction_m": 0.0
+    },
+    "median": {
+      "strategy": "median",
+      "station_offsets_m": {
+        "phu_an": -0.010000000000000009,
+        "nha_be": 0.0
+      }
+    },
+    "ols": {
+      "strategy": "ols",
+      "alpha": null,
+      "intercept_m": 0.0043670886075949395,
+      "coefficients_m": [
+        -0.013630382339205072,
+        0.004020590011915931,
+        -0.009396515290430127
+      ],
+      "mean": [
+        1.4228164556962026,
+        0.5,
+        0.18303797468354432
+      ],
+      "scale": [
+        0.18602430556477192,
+        0.5,
+        0.19436918043959245
+      ],
+      "constant_feature_warning": [],
+      "rank": 3
+    },
+    "weighted_ridge": {
+      "strategy": "weighted_ridge",
+      "alpha": 100.0,
+      "intercept_m": 0.012204439338259177,
+      "coefficients_m": [
+        -0.013153758410872192,
+        0.0025837932474328663,
+        -0.007998593910486166
+      ],
+      "mean": [
+        1.4228164556962026,
+        0.5,
+        0.18303797468354432
+      ],
+      "scale": [
+        0.18602430556477192,
+        0.5,
+        0.19436918043959245
+      ],
+      "constant_feature_warning": [],
+      "counts": [
+        122,
+        63,
+        67,
+        64
+      ],
+      "grade_weights": [
+        0.6475409836065574,
+        1.253968253968254,
+        1.1791044776119404,
+        1.234375
+      ]
+    }
+  }
+}
