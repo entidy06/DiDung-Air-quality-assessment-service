@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { writeDataSyncLog } from "@/lib/supabase/data-sync-log";
 import { aqiToLevel, type AirQualityLevel } from "@/lib/air-quality";
 import {
   rainProbabilityBucket,
@@ -169,10 +170,9 @@ export async function POST(request: Request) {
     errorMessage = err instanceof Error ? err.message : String(err);
   }
 
-  await supabase.from("data_sync_log").insert({
+  await writeDataSyncLog(supabase, {
     source: "9router-advisories",
     started_at: startedAt,
-    finished_at: new Date().toISOString(),
     status: errorMessage ? "failed" : "success",
     records_synced: recordsSynced,
     error_message: errorMessage,

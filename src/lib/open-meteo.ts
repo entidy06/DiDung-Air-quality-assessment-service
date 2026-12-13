@@ -121,7 +121,7 @@ async function fetchBatched<T extends { time: string[] }>(
     }
 
     items.forEach((item, idx) => {
-      if (!Array.isArray(item?.hourly?.time)) {
+      if (!Array.isArray(item?.hourly?.time) || !item.hourly.time.every((time: unknown) => typeof time === "string")) {
         throw new Error(`Open-Meteo thiếu mảng hourly.time cho khu vực ${batch[idx].id}`);
       }
       out.push({

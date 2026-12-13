@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { authenticatedClient, unauthorizedResponse } from "@/lib/api/require-user";
 import { CAMS_FORECAST_MODEL } from "@/lib/open-meteo";
+import { badRequest, cappedPositiveInteger, isLocationId } from "@/lib/api/validation";
 
 // Phục vụ biểu đồ xu hướng (hướng C) — đọc chuỗi giờ tương lai từ air_quality_model
 // kết hợp issue_time đã xác minh (generated_at) trong bảng forecasts (PA3 D-07).
@@ -9,10 +10,10 @@ export async function GET(request: Request) {
   if (!supabase) return unauthorizedResponse();
   const { searchParams } = new URL(request.url);
   const locationId = searchParams.get("locationId");
-  if (!locationId) {
-    return NextResponse.json({ error: "Thiếu locationId" }, { status: 400 });
-  }
-  const hours = Math.min(Number(searchParams.get("hours") ?? 24), 72);
+  if (!locationId) return badRequest("Thiếu locationId");
+  if (!isLocationId(locationId)) return badRequest("locationId không hợp lệ");
+  const hours = cappedPositiveInteger(searchParams.get("hours"), 24, 72);
+  if (hours === null) return badRequest("hours phải là số nguyên dương");
 
   const now = new Date();
   const nowIso = now.toISOString();

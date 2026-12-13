@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { writeDataSyncLog } from "@/lib/supabase/data-sync-log";
 
 // Trigger bởi pg_cron + pg_net (xem supabase/migrations/*_add_evaluate_alerts_cron.sql).
 // So khớp từng alert_thresholds đang active với dòng air_quality_model mới nhất của
@@ -116,10 +117,9 @@ export async function POST(request: Request) {
     errorMessage = err instanceof Error ? err.message : String(err);
   }
 
-  await supabase.from("data_sync_log").insert({
+  await writeDataSyncLog(supabase, {
     source: "evaluate-alerts",
     started_at: startedAt,
-    finished_at: new Date().toISOString(),
     status: errorMessage ? "failed" : "success",
     records_synced: recordsSynced,
     error_message: errorMessage,

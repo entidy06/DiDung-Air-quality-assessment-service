@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CAMS_FORECAST_MODEL, fetchAirQualitySnapshot, toUtcIso } from "@/lib/open-meteo";
+import { writeDataSyncLog } from "@/lib/supabase/data-sync-log";
 
 // Trigger bởi pg_cron + pg_net (xem supabase/migrations/..._setup_cron_sync_trigger.sql),
 // toàn bộ logic nghiệp vụ nằm ở đây (tầng Model, MVVM — AGENTS.md §3), không ở Postgres.
@@ -28,10 +29,9 @@ export async function POST(request: Request) {
     .eq("is_active", true);
 
   if (locationsError || !locations) {
-    await supabase.from("data_sync_log").insert({
+    await writeDataSyncLog(supabase, {
       source: "open-meteo-air-quality",
       started_at: startedAt,
-      finished_at: new Date().toISOString(),
       status: "failed",
       records_synced: 0,
       error_message: locationsError?.message ?? "Không lấy được danh sách locations",
@@ -134,10 +134,9 @@ export async function POST(request: Request) {
     errorMessage = err instanceof Error ? err.message : String(err);
   }
 
-  await supabase.from("data_sync_log").insert({
+  await writeDataSyncLog(supabase, {
     source: "open-meteo-air-quality",
     started_at: startedAt,
-    finished_at: new Date().toISOString(),
     status,
     records_synced: recordsSynced,
     error_message: errorMessage,
