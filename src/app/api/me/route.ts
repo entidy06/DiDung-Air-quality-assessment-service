@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { badRequest, readJsonObject } from "@/lib/api/validation";
+import { accountName } from "@/lib/api/account";
 
 export async function GET() {
   const supabase = await createClient();
@@ -30,6 +31,15 @@ export async function PATCH(request: Request) {
 
   const body = await readJsonObject(request);
   if (!body) return badRequest("Body phải là JSON object hợp lệ");
+  if ("initializeFor" in body) {
+    if (body.initializeFor !== user.id) return badRequest("Tài khoản không khớp");
+    const name = accountName(user);
+    if (!name) return badRequest("Thiếu tên tài khoản");
+    const { error } = await supabase.from("profiles").update({ display_name: name })
+      .eq("id", user.id).is("display_name", null);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    return new Response(null, { status: 204 });
+  }
   const displayName = typeof body.display_name === "string" ? body.display_name.trim() : undefined;
   if (displayName === undefined) {
     return badRequest("Thiếu display_name");

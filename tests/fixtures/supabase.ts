@@ -42,7 +42,8 @@ function initialTables(now: string) {
     weather_data: [],
     forecasts: [],
     advisories: [],
-    profiles: Object.values(users).map(user => ({ id: user.id, display_name: user.email, created_at: now })),
+    profiles: Object.values(users).map(user => ({ id: user.id, created_at: now,
+      display_name: user === users.C ? null : user === users.B ? "Bình Nguyễn Văn Hoàng Minh Khánh" : user.email })),
     user_locations: [],
     alert_thresholds: [],
     notifications: [],
@@ -54,8 +55,10 @@ type Table = keyof ReturnType<typeof initialTables>;
 type Persona = (typeof users)[keyof typeof users];
 
 function authUser(user: Persona) {
+  const google = user === users.B;
   return { id: user.id, email: user.email, aud: "authenticated", role: "authenticated",
-    app_metadata: { app_role: user.role }, user_metadata: {}, created_at: T0 };
+    app_metadata: { app_role: user.role, provider: google ? "google" : "email" },
+    user_metadata: google ? { full_name: "Bob", picture: "https://lh3.googleusercontent.com/avatar" } : {}, created_at: T0 };
 }
 
 function token(user: Persona) {
@@ -90,6 +93,7 @@ function matches(row: Row, key: string, query: string) {
   const actual = comparable(key, String(row[key]));
   switch (op) {
     case "eq": return actual === value;
+    case "is": return value === "null" && row[key] === null;
     case "in": return value.slice(1, -1).split(",").includes(actual);
     case "gt": return actual > value;
     case "gte": return actual >= value;
@@ -153,6 +157,7 @@ export function createSupabaseFixture(now = T0) {
       const user = Object.values(users).find(item => item.email === body.email && item !== users.NEW);
       return user && body.password === PASSWORD ? Response.json(session(user)) : authError(400, "invalid_credentials", "Thông tin đăng nhập không hợp lệ");
     }
+    if (pathname === "/auth/v1/logout" && method === "POST") return new Response(null, { status: 204 });
     if (pathname === "/auth/v1/signup" && method === "POST") {
       const body = await request.json();
       if (body.email !== users.NEW.email) return authError(422, "user_already_exists", "Không thể đăng ký");

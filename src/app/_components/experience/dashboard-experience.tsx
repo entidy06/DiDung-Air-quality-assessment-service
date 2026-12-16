@@ -3,6 +3,7 @@
 import { useEffect, useId } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { LocationSearch } from "@/components/ui/location-search";
 import { useAccountIdentity, useNotifications, useProfile, useThresholds } from "@/hooks/use-account";
 import { useAirQuality, useAirTrend, useMapSnapshot, useWeather } from "@/hooks/use-environment";
@@ -117,9 +118,21 @@ export function DashboardExperience() {
   const location = useLocationStore(state => state.locations.find(item => item.id === state.selectedId));
   useEffect(() => { if (!auth.loading && !auth.user) router.replace("/auth"); }, [auth.loading, auth.user, router]);
   if (auth.loading || !auth.user) return <main id="main-content" className="exp-wrap"><p className="exp-status">Đang kiểm tra phiên đăng nhập…</p></main>;
-  const name = profile.resource.data?.display_name || auth.user.user_metadata?.full_name || auth.user.email || "Tài khoản";
   return <main id="main-content" className="exp-app-shell">
-    <aside className="exp-sidebar"><Link className="exp-brand" href="/app">DiDung</Link><nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-thresholds">Ngưỡng của tôi</a><a href="#app-saved-locations">Khu vực đã lưu</a><a href="#app-notifications">Thông báo</a></nav><div className="exp-sidebar-bottom"><span>{name}</span><button type="button" onClick={() => void profile.signOut()} disabled={profile.signingOut}>{profile.signingOut ? "Đang đăng xuất…" : "Đăng xuất"}</button>{profile.signOutError && <p role="alert">{profile.signOutError}</p>}</div></aside>
+    <aside className="exp-sidebar" data-lenis-prevent="">
+      <Link className="exp-brand" href="/app">DiDung</Link>
+      <nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-thresholds">Ngưỡng của tôi</a><a href="#app-saved-locations">Khu vực đã lưu</a><a href="#app-notifications">Thông báo</a></nav>
+      <div className="exp-sidebar-bottom">
+        <span className="exp-avatar" aria-hidden="true">{profile.initial}
+          {profile.avatar && <Image key={`${auth.scope}:${profile.avatar}`} src={profile.avatar} alt="" width={44} height={44}
+            unoptimized referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }} />}
+        </span>
+        <div><b title={profile.username}>{profile.username}</b>
+          <button type="button" onClick={() => void profile.signOut()} disabled={profile.signingOut}>{profile.signingOut ? "Đang đăng xuất…" : "Đăng xuất"}</button>
+        </div>
+      </div>
+      {profile.signOutError && <p role="alert" className="exp-status exp-error">{profile.signOutError}</p>}
+    </aside>
     <div className="exp-app-content"><div className="exp-app-top"><div><h1>Điều kiện hôm nay</h1><p>{location ? `Dữ liệu để tham khảo tại ${location.name}` : "Dữ liệu để tham khảo trước khi ra ngoài"}</p></div><LocationSelect /></div>
       <div className="exp-app-grid"><AirCard /><WeatherCard /><TrendCard /><AdviceCard /><MapCard /><ThresholdCard scope={auth.scope} /></div>
       <SavedLocationsCard key={auth.scope} scope={auth.scope} />

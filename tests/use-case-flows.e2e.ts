@@ -71,11 +71,40 @@ for (const { user, target } of [
     await expect(page).toHaveURL(APP_URL + target);
     if (user === "A") {
       await waitForDashboard(page);
-      await expect(page.getByText(users.A.email, { exact: true })).toBeVisible();
-      await expect(page.getByText(users.B.email, { exact: true })).toHaveCount(0);
+      const sidebar = page.getByRole("complementary");
+      await expect(sidebar.getByText("alice", { exact: true })).toBeVisible();
+      await expect(sidebar).not.toContainText("@example.test");
     }
   });
 }
+
+test("Sidebar saves an email username once and isolates the next account", async ({ page }) => {
+  const sidebar = page.getByRole("complementary");
+  const writes: string[] = [];
+  page.on("request", request => {
+    if (request.url() === APP_URL + "/api/me" && request.method() === "PATCH") writes.push(request.postDataJSON().initializeFor);
+  });
+  const saved = page.waitForResponse(r => r.url() === APP_URL + "/api/me" && r.request().method() === "PATCH");
+  await login(page, "C");
+  expect((await saved).status()).toBe(204);
+  await page.reload();
+  await expect(sidebar.getByText("charlie", { exact: true })).toBeVisible();
+  await expect(sidebar.getByText("C", { exact: true })).toBeVisible();
+  expect(await (await page.request.get("/api/me")).json()).toMatchObject({ id: users.C.id, display_name: "charlie" });
+  await sidebar.getByRole("button", { name: "Đăng xuất" }).click();
+  await expect(page).toHaveURL(APP_URL + "/");
+  await page.route("https://lh3.googleusercontent.com/avatar", route => route.fulfill({
+    contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="20"/></svg>',
+  }));
+  await login(page, "B");
+  await expect(sidebar).toContainText("Bình Nguyễn");
+  await expect(sidebar).not.toContainText("charlie");
+  await expect.poll(() => sidebar.locator("img").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(40);
+  expect(writes).toEqual([users.C.id]);
+  expect((await page.request.patch("/api/me", { data: { initializeFor: users.C.id } })).status()).toBe(400);
+  expect((await page.request.patch("/api/me", { data: { initializeFor: users.B.id } })).status()).toBe(204);
+  expect(await (await page.request.get("/api/me")).json()).toMatchObject({ display_name: "Bình Nguyễn Văn Hoàng Minh Khánh" });
+});
 
 test("TC-15-04 expired session with failed refresh sees the public landing", async ({ page, context }) => {
   await login(page);
@@ -283,8 +312,19 @@ for (const width of [390, 1440]) {
     await page.goto("/auth");
     await expect(page.getByRole("heading", { name: "Đăng nhập" })).toBeVisible();
     await expectFits();
-    await login(page);
+    await login(page, "B");
     await waitForDashboard(page);
+    const sidebar = page.getByRole("complementary");
+    await expect(sidebar).toContainText("Bình Nguyễn Văn Hoàng Minh Khánh");
+    await expect(sidebar.locator("img")).toHaveAttribute("hidden", "");
+    await expect(sidebar.getByText("B", { exact: true })).toBeVisible();
+    await sidebar.getByRole("link", { name: "Bản đồ" }).click();
+    await expect.poll(() => page.evaluate(() => {
+      const menu = document.querySelector("aside")!.getBoundingClientRect();
+      const map = document.getElementById("app-map")!.getBoundingClientRect();
+      return scrollY > 0 && menu.top === 0 && map.top >= (map.left < menu.right ? menu.bottom : 0) && map.top < innerHeight;
+    })).toBe(true);
+    await expect(sidebar.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
     await expectFits();
   });
 }

@@ -1,10 +1,11 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLocationStore } from "@/stores/location-store";
 import { useApiResource } from "./use-api-resource";
 import { apiRequest, errorMessage } from "@/lib/api/client";
+import { accountAvatar, accountName } from "@/lib/api/account";
 import { numberText, timeText } from "@/lib/api/presentation";
 import type { Metric, Notifications, Profile, Threshold } from "@/lib/api/types";
 
@@ -76,10 +77,20 @@ export function useProfile(scope: string) {
   const user = useAuthStore(state => state.user);
   const mutation = useAccountMutation(scope);
   const resource = useApiResource<Profile>(user ? "/api/me" : null, scope, mutation.revision);
+  const profile = resource.data?.id === user?.id ? resource.data : null;
+  const name = user ? accountName(user, profile?.display_name) : "";
+  const initializeFor = name && profile?.display_name === null ? profile.id : null;
+  useEffect(() => {
+    if (!initializeFor) return;
+    // Keep the derived name on failure; a later visit can retry the NULL-only update.
+    void apiRequest("/api/me", { method: "PATCH", body: JSON.stringify({ initializeFor }) }).catch(() => {});
+  }, [initializeFor]);
+  const username = name || "Tài khoản";
   const [draft, setDraft] = useState<string | null>(null);
   const [signOutError, setSignOutError] = useState("");
   const [signingOut, setSigningOut] = useState(false);
   const save = () => mutation.run(() => apiRequest("/api/me", { method: "PATCH", body: JSON.stringify({ display_name: (draft ?? resource.data?.display_name ?? "").trim() }) }), "Đã lưu tên hiển thị.");
   const signOut = async () => { setSigningOut(true); setSignOutError(""); const result = await useAuthStore.getState().signOut(); if (result.error) { setSignOutError(result.error); setSigningOut(false); return; } router.replace("/"); router.refresh(); };
-  return { resource, mutation, displayName: draft ?? resource.data?.display_name ?? "", setDraft, save, signOut, signOutError, signingOut, email: user?.email ?? "" };
+  return { resource, mutation, displayName: draft ?? profile?.display_name ?? name, setDraft, save, signOut, signOutError, signingOut, email: user?.email ?? "",
+    username, initial: Array.from(username)[0].toUpperCase(), avatar: user && accountAvatar(user) };
 }
