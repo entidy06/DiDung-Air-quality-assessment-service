@@ -35,6 +35,7 @@ Quy tắc **bắt buộc** cho mọi AI agent làm việc trong repo này. Vi ph
 | Scheduler | Supabase `pg_cron` + `pg_net` (trigger-only, gọi `src/app/api/sync/*`) | xem `supabase/migrations/` |
 | LLM gateway | 9Router self-host (`router.studev.net`) — sinh lời khuyên AQI (`src/lib/ninerouter.ts`), model `ag/gemini-3.8-flash-low` | server-side only, `NINEROUTER_API_KEY` |
 | EDA ngập offline | Python, JupyterLab, Earthaccess, Requests, GeoPandas, Rasterio, PyHDF, h5py, Xarray, PyProj, Pandas, NumPy, PyArrow, Matplotlib, Seaborn | Python 3.12; phiên bản thư viện xem [requirements.txt](./didung-flood-ml/requirements.txt) |
+| Embedding ngập V5.8 offline (venv riêng) | PyTorch CPU, chronos-forecasting, Transformers | 2.9.1+cpu, 3.0.0, 5.27.1; [requirements-v58.txt](./didung-flood-ml/requirements-v58.txt) |
 
 Môi trường: Node 22, npm. Supabase **dùng project cloud có sẵn**, không chạy local. Biến môi trường: xem `.env.example`; **không commit secret**.
 

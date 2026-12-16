@@ -1,0 +1,40 @@
+{
+  "scope": "retrospective_only",
+  "training": 40,
+  "evaluation": 22,
+  "events": 13,
+  "assumed_pi": 0.001,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "verified_stations": 0,
+  "weak_dry": 14,
+  "pending": 448,
+  "negative": 0,
+  "prior": null,
+  "probability": null,
+  "cause": null,
+  "calibration": "blocked_missing_representative_labels",
+  "inputs": {
+    "didung-flood-ml/reports/flood-watch-v5/v61/manifest.json": "e3d75c2b28cc8b1dcf1f1400abc7e760678cc7c5ae98ecb70dc7b1dfd782a89d",
+    "didung-flood-ml/reports/flood-watch-v5/v63/encoder/manifest.json": "c00d56297cbd9bdf7b1a51297d6f997e0e619734a0ddab269df2df30c7b7921b",
+    "didung-flood-ml/reports/flood-watch-v5/v62/20261216T012406192962-ICT/manifest.json": "87ba011f08e3f96440c7dc10ad5227eec59a2daf5472d846ee56408983b31e48",
+    "docs/reports/flood-watch-v5/gates-v63.csv": "11bb577d5b1b38012960c66eebb476b1564906157546f28df1b7f462dcae4553"
+  },
+  "code": "23b9ae38dfa9acbc04e7f26bfd709397a1dee430835c1e95b9242857c1ee953a",
+  "sha256": {
+    "cases.csv": "ce992994c61ee7727a770c513d00a52194ab8d536cbf6a38c2966e863ffe2b9c",
+    "epochs.csv": "e6e5d123015fc30ae8c3218acf6d5c9e6edd3287cedfb626de79821a283a3755",
+    "explain.csv": "2a6f7f567821832d65f2b0d899ca25b10605057228c48b7bcdf34c116f7d0f6a",
+    "gates.csv": "bed8f11136f0a9aaa7f4c24dfc3ce474e8fcecec0b10be453e80c63a801c6ba0",
+    "links.parquet": "a197ff9a278f5feb150bf1832b3437331b4436eecb579a20c94083325a5e66a4",
+    "models.npz": "20901e919601800dc18310909f3c6d4416e3e0dbe09b78d735ed909314084d7d",
+    "positive.csv": "8d028cb78b63bb51916bfa8e9689b8fa89f9583e212ad56c0250bf03259155b9",
+    "stations.parquet": "d8a5aa38150efa45d147403723a0046851514eca5b6f6ba71d05889b09a21eb7",
+    "summary.csv": "613f8f8a72dcc6434165d5a13feac6ab1f0d686b32963155548b1aae7c856d23",
+    "tide-ae.npz": "101606eba7dce97c4dc87aa5374d1bcf400131cb65035ee380a3c525e54927f0",
+    "tide.csv": "1f0078dc2b618a9f34b3b8eee1ef6b0862d408e05a78305dadf6792b5b57fb2a"
+  }
+}

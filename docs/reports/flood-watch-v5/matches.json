@@ -1,0 +1,229 @@
+[
+  {
+    "evidence": "PUB-0908-NDT",
+    "source": "https://tienphong.vn/duong-bien-thanh-song-sau-mua-lon-keo-dai-tai-tphcm-post1776491.tpo",
+    "event": "HCM-20250908-09",
+    "day": "2025-09-08",
+    "slot": 5,
+    "status": "train",
+    "segment": "2e2fa4f18fd2491d31bc",
+    "road": "nguyễn duy trinh",
+    "zone": "ifs:10.86116:106.72567"
+  },
+  {
+    "evidence": "PRESS-0908-NDT-EVENING",
+    "source": "https://tienphong.vn/duong-bien-thanh-song-sau-mua-lon-keo-dai-tai-tphcm-post1776491.tpo",
+    "event": "HCM-20250908-09",
+    "day": "2025-09-08",
+    "slot": 6,
+    "status": "train",
+    "segment": "2e2fa4f18fd2491d31bc",
+    "road": "nguyễn duy trinh",
+    "zone": "ifs:10.86116:106.72567"
+  },
+  {
+    "evidence": "WEB-0909-NDT",
+    "source": "https://thanhnien.vn/mua-lon-giua-trua-o-tphcm-duong-nguyen-duy-trinh-ngap-nuoc-keo-dai-185250909160531261.htm",
+    "event": "HCM-20250908-09",
+    "day": "2025-09-09",
+    "slot": 4,
+    "status": "train",
+    "segment": "2e2fa4f18fd2491d31bc",
+    "road": "nguyễn duy trinh",
+    "zone": "ifs:10.86116:106.72567"
+  },
+  {
+    "evidence": "SLOT-HCM-20250911-01-h28v07:r4433:c3170-20250911-6",
+    "source": "https://tuoitre.vn/tp-hcm-mua-hon-160mm-ngay-gio-tan-tam-cay-xanh-nga-do-20250911185632734.htm",
+    "event": "HCM-20250911-01",
+    "day": "2025-09-11",
+    "slot": 6,
+    "status": "train",
+    "segment": "629a9e0e7389eccfc387",
+    "road": "mã lò",
+    "zone": "ifs:10.79086:106.63130"
+  },
+  {
+    "evidence": "SLOT-HCM-20250911-01-h28v07:r4434:c3170-20250911-6",
+    "source": "https://tuoitre.vn/tp-hcm-mua-hon-160mm-ngay-gio-tan-tam-cay-xanh-nga-do-20250911185632734.htm",
+    "event": "HCM-20250911-01",
+    "day": "2025-09-11",
+    "slot": 6,
+    "status": "duplicate_segment_slot",
+    "segment": "629a9e0e7389eccfc387",
+    "road": "mã lò",
+    "zone": "ifs:10.79086:106.63130"
+  },
+  {
+    "evidence": "PUB-0918-NDT-A",
+    "source": "https://thanhnien.vn/ngap-nang-sau-mua-lon-o-tphcm-hang-dai-nguoi-ket-tren-duong-hon-1-tieng-18525091820335649.htm",
+    "event": "HCM-20250918-RAIN",
+    "day": "2025-09-18",
+    "slot": 5,
+    "status": "train",
+    "segment": "2e2fa4f18fd2491d31bc",
+    "road": "nguyễn duy trinh",
+    "zone": "ifs:10.86116:106.72567"
+  },
+  {
+    "evidence": "PUB-0918-NDT-B",
+    "source": "https://thanhnien.vn/ngap-nang-sau-mua-lon-o-tphcm-hang-dai-nguoi-ket-tren-duong-hon-1-tieng-18525091820335649.htm",
+    "event": "HCM-20250918-RAIN",
+    "day": "2025-09-18",
+    "slot": 6,
+    "status": "train",
+    "segment": "2e2fa4f18fd2491d31bc",
+    "road": "nguyễn duy trinh",
+    "zone": "ifs:10.86116:106.72567"
+  },
+  {
+    "evidence": "SLOT-HCM-20251024-01-h28v07:r4404:c3231-20251024-1",
+    "source": "https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html",
+    "event": "HCM-20251024-25-TIDE",
+    "day": "2025-10-24",
+    "slot": 1,
+    "status": "no_full_match"
+  },
+  {
+    "evidence": "SLOT-HCM-20251024-01-h28v07:r4405:c3229-20251024-1",
+    "source": "https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html",
+    "event": "HCM-20251024-25-TIDE",
+    "day": "2025-10-24",
+    "slot": 1,
+    "status": "no_full_match"
+  },
+  {
+    "evidence": "SLOT-HCM-20251024-01-h28v07:r4405:c3230-20251024-1",
+    "source": "https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html",
+    "event": "HCM-20251024-25-TIDE",
+    "day": "2025-10-24",
+    "slot": 1,
+    "status": "no_full_match"
+  },
+  {
+    "evidence": "SLOT-HCM-20251024-01-h28v07:r4406:c3228-20251024-1",
+    "source": "https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html",
+    "event": "HCM-20251024-25-TIDE",
+    "day": "2025-10-24",
+    "slot": 1,
+    "status": "no_full_match"
+  },
+  {
+    "evidence": "SLOT-HCM-20251024-01-h28v07:r4406:c3229-20251024-1",
+    "source": "https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html",
+    "event": "HCM-20251024-25-TIDE",
+    "day": "2025-10-24",
+    "slot": 1,
+    "status": "no_full_match"
+  },
+  {
+    "evidence": "WEB-1101-LVL",
+    "source": "https://thanhnien.vn/tphcm-mua-lon-giua-trua-111-duong-le-van-luong-ngap-sau-185251101130358551.htm",
+    "event": "HCM-20251101-RAIN",
+    "day": "2025-11-01",
+    "slot": 3,
+    "status": "holdout",
+    "segment": "a22b9c46a6b4b1cd2766",
+    "road": "lê văn lương",
+    "zone": "ifs:10.72056:106.69611",
+    "seen": false,
+    "model": {
+      "rank": 6138,
+      "tied": 1,
+      "top10": 0.0
+    },
+    "rain": {
+      "rank": 11998,
+      "tied": 5445,
+      "top10": 0.0
+    }
+  },
+  {
+    "evidence": "WEB-1104-LELAI",
+    "source": "https://thanhnien.vn/mua-lon-toi-411-nhieu-tuyen-duong-o-trung-tam-tphcm-menh-mong-nuoc-185251105002307463.htm",
+    "event": "HCM-20251104-RAIN",
+    "day": "2025-11-04",
+    "slot": 7,
+    "status": "holdout",
+    "segment": "ac88f6d2c518256e6ff9",
+    "road": "lê lai",
+    "zone": "ifs:10.72056:106.69611",
+    "seen": false,
+    "model": {
+      "rank": 16518,
+      "tied": 1,
+      "top10": 0.0
+    },
+    "rain": {
+      "rank": 2138,
+      "tied": 23381,
+      "top10": 0.01843804798768232
+    }
+  },
+  {
+    "evidence": "IRD24-1106-PHL-295-HTP",
+    "source": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+    "event": "HCM-20251106-08-TIDE",
+    "day": "2025-11-06",
+    "slot": 5,
+    "status": "holdout",
+    "segment": "83a53dadbe899111f163",
+    "road": "phạm hữu lầu",
+    "zone": "ifs:10.72056:106.69611",
+    "seen": false,
+    "model": {
+      "rank": 14714,
+      "tied": 1,
+      "top10": 0.0
+    },
+    "rain": {
+      "rank": 8417,
+      "tied": 15166,
+      "top10": 0.0
+    }
+  },
+  {
+    "evidence": "IRD44-1106-D1-ERA",
+    "source": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+    "event": "HCM-20251106-08-TIDE",
+    "day": "2025-11-06",
+    "slot": 5,
+    "status": "holdout",
+    "segment": "f987e5538413992d92e3",
+    "road": "d1",
+    "zone": "ifs:10.72056:106.69611",
+    "seen": false,
+    "model": {
+      "rank": 17576,
+      "tied": 1,
+      "top10": 0.0
+    },
+    "rain": {
+      "rank": 8417,
+      "tied": 15166,
+      "top10": 0.0
+    }
+  },
+  {
+    "evidence": "SLOT-HCM-20251108-01-h28v07:r4399:c3216-20251108-5",
+    "source": "https://tuoitre.vn/ngap-nang-trung-tam-tp-hcm-sau-mua-nguoi-di-duong-giat-dien-nghi-tu-moi-noi-ho-nha-dan-20251108180413471.htm",
+    "event": "HCM-20251106-08-TIDE",
+    "day": "2025-11-08",
+    "slot": 5,
+    "status": "holdout",
+    "segment": "2b273bca0a7e7c4019c5",
+    "road": "đặng thùy trâm",
+    "zone": "ifs:10.86116:106.72567",
+    "seen": false,
+    "model": {
+      "rank": 3918,
+      "tied": 1,
+      "top10": 0.0
+    },
+    "rain": {
+      "rank": 1979,
+      "tied": 5073,
+      "top10": 0.11632170313424017
+    }
+  }
+]

@@ -7,6 +7,10 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
+    "flood:watch": "flock -nF scripts/flood-watch.mjs node --experimental-strip-types scripts/flood-watch.mjs",
+    "flood:predict": "didung-flood-ml/.venv/bin/python didung-flood-ml/src/flood_local_v61.py",
+    "flood:survey": "didung-flood-ml/.venv/bin/python didung-flood-ml/src/flood_survey_v62.py",
+    "flood:daily": "didung-flood-ml/.venv/bin/python didung-flood-ml/src/flood_map_v70.py",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",

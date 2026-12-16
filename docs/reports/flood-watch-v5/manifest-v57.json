@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "segments.parquet": "544aa0d64ec6fac31ab789e05729ea88f426d4b635386499d08d3be77ddb7807",
+    "v55/manifest.json": "58dd44e17c31a38b228b07f03bf1d504da0a633a7d686789bb2e400a600f3388",
+    "v56/manifest.json": "44e942c1e61d5ed425aac702e38fd6a659131966e039aa95bf6ad37c348526fc",
+    "v55/road.parquet": "5a6947d4985f72d0a39b597b18e717f9d81d7892d98c8f7fde8b6711cf426a9d",
+    "v55/weather.parquet": "e35cfbd65c6ff3e5243b790f3d4afb9eee265458c39edce600a6042825b0dd21",
+    "v55/station_probe.parquet": "eff0fb8dddadd396b65f91408ff4bb4ad29d486e6e874a276b943639ed5ab136",
+    "v56/labels.csv": "b23750bb51ef57bcae1ce4d558ac901d7bc8885f858762be713630768bcb2d6a",
+    "v56/labels.parquet": "a89d4afe3d948cdae6e1bc7fa7f0e60cc4959a142e6acf8cb483f30188b2ce84",
+    "v56/evidence.parquet": "35faa5564cbefa61342da153df576131bf4a8f3e6ea2b27b2756ac1dc28ed400",
+    "v56/features.parquet": "c115255eef5536ed0823cc4687ac8cea8d39454ddf0944bd2062292095defd8a"
+  },
+  "labels": {
+    "weak_flood": 202,
+    "excluded": 34,
+    "positive": 34,
+    "weak_dry": 7,
+    "duplicate_support": 3
+  },
+  "events": 13,
+  "positive": 34,
+  "negative": 0,
+  "unlabeled": 18695734,
+  "class_prior": null,
+  "groundsource": {
+    "doi": "10.5281/zenodo.24553440",
+    "license": "CC BY 4.0",
+    "sha256": "86025d6029e038de26c767032240810fed5d10f07f74c3d0d98e8d74df5a3d64",
+    "adm": "1b82c4005ed5b4a0fead3c39c09720aa4664a394ed3b4c3e8056bca27a2fd989",
+    "global_rows": 795880,
+    "vietnam": 10816,
+    "south": 1292,
+    "hcm": 695,
+    "by_province": {
+      "HồChíMinh": 695,
+      "ĐồngNai": 114,
+      "CầnThơ": 61,
+      "BạcLiêu": 61,
+      "KiênGiang": 49,
+      "BìnhDương": 39,
+      "ĐồngTháp": 36,
+      "BìnhPhước": 34,
+      "VĩnhLong": 34,
+      "LongAn": 32,
+      "AnGiang": 30,
+      "TiềnGiang": 23,
+      "BàRịa-VũngTàu": 21,
+      "BếnTre": 15,
+      "CàMau": 15,
+      "TràVinh": 15,
+      "TâyNinh": 9,
+      "SócTrăng": 6,
+      "HậuGiang": 3
+    },
+    "city_types": {
+      "ADMIN_AREA2": 199,
+      "SUBLOCALITY": 196,
+      "ROUTE": 171,
+      "POINT_OF_INTEREST": 99,
+      "TRANSPORT_INFRASTRUCTURE": 20,
+      "CRITICAL_FACILITY": 10
+    },
+    "city_period": 75,
+    "south_period": 274,
+    "city_routes": 26,
+    "city_median_km2": 0.349768824238915,
+    "overlap_pairs": 29,
+    "overlap_positives": 16,
+    "overlap_uuids": 16
+  },
+  "timed": 10,
+  "spatial": 9,
+  "sha256": {
+    "groundsource-vn.parquet": "f353f8460843472f53ed2fbd1e502359808b42fd71181efe923ca5866e39636a",
+    "positive.parquet": "94ff52187d0dc2b1b068be835d51a3a270837cbada29786db8d5d4fcdaedda96",
+    "possible-overlap.csv": "ab946fde29a4b25de27dd029debb5c4f887b1bfac8232b77b925446022b75591",
+    "south-review.csv": "4d7f06d6950a363ad0e85c2362745bfdfa3126631dbc363476219a7035879605",
+    "weak.parquet": "932151fab1c4beb1faa24bb6997e95113477da42f51c8fc7249018a44916c8ff"
+  }
+}

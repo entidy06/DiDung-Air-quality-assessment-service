@@ -1,0 +1,46 @@
+id,local_date,time_ict,slot_id,time_basis,segment,road,event,file,photo,status,note
+P01,2026-07-15,15:27:52,5,exif,fc11e099636874f1388f,linh đông,E01,0715.html,0715-2.jpg,positive,Từ Tô Ngọc Vân đến Lý Tế Xuyên trên cùng một đoạn; ảnh còn ngập trước lúc nước rút dần.
+P02,2026-09-10,18:50:22,6,exif,7612379e92f83737cc09,ung văn khiêm,E02,0910.html,0910-8.jpg,positive,Duy nhất một đoạn cùng tên; ảnh 9 và ghi nhận 19 giờ cùng khóa.
+P03,2026-09-13,17:00,5,report,90955fc6191a183ee816,trần xuân soạn,E03,0913.html,0913-7.jpg,positive,Khoảng 17 giờ nước tràn lên mặt đường gần cầu Tân Thuận; không gán cho cầu.
+P04,2026-09-18,20:15,6,report,b86e819f50ab69ac9e2c,lý tế xuyên,E04,t0918.html,t0918-2.jpg,positive,Dòng chảy trên đường gần giao Linh Đông; từ 18:30 cùng khung; đoạn gộp có cả cầu.
+P05,2026-09-22,>19:30,6,report,3439253c1fd6c4123821,d5,E05,t0922.html,t0922-7.jpg,positive,Chú thích hơn 19h30 tại D5 phường Thạnh Mỹ Tây; đoạn qua Nguyễn Gia Trí và Xô Viết Nghệ Tĩnh; không lấy D5 khu khác.
+P06,2026-09-23,13:56:07,4,exif,c059f514e345bf6e0948,bùi viện,E05,0923.html,0923-1.jpg,positive,Ngập suốt phố; một đoạn cùng tên qua Đỗ Quang Đẩu; ảnh 2 trùng khóa.
+P07,2026-09-25,20:00,6,report,629a9e0e7389eccfc387,mã lò,E06,0925.html,0925-3.jpg,positive,Ngập từ Chiến Lược đến Hương lộ 2; mặt đường ngoài nhịp cầu ngắn; 19h cùng khóa.
+P08,2026-10-11,04:00,1,report,214b23e193172a8115d3,võ thị nhờ,E07,t1011.html,,positive,Tuổi Trẻ ghi nhận khoảng 4h nước tràn đường tại phường Tân Thuận; duy nhất một đoạn đúng tên.
+P09,2026-10-12,<18:00,5,report,90955fc6191a183ee816,trần xuân soạn,E07,t1012b.html,t1012b-0.jpg,positive,Ghi nhận gần 18h ngay dưới chân cầu Tân Thuận 2; thử bỏ mốc sát biên. Không suy cùng mốc cho ảnh lúc 19h.
+P10,2026-10-26,17:22:25,5,exif,83a53dadbe899111f163,phạm hữu lầu,E08,1026.html,1026-1.jpg,positive,Bài ghi giao 15B ngập sâu nhất trên tuyến đang ngập; ảnh Phạm Hữu Lầu cùng buổi; không gán ba nhánh 15B.
+P11,2026-10-26,16:55:45,5,exif,d4cb1f7df6c77670bc9f,nguyễn văn quỳ,E08,1026.html,1026-5.jpg,positive,Ảnh ghi rõ giao Đào Trí; mặt đường cạnh gầm cầu Phú Mỹ phía chợ; không gán mặt cầu hay chiều đối diện.
+P12,2026-10-26,16:55:57,5,exif,4c7f6abf6804ac399a39,đào trí,E08,1026.html,1026-6.jpg,positive,Ảnh riêng xác nhận Đào Trí ngập khoảng 100 m cạnh giao Nguyễn Văn Quỳ cách ảnh giao lộ 12 giây.
+P13,2026-11-04,19:00,6,report,fc11e099636874f1388f,linh đông,E09,1104.html,1104-0.jpg,positive,Khoảng 19h ngập 400 m trên Linh Đông gần Lý Tế Xuyên; hai nhánh ngắn đầu kia không đủ chiều dài.
+P14,2026-11-04,19:00,6,report,b86e819f50ab69ac9e2c,lý tế xuyên,E09,1104.html,1104-2.jpg,positive,Bài xác nhận riêng Lý Tế Xuyên ngập tại giao Linh Đông; đoạn có nhịp cầu ngắn ngoài mốc.
+P15,2026-11-25,16:46:56,5,exif,d4cb1f7df6c77670bc9f,nguyễn văn quỳ,E10,1125.html,1125-12.jpg,positive,Bài nêu hai đường còn ngập; đối chiếu ảnh 1026-5 cùng sạp rau và cột biển dưới cầu tại giao Đào Trí; thử bỏ ca đối chiếu ảnh.
+P16,2026-11-26,14:45,4,report,1a0308a357579da6c344,lê văn thọ,E10,1126.html,1126-3.jpg,positive,Chú thích ngập từ khoảng 14:45 đến 16:00 trên tuyến dài khoảng 500 m ngập; chỉ một đoạn đủ dài ở Thông Tây Hội; sát biên.
+P17,2026-11-26,15:59:28,5,exif,1a0308a357579da6c344,lê văn thọ,E10,1126.html,1126-2.jpg,positive,Ảnh riêng xác nhận vẫn ngập ở khung tiếp theo; cùng đợt với P16.
+D01,2026-08-09,,,,,nguyễn tri phương,,d0809.html,,weak_dry,Cư dân nói chưa ngập sau các đợt mưa; thiếu vị trí và quan sát toàn khung.
+D02,2026-11-25,16:00,5,report,83a53dadbe899111f163,phạm hữu lầu,E10,t1125.html,,weak_dry,Giao 15B khô tức thời; ảnh 1125-8 cùng khóa lúc 17:08:26 không chứng minh khoảng giữa.
+D03,2026-11-25,17:08:26,5,exif,83a53dadbe899111f163,phạm hữu lầu,E10,1125.html,1125-8.jpg,duplicate,Đối chứng D02 cùng giao lộ và khung; không cộng thời lượng.
+D04,2026-11-25,16:06:52,5,exif,,trần xuân soạn,E10,1125.html,1125-3.jpg,weak_dry,Ảnh chỉ bao quát một phần đường sau giờ bắt đầu thử cống.
+D05,2026-11-25,16:27:13,5,exif,,bùi văn ba,E10,1125.html,1125-5.jpg,weak_dry,Thiếu toàn đoạn và 180 phút.
+D06,2026-11-25,16:56:45,5,exif,,tân thuận,E10,1125.html,1125-6.jpg,weak_dry,Giao Huỳnh Tấn Phát; ảnh không bao quát toàn đoạn và khung.
+D07,2026-11-25,17:05:26,5,exif,,nguyễn lương bằng,E10,1125.html,1125-7.jpg,weak_dry,Giao Hoàng Quốc Việt và 15B; ảnh tức thời.
+D08,2026-11-27,19:00,6,report,,trần xuân soạn,,t1127.html,,weak_dry,Khoảng 19h không ngập; không đủ 180 phút.
+X01,2026-09-10,,,,,tô ngọc vân,,t0910.html,,location,Chưa tách được các nhánh trong khu vực ngập.
+X02,2026-09-10,,,,,quốc hương,,v0910.html,,time,Thiếu giờ ngập gắn mốc; loại nội dung địa phương khác.
+X03,2026-09-10,18:32:03,6,exif,,nguyễn văn thướng,,0910.html,0910-1.jpg,location,Không tự sửa Thướng thành Thương trong OSM.
+X04,2026-09-13,17:09:15,5,exif,,nguyễn văn linh,,0913.html,0913-8.jpg,location,GPS sai số ngang khoảng 14 m trùm hai nhánh và không định vị được mặt đường trong ảnh.
+X05,2026-09-13,17:28:21,5,exif,,15b,,0913.html,0913-3.jpg,location,Ba nhánh cùng giao Phạm Hữu Lầu; không chuyển giờ chụp sang đường khác.
+X06,2026-09-23,,,,,bùi viện,E05,t0923.html,,duplicate,Cùng trận trưa với P06; không có mốc giờ độc lập.
+X07,2026-09-25,,,,,lê văn thọ,,t0925.html,,time,Giao Nguyễn Văn Khối nhưng thiếu giờ trực tiếp tại nút.
+X08,2026-09-27,,,,83a53dadbe899111f163,phạm hữu lầu,,0927.html,0927-6.jpg,time,16:30 là lúc bắt đầu dâng; thiếu giờ ngập tại nút 15B.
+X09,2026-10-11,17:00,5,report,,phạm hữu lầu,,1011.html,1011-1.jpg,location,Nhiều nhánh cùng tên không chỉ rõ giao lộ trong đoạn ngập.
+X10,2026-10-11,16:45,5,report,,phạm hữu lầu,,t1011b.html,,location,Cùng vấn đề với X09.
+X11,2026-10-12,,,,83a53dadbe899111f163,phạm hữu lầu,,t1012.html,t1012-2.jpg,time,04:30 là lúc dâng trên tuyến; ảnh giao 15B không có giờ riêng.
+X12,2026-10-27,17:18:59,5,exif,,hẻm 85 nguyễn văn quỳ,,1027.html,1027-1.jpg,location,Không có khóa hẻm tương ứng; không chuyển sang đường chính.
+X13,2026-10-28,06:00,2,report,,bùi văn ba,,t1028.html,,location,Hẻm 136 chưa định vị; hai đoạn đường chính khác nhau.
+X14,2026-11-25,,,,,khu nam,E10,t1126.html,,duplicate,Bài so sánh trước sau nhắc lại 25/11.
+X15,2026-11-25,,,,,khu nam,E10,1127.html,,duplicate,Bài ngày 27/11 sử dụng lại cảnh chiều 25/11.
+X16,2026-11-25,16:50:20,5,exif,,đào trí,E10,1125.html,1125-13.jpg,location,Chú thích gộp hai đường; thiếu mốc riêng cho Đào Trí.
+X17,2026-11-26,16:16:15,5,exif,,nguyễn văn khối,E10,1126.html,1126-11.jpg,location,Ba nhánh gặp Lê Văn Thọ; không suy hướng từ tên công viên.
+X18,,,,,,mã lò,,d1128.html,d1128-0.jpg,time,Không lấy ngày đăng thay ngày hiện trường; ghi nhận khô khu Nam dưới hai giờ cũng không đủ.
+X19,2026-11-29,05:00,1,report,,cống,,1129.html,,context,Mực nước sau cutoff; không phải quan sát ngập đường.
+X20,,,,,,cống,,1130.html,,context,Vị trí tám cống không thay thế nhật ký vận hành và lưu vực bảo vệ.

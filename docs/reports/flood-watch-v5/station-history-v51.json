@@ -1,0 +1,488 @@
+[
+  {
+    "site": "R3",
+    "event": "HCM-20251024-25-TIDE",
+    "observation": {
+      "id": "HOT-1022-HTP",
+      "date": "2025-10-22",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+      "published": null
+    },
+    "start": "2025-10-22T17:00:00+07:00",
+    "end": "2025-10-22T17:00:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-10-22T17:30:00+07:00",
+        "level_m": 1.67,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/10-2025/HCMC_TVHN_20251023.pdf",
+        "issued": "2025-10-23T08:57:00+07:00",
+        "lag_minutes": [
+          -30.0,
+          -30.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251024-25-TIDE",
+    "observation": {
+      "id": "HOT-1022-HTP",
+      "date": "2025-10-22",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+      "published": null
+    },
+    "start": "2025-10-22T17:00:00+07:00",
+    "end": "2025-10-22T17:00:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-10-22T16:00:00+07:00",
+        "level_m": 1.7,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/10-2025/HCMC_TVHN_20251023.pdf",
+        "issued": "2025-10-23T08:57:00+07:00",
+        "lag_minutes": [
+          60.0,
+          60.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "HOT-1106-HTP",
+      "date": "2025-11-06",
+      "slot": 5,
+      "source": "https://baotintuc.vn/tp-ho-chi-minh-am-long-hinh-anh-csgt-ho-tro-nguoi-dan-qua-diem-ngap-post791987.html",
+      "published": null
+    },
+    "start": "2025-11-06T16:30:00+07:00",
+    "end": "2025-11-06T16:30:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-11-06T17:00:00+07:00",
+        "level_m": 1.74,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf",
+        "issued": "2025-11-07T09:27:00+07:00",
+        "lag_minutes": [
+          -30.0,
+          -30.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "HOT-1106-HTP",
+      "date": "2025-11-06",
+      "slot": 5,
+      "source": "https://baotintuc.vn/tp-ho-chi-minh-am-long-hinh-anh-csgt-ho-tro-nguoi-dan-qua-diem-ngap-post791987.html",
+      "published": null
+    },
+    "start": "2025-11-06T16:30:00+07:00",
+    "end": "2025-11-06T16:30:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-11-06T16:00:00+07:00",
+        "level_m": 1.77,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf",
+        "issued": "2025-11-07T09:27:00+07:00",
+        "lag_minutes": [
+          30.0,
+          30.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "NEWS-1105-HTP-PT-CAND",
+      "date": "2025-11-05",
+      "slot": 5,
+      "source": "https://cand.vn/xa-hoi/mua-lon-va-trieu-cuong-nhan-chim-nhieu-tuyen-duong-tai-tp-ho-chi-minh-i787113/",
+      "published": "2025-11-05 18:24"
+    },
+    "start": "2025-11-05T17:00:00+07:00",
+    "end": "2025-11-05T17:59:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-11-05T16:30:00+07:00",
+        "level_m": 1.75,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251106.pdf",
+        "issued": "2025-11-06T09:06:00+07:00",
+        "lag_minutes": [
+          30.0,
+          89.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "NEWS-1105-HTP-PT-CAND",
+      "date": "2025-11-05",
+      "slot": 5,
+      "source": "https://cand.vn/xa-hoi/mua-lon-va-trieu-cuong-nhan-chim-nhieu-tuyen-duong-tai-tp-ho-chi-minh-i787113/",
+      "published": "2025-11-05 18:24"
+    },
+    "start": "2025-11-05T17:00:00+07:00",
+    "end": "2025-11-05T17:59:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-11-05T16:00:00+07:00",
+        "level_m": 1.75,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251106.pdf",
+        "issued": "2025-11-06T09:06:00+07:00",
+        "lag_minutes": [
+          60.0,
+          119.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251120-21-TIDE",
+    "observation": {
+      "id": "NEWS-1121-HTP-PT-TN",
+      "date": "2025-11-21",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-nhan-chim-nhieu-tuyen-duong-o-tphcm-nguoi-dan-vat-va-loi-nuoc-ve-nha-185251121141548451.htm",
+      "published": "2025-11-21 20:14"
+    },
+    "start": "2025-11-21T17:52:44+07:00",
+    "end": "2025-11-21T17:52:44+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-11-21T18:00:00+07:00",
+        "level_m": 1.67,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/B%E1%BA%A3n%20tin%20ng%C3%A0y%2022-11-2025.pdf",
+        "issued": "2025-11-22T09:37:00+07:00",
+        "lag_minutes": [
+          -7.27,
+          -7.27
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "R3",
+    "event": "HCM-20251120-21-TIDE",
+    "observation": {
+      "id": "NEWS-1121-HTP-PT-TN",
+      "date": "2025-11-21",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-nhan-chim-nhieu-tuyen-duong-o-tphcm-nguoi-dan-vat-va-loi-nuoc-ve-nha-185251121141548451.htm",
+      "published": "2025-11-21 20:14"
+    },
+    "start": "2025-11-21T17:52:44+07:00",
+    "end": "2025-11-21T17:52:44+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-11-21T16:00:00+07:00",
+        "level_m": 1.66,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/B%E1%BA%A3n%20tin%20ng%C3%A0y%2022-11-2025.pdf",
+        "issued": "2025-11-22T09:37:00+07:00",
+        "lag_minutes": [
+          112.73,
+          112.73
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251024-25-TIDE",
+    "observation": {
+      "id": "HOT-1022-TXS",
+      "date": "2025-10-22",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+      "published": null
+    },
+    "start": "2025-10-22T16:45:00+07:00",
+    "end": "2025-10-22T17:15:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-10-22T17:30:00+07:00",
+        "level_m": 1.67,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/10-2025/HCMC_TVHN_20251023.pdf",
+        "issued": "2025-10-23T08:57:00+07:00",
+        "lag_minutes": [
+          -45.0,
+          -15.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251024-25-TIDE",
+    "observation": {
+      "id": "HOT-1022-TXS",
+      "date": "2025-10-22",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+      "published": null
+    },
+    "start": "2025-10-22T16:45:00+07:00",
+    "end": "2025-10-22T17:15:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-10-22T16:00:00+07:00",
+        "level_m": 1.7,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/10-2025/HCMC_TVHN_20251023.pdf",
+        "issued": "2025-10-23T08:57:00+07:00",
+        "lag_minutes": [
+          45.0,
+          75.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251024-25-TIDE",
+    "observation": {
+      "id": "NEWS-1021-TXS-TT1",
+      "date": "2025-10-21",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tran-xuan-soan-o-tphcm-lai-bien-thanh-song-185251021174635874.htm",
+      "published": "2025-10-21 19:29"
+    },
+    "start": "2025-10-21T16:54:00+07:00",
+    "end": "2025-10-21T16:55:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-10-21T16:30:00+07:00",
+        "level_m": 1.58,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/10-2025/HCMC_TVHN_20251022.pdf",
+        "issued": "2025-10-22T09:05:00+07:00",
+        "lag_minutes": [
+          24.0,
+          25.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251024-25-TIDE",
+    "observation": {
+      "id": "NEWS-1021-TXS-TT1",
+      "date": "2025-10-21",
+      "slot": 5,
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tran-xuan-soan-o-tphcm-lai-bien-thanh-song-185251021174635874.htm",
+      "published": "2025-10-21 19:29"
+    },
+    "start": "2025-10-21T16:54:00+07:00",
+    "end": "2025-10-21T16:55:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-10-21T16:00:00+07:00",
+        "level_m": 1.6,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/10-2025/HCMC_TVHN_20251022.pdf",
+        "issued": "2025-10-22T09:05:00+07:00",
+        "lag_minutes": [
+          54.0,
+          55.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "NEWS-1105-TXS-TT1",
+      "date": "2025-11-05",
+      "slot": 5,
+      "source": "https://lifestyle.zingnews.vn/trieu-cuong-dang-cao-tai-tphcm-gio-tan-tam-xe-chet-may-la-liet-post1600127.html",
+      "published": "2025-11-05 21:31"
+    },
+    "start": "2025-11-05T16:15:00+07:00",
+    "end": "2025-11-05T16:45:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-11-05T16:30:00+07:00",
+        "level_m": 1.75,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251106.pdf",
+        "issued": "2025-11-06T09:06:00+07:00",
+        "lag_minutes": [
+          -15.0,
+          15.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "NEWS-1105-TXS-TT1",
+      "date": "2025-11-05",
+      "slot": 5,
+      "source": "https://lifestyle.zingnews.vn/trieu-cuong-dang-cao-tai-tphcm-gio-tan-tam-xe-chet-may-la-liet-post1600127.html",
+      "published": "2025-11-05 21:31"
+    },
+    "start": "2025-11-05T16:15:00+07:00",
+    "end": "2025-11-05T16:45:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-11-05T16:00:00+07:00",
+        "level_m": 1.75,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251106.pdf",
+        "issued": "2025-11-06T09:06:00+07:00",
+        "lag_minutes": [
+          15.0,
+          45.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "PUB-1106-TXS",
+      "date": "2025-11-06",
+      "slot": 5,
+      "source": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+      "published": null
+    },
+    "start": "2025-11-06T16:15:00+07:00",
+    "end": "2025-11-06T16:45:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-11-06T17:00:00+07:00",
+        "level_m": 1.74,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf",
+        "issued": "2025-11-07T09:27:00+07:00",
+        "lag_minutes": [
+          -45.0,
+          -15.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "T2",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "PUB-1106-TXS",
+      "date": "2025-11-06",
+      "slot": 5,
+      "source": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+      "published": null
+    },
+    "start": "2025-11-06T16:15:00+07:00",
+    "end": "2025-11-06T16:45:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-11-06T16:00:00+07:00",
+        "level_m": 1.77,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf",
+        "issued": "2025-11-07T09:27:00+07:00",
+        "lag_minutes": [
+          15.0,
+          45.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "CSGT-tide-09",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "HOT-1106-PHL",
+      "date": "2025-11-06",
+      "slot": 5,
+      "source": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+      "published": null
+    },
+    "start": "2025-11-06T15:20:00+07:00",
+    "end": "2025-11-06T15:40:00+07:00",
+    "station": "phu_an",
+    "peaks": [
+      {
+        "at": "2025-11-06T17:00:00+07:00",
+        "level_m": 1.74,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf",
+        "issued": "2025-11-07T09:27:00+07:00",
+        "lag_minutes": [
+          -100.0,
+          -80.0
+        ]
+      }
+    ],
+    "status": "matched"
+  },
+  {
+    "site": "CSGT-tide-09",
+    "event": "HCM-20251106-08-TIDE",
+    "observation": {
+      "id": "HOT-1106-PHL",
+      "date": "2025-11-06",
+      "slot": 5,
+      "source": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+      "published": null
+    },
+    "start": "2025-11-06T15:20:00+07:00",
+    "end": "2025-11-06T15:40:00+07:00",
+    "station": "nha_be",
+    "peaks": [
+      {
+        "at": "2025-11-06T16:00:00+07:00",
+        "level_m": 1.77,
+        "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf",
+        "issued": "2025-11-07T09:27:00+07:00",
+        "lag_minutes": [
+          -40.0,
+          -20.0
+        ]
+      }
+    ],
+    "status": "matched"
+  }
+]

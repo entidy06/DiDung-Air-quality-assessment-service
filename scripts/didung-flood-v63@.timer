@@ -1,0 +1,11 @@
+[Unit]
+Description=DiDung FloodNet V6.3 forecast and catch-up (ICT)
+
+[Timer]
+OnCalendar=*-*-* 19..23:10,40:00 Asia/Ho_Chi_Minh
+OnCalendar=*-*-* 00..18:10:00 Asia/Ho_Chi_Minh
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

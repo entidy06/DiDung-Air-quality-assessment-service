@@ -1,0 +1,82 @@
+{
+  "kind": "conditional_presence_background",
+  "features": [
+    "forecast_rain_sum_mm",
+    "relative_depression_m",
+    "distance_to_named_waterway_m"
+  ],
+  "mean": [
+    3.1771049933154214,
+    -0.17488486956227295,
+    1028.8712997538605
+  ],
+  "scale": [
+    4.335598397439508,
+    1.3625343597223976,
+    1120.3170906766206
+  ],
+  "coefficients": [
+    -0.5740600534922403,
+    -0.2905086747290815,
+    -1.2385183297283495
+  ],
+  "l2": 1.0,
+  "iterations": 5,
+  "split": "2025-11-01",
+  "counts": {
+    "snapshot": "2026-06-01T08:52:28Z",
+    "before_terrain": 25799,
+    "eligible": 25681,
+    "model": {
+      "all": {
+        "top10": 0.0,
+        "n": 5
+      },
+      "seen": {
+        "top10": 0,
+        "n": 0
+      },
+      "unseen": {
+        "top10": 0.0,
+        "n": 5
+      }
+    },
+    "rain": {
+      "all": {
+        "top10": 0.13475975112192248,
+        "n": 5
+      },
+      "seen": {
+        "top10": 0,
+        "n": 0
+      },
+      "unseen": {
+        "top10": 0.13475975112192248,
+        "n": 5
+      }
+    },
+    "matches": {
+      "train": 6,
+      "duplicate_segment_slot": 1,
+      "no_full_match": 5,
+      "holdout": 5
+    },
+    "train_events": 3,
+    "holdout_events": 3,
+    "background": 154086
+  },
+  "classifier": {
+    "status": "blocked_missing_labels",
+    "positive_cells": 80,
+    "dry_cells": 0
+  },
+  "sha256": {
+    "hcm_old_roads.overpass.json": "619bc072d057074eb3f948ba18f81a3bf3935debf64b023f1cd85a338fc95975",
+    "cell_lookup.gpkg": "53d0a8f8da86587fdf994f26351b7d09ec017cd1b7759f9fa2ead49a38ad9e12",
+    "cell_features.parquet": "ade578b1d86e04cb7ad0884b185159b1e1149d847ae9893c4ee09058e96a7200",
+    "zone_priority_3h.parquet": "d083ce1bca8d96d8f6cedd3182275dc8561818733355ad639b5ec41c6d2fabc0",
+    "flood_observation_log.parquet": "bed0b116b885c56c577b9e50281fd17770841aaf810afb1862643c408a74605b"
+  },
+  "segments_sha256": "544aa0d64ec6fac31ab789e05729ea88f426d4b635386499d08d3be77ddb7807",
+  "segment_ids_sha256": "987ad2daaf2deb7b2ee00142b25faa7aab49b2a00ded6f41c7ef7303bf6fae87"
+}

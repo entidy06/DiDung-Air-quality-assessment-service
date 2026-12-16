@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "didung-flood-ml/.venv/**",
     "didung-flood-ml/reports/flood-watch-v4/compiled/**",
+    "didung-flood-ml/reports/flood-watch-v5/v58-runtime/**",
   ]),
 ]);
 
