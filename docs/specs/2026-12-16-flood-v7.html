@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodNet V7 · Phần bổ sung cho bảng xếp hạng</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font-sans,system-ui)}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+  section{--cream:#FCECD8;--brown:#6E3511;--forest:#486C2F;--butter:#F1E5A1;--dark:#D9C7AE;--light:#FFF9F0;background:var(--cream);color:var(--brown);padding:16px;border-radius:20px;align-self:start}
+  header,div,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  header,small{font-size:12px}header b{background:var(--butter);padding:4px 10px;border-radius:20px}
+  nav{gap:3px;margin:12px 0;padding:5px;box-shadow:inset 6px 6px 12px var(--dark),inset -6px -6px 12px var(--light);border-radius:16px}
+  nav b{flex:1;text-align:center;border-radius:12px;padding:7px 12px}nav b:last-child{background:var(--forest);color:var(--cream)}
+  h3{font-size:16px;margin:12px 0 4px}p{margin:6px 0;font-size:13px}strong{font-variant-numeric:tabular-nums}div{padding:3px 0}
+  aside{display:grid;gap:16px;align-content:start}figcaption{font-size:12px;margin:6px 0 10px;color:var(--muted-foreground,inherit)}
+</style>
+<main>
+  <article><figcaption>V7 · Chọn Trend, có phiên trước khung</figcaption>
+    <section><header><b>ML thử nghiệm · Trend</b>16/12 · 06:00–09:00</header>
+      <nav><b>V5.3</b><b>Trend</b></nav>
+      <small>Đã lưu lúc 01:23 · 16/12/2026 ICT</small>
+      <h3>Nút Giao Bình Thuận · 257 m</h3><b>Hạng 1 / 25.681 đoạn</b>
+      <p>Mưa dự báo: 0,0 mm / 3 giờ</p>
+      <h3>Đóng góp vào điểm ML</h3>
+      <div>Không gian<strong>+5,66</strong></div><div>Mưa<strong>−0,34</strong></div>
+      <div>Thủy văn<strong>−0,65</strong></div><div>Giờ trong ngày<strong>−0,68</strong></div>
+      <p>Đơn vị logit. Dấu + làm tăng điểm, dấu − làm giảm điểm so với mức tham chiếu.</p>
+      <small>Thứ hạng không phải xác suất ngập. Các đóng góp không xác định nguyên nhân.</small>
+    </section>
+  </article>
+  <aside><article><figcaption>V7 · Thiếu phiên hoặc lưu trễ</figcaption>
+    <section><header><b>ML thử nghiệm · Trend</b>16/12 · 00:00–03:00</header>
+      <nav><b>V5.3</b><b>Trend</b></nav>
+      <h3>Chưa có xếp hạng cho khung này</h3>
+      <p>Không có phiên Trend hợp lệ được lưu trước đầu khung.</p>
+    </section></article>
+    <article><figcaption>Chi tiết đoạn · Cả hai mô hình</figcaption>
+    <section><p>Xác suất ngập trong 3 giờ<br><b>Chưa đủ dữ liệu</b></p><p>Nguyên nhân ngập<br><b>Chưa xác định</b></p></section></article>
+  </aside>
+</main></html>

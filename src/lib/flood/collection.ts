@@ -1,5 +1,10 @@
-import { iso, located } from "./assessment";
+import { iso, located, verifiedLinks } from "./assessment";
 import type { Advisory, Detail, Geometry, Period, Site, WindowName } from "./assessment";
+
+export type StationReview = NonNullable<Site["station_review"]> & {
+  status: "verified" | "estimated" | "unknown";
+  sensitive: boolean;
+};
 
 export type MapFeature = {
   type: "Feature";
@@ -23,10 +28,15 @@ export function collection(
   status: Status,
   runId: string | null,
   notices: Advisory[] = [],
-  mode: "live" | "illustration" = "live",
+  mode: "live" | "illustration" | "local" = "live",
 ) {
   const features: MapFeature[] = [];
+  const stationReviews: Record<string, StationReview> = {};
   const pending: { site_id: string; name: string; reasons: string[] }[] = [];
+  const references: {
+    id: string; name: string; segment: string | null; geometry: Geometry;
+    longitude: number; latitude: number; afterCutoff: boolean; reasons: string[]; context?: Detail;
+  }[] = [];
   let unknown = 0,
     below = 0,
     unlocated = 0,
@@ -39,9 +49,27 @@ export function collection(
       pending.push({ ...base, reasons: ["NO_GEOMETRY"] });
       continue;
     }
+    if (mode === "local" && site.station_review) {
+      const links = verifiedLinks(site, p);
+      const verified = (links.find((link) => link.station === item?.detail.station_id) ?? links[0])?.station;
+      const station = verified ?? site.station_review.station;
+      stationReviews[site.site_id] = {
+        ...site.station_review, station, sensitive: site.tide_sensitive === true,
+        status: verified ? "verified" : station ? "estimated" : "unknown",
+      };
+    }
     if (!item || item.detail.result === "unknown") {
       unknown++;
-      pending.push({ ...base, reasons: item?.detail.reason_codes ?? ["NO_DATA"] });
+      const reasons = item?.detail.reason_codes ?? ["NO_DATA"];
+      pending.push({ ...base, reasons });
+      // Catalogue geometry is display-only, even when reviewed after the decision time.
+      references.push({
+        id: site.site_id, name: site.geometry!.type === "LineString" ? site.street_name : site.display_name,
+        segment: site.from_name && site.to_name ? `Từ ${site.from_name} đến ${site.to_name}` : null,
+        geometry: site.geometry!, longitude: site.anchor_lon!, latitude: site.anchor_lat!,
+        afterCutoff: Date.parse(site.reviewed_at!) > p.decision, reasons,
+        ...(mode === "local" && item ? { context: item.detail } : {}),
+      });
       continue;
     }
     const d = item.detail;
@@ -93,6 +121,8 @@ export function collection(
         below,
       },
       pending,
+      ...(Object.keys(stationReviews).length ? { stationReviews } : {}),
+      references: references.sort((a, b) => b.latitude - a.latitude || a.id.localeCompare(b.id)),
       notices,
       sources: ["Open-Meteo IFS", "Bản tin thủy văn", "OpenStreetMap contributors"],
     },

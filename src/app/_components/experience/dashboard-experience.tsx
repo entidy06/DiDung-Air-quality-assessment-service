@@ -71,18 +71,20 @@ function AdviceCard() {
 function MapCard() {
   const vm = useMapSnapshot();
   const flood = useFloodMap();
-  const { container, error, configured, focus } = useMapCanvas(vm.items, vm.selectedId, vm.select, flood);
+  const areas = flood.active && flood.ranking;
+  const hideMap = areas && !flood.ml.hasForecast;
+  const { container, error, configured, ready, focus } = useMapCanvas(vm.items, vm.selectedId, vm.select, flood);
   return <section className={"exp-card exp-raised"+(flood.enabled?" flood-card":"")} id="app-map" aria-labelledby="exp-map-title">
-    <div className={flood.enabled?"flood-row":undefined}><h2 id="exp-map-title">Bản đồ khu vực</h2>
+    <div className={flood.enabled?"flood-row":undefined}><h2 id="exp-map-title">{flood.active ? "Nguy cơ ngập" : "Bản đồ khu vực"}</h2>
       {flood.enabled && <div className="flood-tabs" aria-label="Lớp bản đồ">
         <button type="button" aria-pressed={!flood.active} onClick={()=>flood.setActive(false)}>AQI</button>
         <button type="button" aria-pressed={flood.active} onClick={()=>flood.setActive(true)}>Nguy cơ ngập</button>
       </div>}
     </div>
     {flood.active?<FloodControls vm={flood}/>:<Status status={vm.status} error={vm.error} reload={vm.reload} />}
-    {configured ? <div className="exp-map-canvas" ref={container} aria-label={flood.active?"Bản đồ nguy cơ ngập":"Bản đồ AQI tại TP.HCM"} /> : <p className="exp-status">{flood.active?"Chưa cấu hình Mapbox. Xem danh sách đường bên dưới.":"Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên."}</p>}
-    {error && <p className="exp-status exp-error" role="alert">{error}</p>}
-    {flood.active?<FloodPanel vm={flood} focus={focus}/>:<p className="exp-data-label">Open-Meteo / CAMS · Dữ liệu mô hình. Nhiều khu vực có thể cùng giá trị AQI.</p>}
+    {configured ? <div className="exp-map-canvas" hidden={hideMap} ref={container} aria-label={flood.active?"Bản đồ nguy cơ ngập":"Bản đồ AQI tại TP.HCM"} /> : !hideMap && <p className="exp-status">{areas?"Chưa cấu hình Mapbox.":flood.active?"Chưa cấu hình Mapbox. Xem danh sách đường bên dưới.":"Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên."}</p>}
+    {!hideMap && error && <p className="exp-status exp-error" role="alert">{areas?"Không tải được bản đồ nguy cơ ngập.":error}</p>}
+    {flood.active?<FloodPanel vm={flood} focus={focus} mapReady={ready && !error}/>:<p className="exp-data-label">Open-Meteo / CAMS · Dữ liệu mô hình. Nhiều khu vực có thể cùng giá trị AQI.</p>}
   </section>;
 }
 

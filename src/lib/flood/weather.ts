@@ -10,8 +10,8 @@ type ResponseRow = {
   hourly_units: { precipitation: string };
   hourly: { time: string[]; precipitation: (number | null)[] };
 };
-export function normalize(zone: string, run: string, row: ResponseRow) {
-  const [lat, lon] = zones[zone];
+export function normalize(zone: string, run: string, row: ResponseRow, center = zones[zone]) {
+  const [lat, lon] = center;
   const { time, precipitation } = row.hourly;
   if (
     row.utc_offset_seconds !== 0 ||
@@ -51,10 +51,10 @@ export function normalize(zone: string, run: string, row: ResponseRow) {
     sha256: sha(payload),
   };
 }
-export async function fetchRun(ids: string[], run: string) {
+export async function fetchRun(ids: string[], run: string, centers = zones) {
   const params = new URLSearchParams({
-    latitude: ids.map((k) => zones[k][0]).join(","),
-    longitude: ids.map((k) => zones[k][1]).join(","),
+    latitude: ids.map((k) => centers[k][0]).join(","),
+    longitude: ids.map((k) => centers[k][1]).join(","),
     models: "ecmwf_ifs",
     timezone: "UTC",
     hourly: "precipitation",
@@ -66,9 +66,9 @@ export async function fetchRun(ids: string[], run: string) {
     cache: "no-store",
     signal: AbortSignal.timeout(12000),
   });
-  if (!response.ok) throw Error("IFS unavailable");
+  if (!response.ok) throw Error(`IFS unavailable: ${response.status}`);
   const body = await response.json();
   const rows = Array.isArray(body) ? body : [body];
   if (rows.length !== ids.length) throw Error("IFS response count mismatch");
-  return ids.map((id, i) => normalize(id, run, rows[i]));
+  return ids.map((id, i) => normalize(id, run, rows[i], centers[id]));
 }

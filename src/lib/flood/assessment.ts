@@ -34,6 +34,11 @@ export type Site = {
   rain_sensitive: boolean | null;
   tide_sensitive: boolean | null;
   station_links: { station: Station; verified: boolean; source: string; from: string; until: string }[];
+  station_review?: {
+    station: Station | null; reviewed_at: string; waterway: string | null; shore_m: number | null;
+    reason?: string | null;
+    route?: { names: string[]; control: "kenh_te" | "unknown" };
+  };
   evidence: { source: string; known_from: string };
 };
 export function located(site: Site) {
@@ -159,6 +164,13 @@ export function stationSignal(f: Forecast, p: Period, model: Ridge | null) {
           : "v2-ridge-100",
   };
 }
+export function verifiedLinks(site: Site, p: Period) {
+  if (!located(site) || !site.tide_sensitive || !(Date.parse(site.reviewed_at!) <= p.decision)) return [];
+  return site.station_links.filter(
+    (link) => link.verified === true && link.source && Date.parse(link.from) <= p.decision && Date.parse(link.until) >= p.end,
+  );
+}
+
 export function assess(
   site: Site,
   p: Period,
@@ -189,16 +201,7 @@ export function assess(
   if (valid.length !== (p.daily ? 8 : 1)) reasons.push("MISSING_RAIN");
   if (mm === null) reasons.push("NO_THRESHOLD");
   if (rainFlag) reasons.push("RAIN_P90");
-  const links =
-    known && site.tide_sensitive
-      ? site.station_links.filter(
-          (link) =>
-            link.verified &&
-            link.source &&
-            Date.parse(link.from) <= p.decision &&
-            Date.parse(link.until) >= p.end,
-        )
-      : [];
+  const links = verifiedLinks(site, p);
   const stations = forecasts.map((f) => ({
     ...stationSignal(f, p, model),
     linked: links.some((l) => l.station === f.station),

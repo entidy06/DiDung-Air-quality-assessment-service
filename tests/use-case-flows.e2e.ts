@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { chooseLocation, enterCredentials, isolateBrowser, login, waitForDashboard } from "./fixtures/browser";
 import { APP_URL, L1, L2, L3, PASSWORD, users } from "./fixtures/supabase";
+import { period } from "../src/lib/flood/assessment";
 
 test.beforeEach(({ context }) => isolateBrowser(context));
 
@@ -287,6 +288,78 @@ for (const width of [390, 1440]) {
     await expectFits();
   });
 }
+
+test("Flood V7 uses the selected area and separates demo from real forecasts", async ({ page }) => {
+  const mode = process.env.FLOOD_E2E;
+  test.skip(!mode, "Run with FLOOD_E2E=demo, live or local");
+  const requests: URL[] = [];
+  await page.route("https://api.mapbox.com/styles/v1/**", route => route.fulfill({
+    json: { version: 8, sources: {}, layers: [{ id: "base", type: "background" }] },
+  }));
+  await page.route("**/api/map/flood?*", route => {
+    const url = new URL(route.request().url());
+    requests.push(url);
+    const window = url.searchParams.get("window") === "next" ? "next" : "current";
+    const id = url.searchParams.get("locationId");
+    if (id === L3) return route.fulfill({ body: "null", contentType: "application/json" });
+    const { start, decision } = period(Date.now(), window);
+    const sample = (road: string, rawEstimate: number, lon: number) => ({
+      id: road, road, rawEstimate, coordinates: [[lon, 10.78], [lon + 0.001, 10.78]], historicalCause: "rain",
+    });
+    const items = id === L2 ? [] : window === "next"
+      ? [sample("ngoài vùng", 0.9, 106.8), sample("dưới ngưỡng", 0.2999, 106.7)]
+      : [sample("đường mẫu", 0.64, 106.7), sample("trên ngưỡng", 0.3001, 106.625), sample("đúng ngưỡng", 0.3, 106.775)];
+    return route.fulfill({ json: { start, decision, items, center: [106.70, 10.78], covered: id !== L2 } });
+  });
+  await login(page);
+  await waitForDashboard(page);
+  const map = page.getByRole("region", { name: "Nguy cơ ngập" });
+  const windows = map.getByRole("button", { name: /^\d\d:\d\d – / });
+  await expect(windows).toHaveCount(2);
+  const area = map.getByRole("combobox", { name: "Tìm khu vực xem nguy cơ ngập" });
+  await chooseLocation(area, L1);
+  await expect(map).toContainText("Từ 30% trong bán kính 10 km quanh Bến Nghé");
+  await expect(map.getByLabel("Tâm khu vực Bến Nghé")).toBeVisible({ timeout: 10000 });
+  if (mode === "demo") {
+    await expect(map).toContainText("Minh họa · Nguy cơ giả lập");
+    await expect(map.getByRole("button", { name: /Điện Biên Phủ · 96%/ })).toBeVisible();
+    await windows.nth(1).click();
+    await expect(map.getByRole("button", { name: /Châu Văn Liêm · 88%/ })).toBeVisible();
+    await map.getByRole("button", { name: "Zoom in" }).click();
+    await expect(map.getByRole("button", { name: /Điện Biên Phủ · 50%/ })).toBeVisible();
+    expect(requests).toHaveLength(0);
+  } else {
+    await expect(map).not.toContainText("giả lập");
+    await expect(map.getByRole("button", { name: /Đường Mẫu · 64%/ })).toBeVisible();
+    await expect(map.getByRole("button", { name: /Trên Ngưỡng · 30,01%/ })).toBeVisible();
+    const threshold = map.getByRole("button", { name: /Đúng Ngưỡng · 30%/ });
+    await expect(threshold).toHaveText("30%");
+    await threshold.click();
+    await expect(map.getByRole("heading", { name: "Đúng Ngưỡng" })).toBeVisible();
+    await windows.nth(1).click();
+    await expect(map).toContainText("Không có đoạn đường nào có xác suất ngập ước tính từ 30% trở lên");
+    await expect(map.getByRole("button", { name: /Cao nhất trong cụm/ })).toHaveCount(0);
+    await chooseLocation(area, L2);
+    await expect(map).toContainText("Chưa có dữ liệu dự báo");
+    await chooseLocation(area, L3);
+    await expect(map).toContainText("Chưa có dự báo cho khung giờ này");
+    expect(requests.map(url => Object.fromEntries(url.searchParams))).toEqual(
+      [L1, L1, L2, L3].map((locationId, index) => ({ locationId, window: index ? "next" : "current", model: "trend", ranking: "1", nearby: "1" })),
+    );
+    const result = await page.request.get(requests[0].href);
+    expect(result.status()).toBe(200);
+    const forecast = await result.json();
+    test.info().annotations.push({ type: "Trend", description: forecast ? `Verified snapshot: ${forecast.start}` : "No current snapshot" });
+    if (forecast) {
+      expect(forecast.center).toEqual([106.7, 10.78]);
+      expect(forecast.covered).toBe(true);
+    }
+    if (mode === "live") {
+      expect((await page.request.get("/api/map/flood?ranking=1&model=trend&window=current")).status()).toBe(400);
+    }
+  }
+  await expect(page.getByLabel("Khu vực đang xem")).toHaveValue("Bến Nghé");
+});
 
 test("TC-03-04 map without a token leaves the supplied history available", async ({ page }) => {
   await login(page);
