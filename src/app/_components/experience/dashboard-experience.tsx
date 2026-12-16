@@ -3,6 +3,7 @@
 import { useEffect, useId } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { LocationSearch } from "@/components/ui/location-search";
 import { useAccountIdentity, useNotifications, useProfile, useThresholds } from "@/hooks/use-account";
 import { useAirQuality, useAirTrend, useMapSnapshot, useWeather } from "@/hooks/use-environment";
 import { useLocationStore } from "@/stores/location-store";
@@ -21,10 +22,9 @@ function LocationSelect() {
   const { locations, selectedId, select, status, error, load } = useLocationStore();
   return <div className="exp-location-control">
     <label htmlFor="exp-location">Khu vực đang xem</label>
-    <select id="exp-location" value={selectedId} onChange={event => select(event.target.value)} disabled={status !== "ready" || !locations.length}>
-      {!locations.length && <option value="">{status === "loading" || status === "idle" ? "Đang tải khu vực…" : "Chưa có khu vực"}</option>}
-      {locations.map(location => <option key={location.id} value={location.id}>{location.name}, TP.HCM</option>)}
-    </select>
+    <LocationSearch id="exp-location" label="Khu vực đang xem" options={locations} value={selectedId} onSelect={select}
+      placeholder={status === "loading" || status === "idle" ? "Đang tải khu vực…" : locations.length ? "Tìm khu vực" : "Chưa có khu vực"}
+      disabled={status !== "ready" || !locations.length} />
     {status === "error" && <p className="exp-status exp-error" role="alert">{error} <button type="button" onClick={() => void load()}>Thử lại</button></p>}
   </div>;
 }

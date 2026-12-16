@@ -1,5 +1,5 @@
-import { expect, type BrowserContext, type Page } from "@playwright/test";
-import { APP_URL, PASSWORD, SUPABASE_URL, users } from "./supabase";
+import { expect, type BrowserContext, type Locator, type Page } from "@playwright/test";
+import { APP_URL, locations, PASSWORD, SUPABASE_URL, users } from "./supabase";
 
 export async function isolateBrowser(context: BrowserContext) {
   await context.route("**/*", route => {
@@ -23,4 +23,12 @@ export async function login(page: Page, user: keyof typeof users = "A", path = "
 export async function waitForDashboard(page: Page) {
   await expect(page.getByRole("heading", { name: "Điều kiện hôm nay" })).toBeVisible();
   await expect(page.getByLabel("Khu vực đang xem")).toBeEnabled();
+}
+
+export async function chooseLocation(field: Locator, id: string) {
+  const location = locations.find(item => item.id === id)!;
+  await field.fill(location.name);
+  await field.press("Enter");
+  await expect(field).toHaveValue(location.name);
+  await expect(field).toHaveAttribute("aria-expanded", "false");
 }

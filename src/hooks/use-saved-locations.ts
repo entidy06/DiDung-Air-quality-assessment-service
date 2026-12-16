@@ -5,6 +5,7 @@ import { apiRequest, ApiError } from "@/lib/api/client";
 import { useLocationStore } from "@/stores/location-store";
 import { useAccountMutation } from "./use-account";
 import { useApiResource } from "./use-api-resource";
+import { filterLocations } from "./use-location-search";
 
 type SavedLocation = {
   id: string;
@@ -35,6 +36,7 @@ export function useSavedLocations(scope: string) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftLocationId, setDraftLocationId] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState("");
   const items = (resource.data ?? []).map(row => ({
     id: row.id,
     locationId: row.location_id,
@@ -65,7 +67,10 @@ export function useSavedLocations(scope: string) {
       method: editing ? "PATCH" : "POST",
       body: JSON.stringify({ location_id: locationId }),
     }), "Đã lưu khu vực.");
-    if (saved) cancel();
+    if (saved) {
+      cancel();
+      setFilter("");
+    }
   }
 
   async function remove(id: string) {
@@ -78,6 +83,7 @@ export function useSavedLocations(scope: string) {
     setExpandedId(current => current === id ? null : id);
   }
 
-  return { resource, mutation, items, options, editing, locationId, setDraftLocationId, expandedId, toggleWeather,
+  return { resource, mutation, items: filterLocations(items, filter), hasSaved: !!items.length, filter, setFilter,
+    options, editing, locationId, setDraftLocationId, expandedId, toggleWeather,
     edit, cancel, save, remove, savingEnabled, catalogStatus, reloadCatalog };
 }

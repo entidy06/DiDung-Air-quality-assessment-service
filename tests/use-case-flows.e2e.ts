@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { enterCredentials, isolateBrowser, login, waitForDashboard } from "./fixtures/browser";
+import { chooseLocation, enterCredentials, isolateBrowser, login, waitForDashboard } from "./fixtures/browser";
 import { APP_URL, L1, L2, L3, PASSWORD, users } from "./fixtures/supabase";
 
 test.beforeEach(({ context }) => isolateBrowser(context));
@@ -151,7 +151,7 @@ for (const { label, path } of [
 test("TC-01-01 / TC-09-01 renders current AQ and provenance from the selected location", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
-  await page.getByLabel("Khu vực đang xem").selectOption(L1);
+  await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
   const air = page.getByRole("region", { name: "Chất lượng không khí" });
   await expect(air.getByText("62", { exact: true })).toBeVisible();
   await expect(air).toContainText(/PM2\.5 18,4 µg\/m³ · open-meteo · Dữ liệu mô hình · hiệu lực .+UTC\+7/);
@@ -183,9 +183,9 @@ test("TC-01-02 a delayed response for L1 cannot replace the selected L2", async 
     await login(page);
     await waitForDashboard(page);
     const area = page.getByLabel("Khu vực đang xem");
-    await area.selectOption(L1);
+    await chooseLocation(area, L1);
     await firstRequest.promise;
-    await area.selectOption(L2);
+    await chooseLocation(area, L2);
     const air = page.getByRole("region", { name: "Chất lượng không khí" });
     await expect(air.getByText("122", { exact: true })).toBeVisible();
     release.resolve();
@@ -201,7 +201,7 @@ test("TC-01-02 a delayed response for L1 cannot replace the selected L2", async 
 test("TC-02-03 / TC-10-02 empty forecast and history show no curve", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
-  await page.getByLabel("Khu vực đang xem").selectOption(L3);
+  await chooseLocation(page.getByLabel("Khu vực đang xem"), L3);
   await expect(page.getByRole("region", { name: "Chất lượng không khí" })).toContainText("Chưa có dữ liệu cho khu vực này.");
   const chart = page.getByRole("region", { name: "AQI theo giờ" });
   for (const { label, endpoint } of [{ label: "Lịch sử", endpoint: "history" }, { label: "Dự báo", endpoint: "forecast" }]) {
@@ -257,7 +257,7 @@ for (const { status, message } of [
 test("TC-06-01 saves a threshold in the dashboard and restores it after reload", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
-  await page.getByLabel("Khu vực đang xem").selectOption(L1);
+  await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
   const preferences = page.getByRole("region", { name: "Ngưỡng của tôi" });
   await preferences.getByLabel("Ngưỡng", { exact: true }).fill("100");
   const saved = page.waitForResponse(response => response.url().endsWith("/api/me/thresholds") && response.request().method() === "POST");

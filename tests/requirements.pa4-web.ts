@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isolateBrowser, login, waitForDashboard } from "./fixtures/browser";
-import { APP_URL, L1, L2, L3, L4 } from "./fixtures/supabase";
+import { chooseLocation, isolateBrowser, login, waitForDashboard } from "./fixtures/browser";
+import { APP_URL, L1, L2, L3 } from "./fixtures/supabase";
 
 test.beforeEach(({ context }) => isolateBrowser(context));
 test.use({ reducedMotion: "reduce" });
@@ -16,7 +16,7 @@ test("TC-02-02 SCR-03 offers a PM2.5/US AQI metric switch", async ({ page }) => 
 test("TC-03-03 SCR-04 displays the history returned for the selected location", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
-  await page.getByLabel("Khu vực đang xem").selectOption(L1);
+  await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
   const trend = page.getByRole("region", { name: "AQI theo giờ" });
   const response = page.waitForResponse(result => {
     const url = new URL(result.url());
@@ -82,7 +82,8 @@ test.describe("UC-05 saved locations", () => {
     const picker = panel.getByRole("combobox", { name: "Khu vực", exact: true });
     await page.getByRole("link", { name: "Khu vực đã lưu" }).click();
     await expect(page).toHaveURL(/#app-saved-locations$/);
-    await picker.selectOption(L2);
+    await picker.fill("thu duc");
+    await panel.getByRole("option", { name: "Thủ Đức" }).click();
     await panel.getByRole("button", { name: "Thêm khu vực" }).click();
     await expect(panel.getByRole("button", { name: "Thủ Đức", exact: true })).toBeVisible();
 
@@ -103,7 +104,7 @@ test.describe("UC-05 saved locations", () => {
       await expect(card(bobPage).getByRole("button", { name: "Thủ Đức", exact: true })).toHaveCount(0);
 
       const selected = alicePage.getByLabel("Khu vực đang xem");
-      await selected.selectOption(L2);
+      await chooseLocation(selected, L2);
       const weatherFixture = { precipitation_probability: 30, relative_humidity: 74, wind_speed: 9,
         precipitation: 0, source: "Open-Meteo", valid_at: new Date().toISOString() };
       await alicePage.route(url => url.pathname === "/api/weather/current" && url.searchParams.get("locationId") === L1,
@@ -114,7 +115,7 @@ test.describe("UC-05 saved locations", () => {
       await expect(card(alicePage).getByRole("heading", { name: "Thời tiết tại Bến Nghé" })).toBeVisible();
       await expect(card(alicePage)).toContainText("74%");
       await expect(card(alicePage)).toContainText("Open-Meteo");
-      await expect(selected).toHaveValue(L2);
+      await expect(selected).toHaveValue("Thủ Đức");
       await card(alicePage).getByRole("button", { name: "Thủ Đức", exact: true }).click();
       await expect(area).toHaveAttribute("aria-expanded", "false");
       await expect(card(alicePage)).toContainText("Chưa có dữ liệu thời tiết cho khu vực này.");
@@ -127,8 +128,10 @@ test.describe("UC-05 saved locations", () => {
     await login(page);
     await seedLocations(page, L1, L2);
     const panel = card(page);
+    await panel.getByRole("searchbox").fill("ben nghe");
+    await expect(panel.getByRole("listitem")).toHaveCount(1);
     await panel.getByRole("button", { name: "Sửa Bến Nghé" }).click();
-    await panel.getByRole("combobox", { name: "Sửa Bến Nghé" }).selectOption(L3);
+    await chooseLocation(panel.getByRole("combobox", { name: "Sửa Bến Nghé" }), L3);
     await panel.getByRole("button", { name: "Lưu thay đổi" }).click();
     await expect(panel.getByRole("listitem").filter({ hasText: "Khu chưa có dữ liệu" })).toBeVisible();
     await page.reload();
@@ -144,13 +147,15 @@ test.describe("UC-05 saved locations", () => {
     await seedLocations(page, L1, L2);
     const panel = card(page);
     const picker = panel.getByRole("combobox", { name: "Khu vực", exact: true });
-    await expect(picker.locator(`option[value="${L3}"]`)).toHaveCount(1);
-    await expect(picker.locator(`option[value="${L1}"], option[value="${L2}"], option[value="${L4}"]`)).toHaveCount(0);
+    await picker.click();
+    await expect(panel.getByRole("option")).toHaveText(["Khu chưa có dữ liệu"]);
+    await picker.press("Escape");
     await expect(panel.getByRole("button", { name: "Thêm khu vực" })).toBeDisabled();
     await panel.getByRole("button", { name: "Sửa Thủ Đức" }).click();
     const editPicker = panel.getByRole("combobox", { name: "Sửa Thủ Đức" });
-    await expect(editPicker).toHaveValue(L2);
-    await expect(editPicker.locator(`option[value="${L1}"]`)).toHaveCount(0);
+    await expect(editPicker).toHaveValue("Thủ Đức");
+    await editPicker.click();
+    await expect(panel.getByRole("option", { name: "Bến Nghé" })).toHaveCount(0);
     await expect(panel.getByRole("button", { name: "Lưu thay đổi" })).toBeDisabled();
   });
 
@@ -160,7 +165,7 @@ test.describe("UC-05 saved locations", () => {
     await page.route(`**${path}`, route => route.request().method() === "POST"
       ? route.fulfill({ status: 500, json: { error: "Không lưu được thay đổi. Hãy thử lại." } }) : route.fallback());
     const panel = card(page);
-    await panel.getByRole("combobox", { name: "Khu vực", exact: true }).selectOption(L2);
+    await chooseLocation(panel.getByRole("combobox", { name: "Khu vực", exact: true }), L2);
     await panel.getByRole("button", { name: "Thêm khu vực" }).click();
     await expect(panel.getByRole("alert")).toHaveText("Không lưu được thay đổi. Hãy thử lại.");
     await expect(panel.getByRole("listitem")).toHaveCount(1);
@@ -180,7 +185,7 @@ test("TC-07-05 opens the notification center from its protected entry point", as
 test("TC-09-02 preserves model and timezone labels in history and map", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
-  await page.getByLabel("Khu vực đang xem").selectOption(L1);
+  await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
   const trend = page.getByRole("region", { name: "AQI theo giờ" });
   await trend.getByRole("button", { name: "Lịch sử" }).click();
   await expect(trend).toContainText("UTC+7");

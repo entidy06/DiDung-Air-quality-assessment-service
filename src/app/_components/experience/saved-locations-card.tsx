@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { Search } from "lucide-react";
+import { LocationSearch } from "@/components/ui/location-search";
 import { useWeatherAtLocation } from "@/hooks/use-environment";
 import { useSavedLocations } from "@/hooks/use-saved-locations";
 
@@ -21,7 +23,8 @@ function SavedLocationWeather({ locationId, name, scope }: { locationId: string;
 
 export function SavedLocationsCard({ scope }: { scope: string }) {
   const vm = useSavedLocations(scope);
-  const locationSelect = useRef<HTMLSelectElement>(null);
+  const locationSelect = useRef<HTMLInputElement>(null);
+  const editorLabel = vm.editing ? `Sửa ${vm.editing.name}` : "Khu vực";
 
   return <section className="exp-card exp-raised exp-saved-card" id="app-saved-locations" aria-labelledby="exp-saved-title">
     <h2 id="exp-saved-title">Khu vực đã lưu</h2>
@@ -31,6 +34,11 @@ export function SavedLocationsCard({ scope }: { scope: string }) {
       Không tải được khu vực đã lưu. <button className="exp-saved-link" type="button" onClick={vm.resource.reload}>Thử lại</button>
     </p>}
     {vm.resource.status === "ready" && <>
+      <div className="location-field exp-saved-filter">
+        <Search size={18} aria-hidden="true" />
+        <input type="search" aria-label="Tìm trong khu vực đã lưu" placeholder="Tìm trong khu vực đã lưu"
+          value={vm.filter} onChange={event => vm.setFilter(event.target.value)} />
+      </div>
       {vm.items.length ? <ul className="exp-saved-list">{vm.items.map(item => {
         const expanded = item.active && vm.expandedId === item.id;
         const weatherId = `exp-saved-weather-${item.id}`;
@@ -46,17 +54,18 @@ export function SavedLocationsCard({ scope }: { scope: string }) {
             {expanded && <SavedLocationWeather locationId={item.locationId} name={item.name} scope={scope} />}
           </div>}
         </li>;
-      })}</ul> : <p className="exp-saved-status">Bạn chưa lưu khu vực nào.</p>}
+      })}</ul> : <p className="exp-saved-status" role="status">{vm.hasSaved ? "Không tìm thấy khu vực phù hợp." : "Bạn chưa lưu khu vực nào."}</p>}
       {vm.catalogStatus === "error" && <p className="exp-saved-status exp-error exp-saved-feedback" role="alert">
         Không tải được danh sách khu vực hỗ trợ. <button className="exp-saved-link" type="button" onClick={() => void vm.reloadCatalog()}>Thử lại</button>
       </p>}
       <form className="exp-saved-editor" onSubmit={event => { event.preventDefault(); void vm.save(); }}>
-        <label>{vm.editing ? `Sửa ${vm.editing.name}` : "Khu vực"}
-          <select ref={locationSelect} value={vm.locationId} onChange={event => vm.setDraftLocationId(event.target.value)} disabled={vm.mutation.pending || vm.catalogStatus !== "ready"}>
-            <option value="">{vm.catalogStatus === "loading" || vm.catalogStatus === "idle" ? "Đang tải khu vực…" : "Chọn khu vực"}</option>
-            {vm.options.map(location => <option key={location.id} value={location.id}>{location.name}</option>)}
-          </select>
-        </label>
+        <div className="exp-saved-picker">
+          <label htmlFor="exp-saved-location">{editorLabel}</label>
+          <LocationSearch id="exp-saved-location" inputRef={locationSelect} label={editorLabel} options={vm.options}
+            placeholder={vm.catalogStatus === "loading" || vm.catalogStatus === "idle" ? "Đang tải khu vực…" : vm.editing ? "Tìm khu vực thay thế" : "Tìm khu vực để thêm"}
+            onSearch={() => vm.setDraftLocationId("")}
+            value={vm.locationId} onSelect={vm.setDraftLocationId} disabled={vm.mutation.pending || vm.catalogStatus !== "ready"} />
+        </div>
         <button className="exp-button exp-primary exp-saved-action" type="submit" disabled={!vm.savingEnabled || vm.mutation.pending}>{vm.editing ? "Lưu thay đổi" : "Thêm khu vực"}</button>
         {vm.editing && <button className="exp-button exp-saved-action" type="button" disabled={vm.mutation.pending} onClick={vm.cancel}>Hủy</button>}
       </form>
