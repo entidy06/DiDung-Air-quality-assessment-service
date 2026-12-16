@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-13T17:49:47.617511+07:00",
+  "chosen": "V2",
+  "eligible": [],
+  "features": [
+    "forecast_peak_m",
+    "station_code",
+    "forecast_peak_gap_m"
+  ],
+  "alpha": 100.0,
+  "window": [
+    "2026-12-02",
+    "2026-12-12"
+  ],
+  "configs": [
+    "raw",
+    "V2",
+    "A",
+    "B",
+    "C",
+    "D",
+    "AB",
+    "ABD",
+    "ABCD"
+  ],
+  "rule": "both MAEs lower than raw and V2, station MAEs and missed III no higher",
+  "code": {
+    "v3_features.py": "80d8f7a5ff5585fca20e91f336de9ebf264277cc148ef0158d36fefa877d915d",
+    "v3_holdout.py": "73e0eb886f67807dedc19bc28fe874ebe3eee35a8f4409471fd413b7af62ce7b",
+    "v3_models.py": "1662a51fb141b9dcd815d2341388b2c78c45ca204222ae129b25386d4d1eef81",
+    "v3_prepare.py": "0feeb3f4cf2b4510243a1a4ac23f15ef2e097157d32ae82f8c6af61812740a53",
+    "v3_tide_benchmark.py": "e69611fc60ad4ed6242ee9a8806ef4a43028f82998b64be47574f5576395fed2"
+  },
+  "prepared": "1223a98561aff8603ca239cf824992fe34c9983a92561784ce548a6832891d77",
+  "outputs": {
+    "benchmark/coverage.csv": "6808067ee31784326627ee38a3c72a271575abc951797de3a817476e34b00356",
+    "benchmark/excluded.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "benchmark/fold_metrics.csv": "18c1d811e68d48565380bf86cb0b66039105770183d85e84811fde947b2b4fd9",
+    "benchmark/metrics.csv": "f8052d5529cf80a70328749234d83b534771d0ae0e2ebfed4e82fcdc887793ea",
+    "benchmark/missing_scores.csv": "07bc908bfa1283b3e4001eef66f9820a00bf817155f04d3bd295aee9576dcafb",
+    "benchmark/predictions.csv": "c03e14cf4a2c1e9ca450675891656737cf2eb698ca5602c951e2bd8d6514b463",
+    "benchmark/reconciliation.csv": "abdc1d7413f761a19c74e383aa8152d418e1b6cb1e2028f84046dc46639f674b",
+    "benchmark/timing.csv": "9169cd0d39051f8487c85ee7cb7563024d5479a3d27cd43d8471d5444468bd40"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "Kinh tế Sài Gòn, Thảo Điền và Lê Văn Lương ngày 08/10",
+      "url": "https://tuoitre.vn/saigontimes/mua-to-gio-tan-tam-nguoi-dan-tphcm-chat-vat-voi-nhung-tuyen-duong-ngap-sau-1061144563.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh hiện trường lúc trời tối đọc được biển Quốc Hương – Hẻm 47. Ảnh Lê Văn Lương thấy mặt tiền FamilyMart ở khu vực Phước Kiển cũ. Khung 18–21 suy từ ảnh trời tối, mốc nước chưa rút gần 20:00 và giờ đăng 20:01."
+    },
+    {
+      "name": "Tiền Phong, ngập Tô Ngọc Vân ngày 28/10",
+      "url": "https://tienphong.vn/mua-nhu-trut-tu-trua-den-chieu-nhieu-tuyen-duong-tphcm-hoa-song-post1791195.tpo",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Ảnh có biển Nhất Long và ghi ngập Tô Ngọc Vân, Linh Đông. Ảnh không có mốc đủ rõ để phân biệt trước và sau 15:00."
+    },
+    {
+      "name": "VTV Times, phố Bùi Viện rạng sáng 05/11",
+      "url": "https://vtv.vn/tp-ho-chi-minh-mua-lon-bien-pho-tay-bui-vien-thanh-bien-nuoc-nhieu-du-khach-loi-mua-giua-dem-100251105034711429.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Bài đăng 05/11 và thẻ bài chỉ trận mưa 04/11. Mốc 04/10 trong mở bài mâu thuẫn với thẻ bài, thư mục ảnh và thời điểm đăng. Giao Bùi Viện–Đỗ Quang Đẩu được ghi trực tiếp còn ngập sau nửa đêm."
+    },
+    {
+      "name": "VTC News, triều cường khu Nam ngày 06/11",
+      "url": "https://vtcnews.vn/trieu-cuong-dat-dinh-khu-nha-giau-tp-hcm-bi-bom-trong-nuoc-ar985680.html",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh có biển CarePlus và EXIF 16:22:04 ngày 06/11. Bài ghi mặt đường trước SC VivoCity còn ngập lúc 19:00. Một số ảnh flycam đính kèm mang ngày EXIF 04/11 và không dùng làm bằng chứng cho 06/11."
+    },
+    {
+      "name": "Sài Gòn Giải Phóng, ngập đường Tên Lửa ngày 18/09",
+      "url": "https://www.sggp.org.vn/tphcm-mua-lon-gay-ngap-nang-ket-xe-nghiem-trong-post813644.html",
+      "status": "road_without_exact_extent",
+      "note": "Bài xác nhận ngập mặt đường và ảnh ghi ngập trên Tên Lửa, chưa đủ địa vật để xác định đúng ô."
+    },
+    {
+      "name": "Đọc Nhanh, đường Liên Khu 4-5 ngày 01/10",
+      "url": "https://docnhanh.vn/xa-hoi/tp-hcm-mua-keo-dai-duong-sa-ngap-sau-tintuc1013726",
+      "status": "road_without_exact_extent_or_slot",
+      "note": "Ảnh rõ ngập mặt đường và bài nêu mưa gần 13:00, kéo dài hơn hai giờ. Thiếu vị trí chính xác cùng mốc quan sát phân biệt hai khung giáp 15:00."
+    },
+    {
+      "name": "VOV Giao thông, Nguyễn Xiển đoạn Cầu Vồng 5 – gần cầu Gò Công",
+      "url": "https://vovgiaothong.vn/newsaudio/tphcm-bat-an-khi-di-tren-duong-nguyen-xien-d47408.html",
+      "status": "road_observation_without_slot",
+      "note": "Nguồn mô tả khoảng 500 m đường hư hỏng với một phần mặt đường ngập, thiếu giờ quan sát và chiều dài xác nhận ngập riêng."
+    },
+    {
+      "name": "VTV Times, triều đường Trần Xuân Soạn ngày 05/11",
+      "url": "https://vtv.vn/tp-ho-chi-minh-trieu-cuong-dat-dinh-nhieu-tuyen-duong-ngap-sau-100251105185339259.htm",
+      "status": "timed_road_report_without_new_exact_extent",
+      "note": "Ghi nhận khoảng 16:30 trên đoạn hơn 1 km. Chưa xác định hai đầu đoạn để xác nhận thêm ô ngoài phạm vi đã có."
+    },
+    {
+      "name": "VTV Times, tài xế công nghệ trong đợt triều cuối tháng 10",
+      "url": "https://vtv.vn/ngap-boi-trieu-cuong-kiep-nan-cua-ca-tai-xe-va-khach-di-xe-cong-nghe-100251027230619731.htm",
+      "status": "reported_observation_without_cell_or_slot",
+      "note": "Tường thuật trải nghiệm tài xế ở cư xá Thanh Đa và những tuyến đường bị ảnh hưởng, thiếu ô và khung quan sát xác minh."
+    },
+    {
+      "name": "Kho Traffic and Weather Data Streaming Pipeline",
+      "url": "https://github.com/thuan-hm/Traffic-and-Weather-Data-Streaming-Pipeline",
+      "status": "camera_demo_without_period_recordings",
+      "note": "Kho mô tả thu ảnh camera thành phố và đếm phương tiện. Ví dụ có giờ ngày 17/02/2025. Chưa thấy chuỗi ảnh mặt đường trong kỳ nghiên cứu."
+    },
+    {
+      "name": "SkylineWebcams, camera đường phố TP.HCM",
+      "url": "https://www.skylinewebcams.com/en/webcam/vietnam/southeast/ho-chi-minh/streets.html",
+      "status": "live_camera_without_verified_period_archive",
+      "note": "Nguồn công khai giới thiệu luồng trực tiếp, chưa tìm được bản ghi đủ ba giờ trong kỳ cần rà."
+    },
+    {
+      "name": "Windy, khả năng truy xuất ảnh camera cũ",
+      "url": "https://community.windy.com/topic/19571/previous-images-webcams-api",
+      "status": "no_historical_photo_access",
+      "note": "Nhân viên Windy trả lời API không hỗ trợ truy xuất ảnh cũ."
+    },
+    {
+      "name": "Saigon International University Journal of Science, thu dữ liệu giao thông qua camera",
+      "url": "https://js.siu.edu.vn/index.php/siujs/article/view/4",
+      "status": "research_without_verified_period_recordings",
+      "note": "Nghiên cứu xuất bản tháng 11/2025, mô tả cơ chế thu dữ liệu liên tục. Chưa thấy liên kết tải chuỗi ảnh mặt đường đúng kỳ trên trang công bố."
+    },
+    {
+      "name": "HCMCTrafficDataset, kho tài liệu UEH",
+      "url": "https://digital.lib.ueh.edu.vn/handle/UEH/78522?mode=full",
+      "status": "metadata_without_available_recordings",
+      "note": "Mục công khai có tóm tắt về nhận dạng và đếm xe máy. Không cung cấp dữ liệu ảnh hoặc khoảng quan sát mặt đường trong kỳ."
+    },
+    {
+      "name": "Dềnh nước, điểm Nguyễn Văn Quỳ",
+      "url": "https://denhnuoc.com/tp-ho-chi-minh/dia-diem/nguyen-van-quy-bao-nguyen-van-quy",
+      "status": "absence_of_report_without_observation_coverage",
+      "note": "Trang nêu giới hạn của trạng thái chưa có ghi nhận. Bài hiện trường được dùng trên trang có ngày 12/10/2026, ngoài kỳ."
+    },
+    {
+      "name": "VN2V-Weather, ảnh giao thông nhiều điều kiện thời tiết",
+      "url": "https://huggingface.co/datasets/vehicle-research/multi-weather_traffic_data",
+      "status": "recordings_outside_study_period",
+      "note": "Thẻ dữ liệu ghi thời gian thu hình là tháng 05/2026 tại TP.HCM."
+    },
+    {
+      "name": "CROWD, danh mục video dashcam",
+      "url": "https://crowd-dataset.github.io/",
+      "status": "moving_camera_without_fixed_road_coverage",
+      "note": "Danh mục cung cấp mã video cùng mốc cắt của các hành trình. Xe liên tục đổi vị trí, chưa có chuỗi mặt đường tại một vị trí suốt ba giờ."
+    },
+    {
+      "name": "HCMUT-UAV, ảnh đường phố TP.HCM",
+      "url": "https://github.com/nhoanhsdh21-stack/HCMUT-UAV-dataset",
+      "status": "image_dataset_without_verified_slot_coverage",
+      "note": "Bộ công bố gồm 4.811 ảnh lấy mẫu và nhãn phương tiện. Mô tả công khai chưa xác nhận ngày ghi hình cụ thể cùng độ phủ tại một vị trí suốt khung."
+    },
+    {
+      "name": "Cuộc thi AI Challenge 2025, kho dữ liệu chính thức",
+      "url": "https://huggingface.co/datasets/air-hcm-ai-challenge-2026/aic-2025/blob/main/README.md",
+      "status": "video_collection_without_verified_road_coverage",
+      "note": "Kho chia dữ liệu video và ảnh trích theo đợt công bố. Tài liệu chưa cho thấy chuỗi quan sát liên tục theo vị trí trong kỳ."
+    }
+  ],
+  "observations": [
+    {
+      "id": "NEWS-1008-QH-HEM47",
+      "event_group_id": "HCM-20251008-RAIN-TIDE",
+      "local_date": "2025-10-08",
+      "published": "2025-10-08 20:01",
+      "source_ref": "https://tuoitre.vn/saigontimes/mua-to-gio-tan-tam-nguoi-dan-tphcm-chat-vat-voi-nhung-tuyen-duong-ngap-sau-1061144563.htm",
+      "place": "Mặt đường Quốc Hương sát miệng hẻm 47, Thảo Điền",
+      "road": "Quốc Hương",
+      "mode": "crossing",
+      "anchors": ["Hẻm 47 Đường Quốc Hương"],
+      "time": ["18:00", "20:01"],
+      "location_ref": "https://cdn2.tuoitre.vn/thesaigontimes/uploads/2025/10/93f5f450511fdc41850eok.jpg",
+      "note": "Ảnh cho thấy mặt đường dưới biển Quốc Hương và Hẻm 47 ngập. Đối chiếu điểm chung của hai OSM way 32580686 và 362010610. Khung dựa trên ảnh trời tối và giờ đăng, thiếu EXIF giờ chụp."
+    },
+    {
+      "id": "NEWS-1008-LVL-FM105A",
+      "event_group_id": "HCM-20251008-RAIN-TIDE",
+      "local_date": "2025-10-08",
+      "published": "2025-10-08 20:01",
+      "source_ref": "https://tuoitre.vn/saigontimes/mua-to-gio-tan-tam-nguoi-dan-tphcm-chat-vat-voi-nhung-tuyen-duong-ngap-sau-1061144563.htm",
+      "place": "Lê Văn Lương trước FamilyMart 105A, Phước Kiển cũ",
+      "road": "Lê Văn Lương",
+      "mode": "address_frontage",
+      "address_lon_lat": [106.7008667, 10.7140598],
+      "time": ["18:00", "20:01"],
+      "location_ref": "https://cdn2.tuoitre.vn/thesaigontimes/uploads/2025/10/37c71a54ea1b67453e0aok.jpg",
+      "note": "Chú thích ảnh xác nhận Lê Văn Lương ở xã Nhà Bè. Ảnh trời tối thấy nước phủ mặt đường trước mặt tiền xanh dương và xanh lá của FamilyMart. Địa chỉ chi nhánh 105A và vị trí trước tim đường được đối chiếu từ tài liệu Bộ Công Thương và tọa độ công khai tại beFood. Ảnh thiếu giờ chụp, lấy khung buổi tối của bài."
+    },
+    {
+      "id": "NEWS-1105-BV-DQD-S0",
+      "event_group_id": "HCM-20251104-RAIN",
+      "local_date": "2025-11-05",
+      "published": "2025-11-05 13:05",
+      "source_ref": "https://vtv.vn/tp-ho-chi-minh-mua-lon-bien-pho-tay-bui-vien-thanh-bien-nuoc-nhieu-du-khach-loi-mua-giua-dem-100251105034711429.htm",
+      "place": "Giao Bùi Viện – Đỗ Quang Đẩu",
+      "mode": "mapped_point",
+      "point_lon_lat": [106.6913403, 10.7662425],
+      "position_uncertainty_m": 14,
+      "time": ["00:30", "01:00"],
+      "location_ref": "https://cdn-images.vtv.vn/66349b6076cb4dee98746cf1/2025/11/04/package-media-61463010742113472589608.png",
+      "note": "Phóng viên quan sát lúc 00:30 và ghi đoạn giao Đỗ Quang Đẩu ngập khi gần 01:00. Thẻ bài ghi mưa tối 04/11, ảnh có thư mục 04–05/11 và bài đăng trưa 05/11. Ghi ngày 05/11 sau nửa đêm. Tọa độ là nút chung của OSM way 35114429 và 459271667."
+    },
+    {
+      "id": "NEWS-1106-TDT-CRESCENT",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-06",
+      "published": "2025-11-06 20:36",
+      "source_ref": "https://vtcnews.vn/trieu-cuong-dat-dinh-khu-nha-giau-tp-hcm-bi-bom-trong-nuoc-ar985680.html",
+      "place": "Mặt đường trước CarePlus, Crescent Plaza, 105 Tôn Dật Tiên",
+      "mode": "mapped_point",
+      "point_lon_lat": [106.72058, 10.72727],
+      "position_uncertainty_m": 16,
+      "time": ["16:22:04", "16:22:04"],
+      "location_ref": "https://cdn-i.vtcnews.vn/resize/ma/upload/2025/11/06/68-19394890.JPG",
+      "note": "Ảnh mặt đường có nước tới bánh xe và biển CarePlus International Clinic. Địa chỉ tầng 2 Crescent Plaza được phòng khám xác nhận. Chọn đoạn xe chạy trước mặt tiền theo tim đường OSM 165275642. EXIF DateTimeOriginal là 16:22:04 ngày 06/11."
+    },
+    {
+      "id": "NEWS-1106-NVL-SCV",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-06",
+      "published": "2025-11-06 20:36",
+      "source_ref": "https://vtcnews.vn/trieu-cuong-dat-dinh-khu-nha-giau-tp-hcm-bi-bom-trong-nuoc-ar985680.html",
+      "place": "Nguyễn Văn Linh sát mặt tiền SC VivoCity",
+      "mode": "mapped_point",
+      "point_lon_lat": [106.70338, 10.72889],
+      "position_uncertainty_m": 18,
+      "time": ["19:00", "19:00"],
+      "location_ref": "https://scvivocity.com.vn/",
+      "note": "Bài ghi mặt đường Nguyễn Văn Linh ngay khu vực SC VivoCity còn ngập lúc 19:00. Vị trí đại diện nằm trên phần đại lộ trước trung tâm, đối chiếu mặt tiền của tòa nhà OSM 362000989. Giờ theo lời ghi nhận tại hiện trường trong bài."
+    }
+  ]
+}

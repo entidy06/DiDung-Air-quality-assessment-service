@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiDung · Thanh điều hướng và tài khoản</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Arial,sans-serif}small{display:block;margin:0 0 8px;font:13px/1.45 var(--font-sans,Arial)}
+.sample{--bg:#FCECD8;--ink:#6E3511;--green:#486C2F;--up:4px 4px 8px #D9C7AE,-4px -4px 8px #FFF9F0;background:var(--bg);color:var(--ink);border-radius:20px;overflow:auto;scrollbar-width:thin;scrollbar-color:#91AC67 var(--bg);font-size:16px}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr)}.sample{height:540px}aside{position:sticky;top:0;align-self:start;height:540px;display:flex;flex-direction:column;min-width:0;overflow:auto;background:var(--bg);padding:32px 22px;box-shadow:8px 0 16px #D9C7AE;z-index:1}
+strong{font-size:28px;font-weight:800;letter-spacing:-.06em}nav{display:grid;gap:9px;margin-top:50px}a{display:block;padding:12px 14px;color:inherit;text-decoration:none;border-radius:12px;white-space:nowrap}a:first-child{font-weight:700;background:#597928;color:var(--bg)}a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.user{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:28px;min-width:0}.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);box-shadow:var(--up);font-size:19px;font-weight:700;color:var(--bg)}.user div{min-width:0}.user b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}button{background:none;border:0;font:700 14px/1.5 Arial;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:3px}
+article{padding:30px;min-width:0}h1{margin:0;letter-spacing:-.045em;font-size:32px;line-height:1.2}p{margin:6px 0 22px}section{box-shadow:8px 8px 16px #D9C7AE,-8px -8px 16px #FFF9F0;border-radius:20px;margin:24px 0;min-height:162px;padding:22px;scroll-margin-top:24px}h2{font-size:19px;margin:0 0 12px}section b{font-size:30px;color:var(--green)}.mobile{max-width:390px;height:auto;margin:0 auto}.mobile aside{height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 16px;padding:12px 18px 8px;box-shadow:0 7px 14px #D9C7AE}.mobile .user{padding:0;margin:0;gap:9px;justify-self:end;max-width:100%;font-size:14px}.mobile .avatar{width:38px;height:38px;font-size:17px}.mobile nav{display:flex;grid-column:1/-1;overflow-x:auto;gap:4px;margin:0;padding:4px;scrollbar-width:thin;scrollbar-color:#91AC67 var(--bg)}.mobile a{padding:9px 12px;font-size:14px}.mobile button{font-size:13px}.mobile strong{font-size:25px}.caption{margin-top:18px}@media(max-width:520px){.layout{display:block}.layout article{display:none}.layout aside{max-width:225px;margin:auto}}
+</style>
+<small>Máy tính · Cuộn vùng bên dưới để thử thanh bên. Dữ liệu minh họa.</small>
+<div class="sample"><div class="layout" id="start">
+<aside><strong>DiDung</strong>
+<nav aria-label="Điều hướng máy tính"><a href="#start">Tổng quan</a><a href="#map">Bản đồ</a><a href="#thresholds">Ngưỡng của tôi</a><a href="#saved">Khu vực đã lưu</a><a href="#notifications">Thông báo</a></nav>
+<div class="user"><span class="avatar" aria-hidden="true">N</span><div><b>ntdat</b><button type="button">Đăng xuất</button></div></div></aside>
+<article><h1>Điều kiện hôm nay</h1><p>Dữ liệu để tham khảo tại Sài Gòn</p>
+<section><h2>Chất lượng không khí</h2><b>42</b> US AQI</section><section><h2>Thời tiết</h2><b>29°C</b></section>
+<section id="map"><h2>Bản đồ</h2>Nguy cơ ngập</section><section id="thresholds"><h2>Ngưỡng của tôi</h2></section><section id="saved"><h2>Khu vực đã lưu</h2></section><section id="notifications"><h2>Thông báo của bạn</h2></section></article>
+</div></div>
+<small class="caption">Điện thoại · Ghim hai hàng trên cùng, vuốt ngang để xem đủ mục. Hình minh họa thay cho ảnh Google.</small>
+<div class="sample mobile"><aside><strong>DiDung</strong>
+<div class="user"><svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#F1E5A1"/><path d="M3 41C4 22 36 22 37 41" fill="#486C2F"/><circle cx="20" cy="16" r="10" fill="#6E3511"/><ellipse cx="20" cy="18" rx="7" ry="8" fill="#FCECD8"/><path d="M12 17L13 9H27L29 18Q22 17 19 12Q17 16 12 17" fill="#6E3511"/></svg><div><b>Nguyễn Thành Đạt</b><button type="button">Đăng xuất</button></div></div>
+<nav aria-label="Điều hướng di động"><a>Tổng quan</a><a>Bản đồ</a><a>Ngưỡng của tôi</a><a>Khu vực đã lưu</a><a>Thông báo</a></nav></aside></div>
+</html>

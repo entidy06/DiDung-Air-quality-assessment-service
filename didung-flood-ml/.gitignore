@@ -1,0 +1,9 @@
+/.venv/
+/.data-archive/
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+/reports/*
+!/reports/.gitkeep
+/notebooks/.ipynb_checkpoints/
+__pycache__/

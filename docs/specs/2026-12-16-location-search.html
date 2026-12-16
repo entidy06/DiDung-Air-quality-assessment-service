@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiDung · Tìm khu vực</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;font:14px/1.45 var(--font-sans,system-ui)}
+  main{--cream:#FCECD8;--brown:#6E3511;--forest:#486C2F;--in:inset 6px 6px 12px #D9C7AE,inset -6px -6px 12px #FFF9F0;--up:4px 4px 8px #D9C7AE,-4px -4px 8px #FFF9F0;display:grid;gap:16px}
+  section{padding:16px;background:var(--cream);color:var(--brown);border-radius:20px}
+  h2{font-size:21px;letter-spacing:-.6px;margin:0}p{margin:8px 0 0;font-size:13px}small{font-size:12px}
+  header,.row,nav,.field,.choice,.place{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  nav,.field{border-radius:14px;box-shadow:var(--in);padding:5px;flex-wrap:nowrap;gap:4px}nav b{padding:7px 12px;text-align:center;flex:auto;border-radius:11px;font-size:13px}
+  .active{background:var(--forest);color:var(--cream)}section>nav{margin:12px 0}.row{margin-top:12px;font-size:13px}
+  .field{height:44px;padding:0 14px;gap:10px;font-size:15px}.field svg{width:18px;height:18px;color:var(--forest);flex:none}.field span{margin-left:auto;font-size:18px}
+  .focus{outline:2px solid var(--forest);outline-offset:2px}.button,.menu{box-shadow:var(--up);border-radius:13px}.button{color:var(--forest);padding:11px 14px}.primary{background:#597928;color:var(--cream)}
+  .menu{padding:5px;margin-top:9px}.choice{padding:9px 12px;border-radius:10px}.selected{background:#F1E5A1;font-weight:700}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.label{display:block;font-size:13px;margin-bottom:8px}.map{display:block;width:100%;height:210px;border-radius:16px;margin:12px 0 0}
+  .place{padding:12px 4px;font-weight:700}.place span{color:var(--forest);margin-left:auto;text-decoration:underline}.place strong{color:#8B2626;text-decoration:underline}
+  .grow{flex:1 1 210px}.editor{align-items:flex-end;margin-top:16px}.filter{margin:12px 0 4px;justify-content:flex-start}
+  @media(max-width:540px){.split{grid-template-columns:1fr}nav b{padding:7px 8px;font-size:12px}.editor .button{width:100%;text-align:center}.map{height:175px}}
+</style>
+<main>
+  <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g></symbol>
+    <pattern id="grid" width="56" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 32V0H56M28 0V32" stroke="#6E3511" stroke-width="1.5" opacity=".16" fill="none"/></pattern>
+  </defs></svg>
+  <small>Bản vẽ tĩnh · Ví dụ tìm không dấu và chọn Bình Thạnh trên bản đồ</small>
+  <section>
+    <header><h2>Nguy cơ ngập</h2><nav><b>AQI</b><b class="active">Nguy cơ ngập</b></nav></header>
+    <nav><b class="active">09:00 – 12:00</b><b>12:00 – 15:00</b></nav>
+    <div class="row"><div class="field grow"><svg><use href="#search"/></svg>Bình Thạnh<span>⌄</span></div><b class="button">Dùng vị trí của tôi</b></div>
+    <div class="row"><b>Từ 30% trong bán kính 10 km quanh Bình Thạnh</b></div>
+    <svg class="map" viewBox="0 0 680 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sơ đồ minh họa tâm Bình Thạnh">
+      <rect width="680" height="210" fill="url(#grid)"/>
+      <g fill="none"><path d="M490 -10C540 85 375 28 433 109S475 154 402 230M-5 202Q120 111 187 147T310 130T438 116" stroke="#91AC67" stroke-width="23" opacity=".5"/>
+      <path d="M0 42L135 81L291 55L340 104L457 80L688 23M157 -7L217 68L244 157L304 218M10 180L135 81L187 147L222 220M210 -7L293 55L401 22L523 192M-5 129L142 91L244 157L340 104L354 162L490 208M560 -8L457 80L518 150L680 129" stroke="#6E3511" opacity=".23" stroke-width="4"/></g>
+      <g fill="#6E3511" font-size="12" text-anchor="middle"><text x="234" y="46">Phú Nhuận</text><text x="272" y="185">Sài Gòn</text><text x="465" y="115">Thảo Điền</text></g>
+      <circle cx="340" cy="94" r="18" fill="#597928" opacity=".24"/><circle cx="340" cy="94" r="9" fill="#486C2F" stroke="#FCECD8" stroke-width="3"/>
+      <rect x="284" y="115" width="112" height="26" rx="13" fill="#486C2F"/><text x="340" y="133" fill="#FCECD8" font-size="13" font-weight="700" text-anchor="middle">Bình Thạnh</text>
+    </svg>
+    <p>Không có đoạn đường nào có xác suất ngập ước tính từ 30% trở lên trong khung giờ này. Khu vực vẫn có thể ngập.</p>
+  </section>
+  <section class="split">
+    <div><b class="label">Khu vực đang xem</b><div class="field focus"><svg><use href="#search"/></svg>binh th<span>×</span></div>
+      <div class="menu"><div class="choice selected">Bình Thạnh</div><div class="choice">Bình Thới</div></div>
+    </div>
+    <div><b class="label">Khi không có kết quả</b><div class="field"><svg><use href="#search"/></svg>binh thzz<span>×</span></div>
+      <div class="menu"><div class="choice">Không tìm thấy khu vực phù hợp.</div></div>
+    </div>
+  </section>
+  <section>
+    <h2>Khu vực đã lưu</h2>
+    <div class="field filter"><svg><use href="#search"/></svg>Tìm trong khu vực đã lưu</div>
+    <div class="place">Sài Gòn ⌄ <span>Sửa</span><strong>Xóa</strong></div>
+    <div class="place">Phú Nhuận ⌄ <span>Sửa</span><strong>Xóa</strong></div>
+    <div class="row editor"><div class="grow"><b class="label">Khu vực</b><div class="field"><svg><use href="#search"/></svg>Tìm khu vực để thêm<span>⌄</span></div></div><b class="button primary">Thêm khu vực</b></div>
+  </section>
+</main>
+</html>

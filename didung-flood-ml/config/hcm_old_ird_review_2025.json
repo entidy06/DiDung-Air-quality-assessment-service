@@ -1,0 +1,126 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "IRD DataSuds V1",
+      "url": "https://doi.org/10.23708/8Y16HU",
+      "status": "source_articles_reviewed",
+      "note": "Đối chiếu danh mục Flood_event_locations.tab, bảng Sources_floods_HCMC.tab và lớp Flood_event_locations trong GeoPackage với bản DataSuds V1. Ngày trong bảng là dd/mm/yyyy. Không có giờ quan sát; độ dài đoạn ngập và mốc giờ của Phạm Hữu Lầu lấy từ bài báo gốc."
+    }
+  ],
+  "source_reviews": {
+    "SRC_1": {
+      "source_ref": "https://www.bonboncar.vn/blog/danh-sach-23-tuyen-duong-bi-ngap-nuoc-khi-trieu-cuong-o-tp-hcm-cap-nhat-2025/",
+      "status": "recurring_hotspot_list",
+      "reason": "Danh sách tuyến thường ngập theo triều, thiếu ngày và giờ xảy ra từng ca."
+    },
+    "SRC_5": {
+      "source_ref": "https://thanhnien.vn/trieu-cuong-o-tphcm-nam-bo-vuot-lich-su-ngap-nuoc-gay-thiet-hai-nang-ne-vi-sao-185251025204452345.htm",
+      "related_source_ref": "https://thanhnien.vn/thanh-da-binh-quoi-van-ngap-den-trua-2510-nguoi-dan-bom-nuoc-dap-bao-cat-18525102514474222.htm",
+      "status": "exact_cell_slot_unresolved",
+      "reason": "Xác nhận ngập ở khu Bình Quới–Thanh Đa, chưa ràng buộc được giờ với đúng đoạn mặt đường của điểm IRD."
+    },
+    "SRC_10": {
+      "source_ref": "https://1thegioi.vn/tp-hcm-2026-dung-ai-va-sieu-cam-bien-duoi-nuoc-khoi-duong-pho-243084.html",
+      "status": "retrospective_without_event_time",
+      "reason": "Bài về kế hoạch và công nghệ chống ngập năm 2026, thiếu ngày giờ quan sát cho các điểm IRD."
+    },
+    "SRC_11": {
+      "source_ref": "https://1thegioi.vn/muc-nuoc-he-thong-song-dong-nai-dang-cao-nguy-co-trieu-cuong-241363.html",
+      "status": "forecast_or_susceptibility",
+      "reason": "Bản tin thủy văn liệt kê các tuyến dễ ngập. Thiếu quan sát mặt đường ngập tại các điểm IRD ngày 22/11."
+    },
+    "SRC_24": {
+      "source_ref": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+      "related_source_ref": "https://baotintuc.vn/xa-hoi/trieu-cuong-vuot-dinh-lich-su-tp-ho-chi-minh-chim-trong-bien-nuoc-20251106193123755.htm",
+      "status": "exact_cell_slot_unresolved",
+      "reason": "Bài xác nhận các tuyến hoặc khu vực có ngập nhưng chưa xác định được đúng ô và khung tại điểm danh nghĩa của IRD."
+    },
+    "SRC_44": {
+      "source_ref": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+      "status": "exact_cell_slot_unresolved",
+      "reason": "Đường có ghi nhận ngập, chưa đủ bằng chứng để ánh xạ điểm danh nghĩa của IRD vào đúng ô–khung."
+    },
+    "SRC_50": {
+      "source_ref": "https://tuoitre.vn/tp-hcm-mua-hon-160mm-ngay-gio-tan-tam-cay-xanh-nga-do-20250911185632734.htm",
+      "status": "exact_cell_slot_unresolved",
+      "reason": "Bài có tên các đường ngập, chưa ràng buộc được từng đoạn đường với giờ quan sát tại vị trí IRD."
+    }
+  },
+  "observation_reviews": {
+    "Obs_194": {
+      "status": "new_labels_from_source_segment",
+      "review_evidence_id": "IRD24-1106-PHL-295-HTP",
+      "reason": "Bài TTXVN do Znews đăng ghi nhận ngập khoảng 15:30 trên đoạn cầu Phước Long–Huỳnh Tấn Phát. Dùng phần tim đường nối liên tục từ Hẻm 295 đến Huỳnh Tấn Phát nằm trong đoạn báo nêu."
+    },
+    "Obs_195": {
+      "status": "related_label_already_in_v3",
+      "review_evidence_id": "PUB-1106-TXS",
+      "reason": "Nhãn đã xác minh cho đoạn gần cầu Tân Thuận từ ảnh báo Thanh Niên. Điểm danh nghĩa IRD không mở rộng phạm vi đó."
+    },
+    "Obs_348": {
+      "status": "related_label_already_in_v3",
+      "review_evidence_id": "HOT-1106-HTP",
+      "reason": "Giao Huỳnh Tấn Phát–Phú Thuận đã được ánh xạ từ báo. Điểm danh nghĩa IRD không chứng minh thêm ô tại cầu Phú Mỹ."
+    },
+    "Obs_350": {
+      "status": "related_label_already_in_v3",
+      "review_evidence_id": "WEB-1106-PHL-15B",
+      "reason": "Đã gán giao Phạm Hữu Lầu–15B. Ghi nhận riêng trên 15B thiếu hai đầu đoạn để mở rộng."
+    },
+    "Obs_379": {
+      "related_source_ref": "https://muctim.tuoitre.vn/tphcm-mua-lon-chieu-11-9-cay-coi-nga-do-duong-sa-ngap-nang-101250911180049732.htm",
+      "status": "reported_place_without_slot",
+      "reason": "Video xác nhận đoạn 17A trước AEON Bình Tân ngập chiều tối 11/09. Chưa rõ clip quay trước hay sau ranh khung 18:00."
+    },
+    "Obs_380": {
+      "status": "related_label_already_in_v3",
+      "reason": "Các đoạn Mã Lò có địa danh và mốc giờ đã được xác minh trong bản trước."
+    }
+  },
+  "observations": [
+    {
+      "id": "IRD24-1106-PHL-295-HTP",
+      "local_date": "2025-11-06",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "published": "2025-11-07 05:39 GMT+7",
+      "source_ref": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+      "place": "Phạm Hữu Lầu từ Hẻm 295 đến Huỳnh Tấn Phát",
+      "road": "Phạm Hữu Lầu",
+      "mode": "segment",
+      "anchors": ["Hẻm 295 Phạm Hữu Lầu", "Huỳnh Tấn Phát"],
+      "time": ["15:20", "15:40"],
+      "location_ref": "https://www.openstreetmap.org/#map=16/10.7046/106.7330",
+      "note": "IRD DataSuds V1, Obs_194 / SRC_24. Nguồn báo ghi khoảng 15:30 đoạn từ cầu Phước Long đến Huỳnh Tấn Phát đã ngập. Hai mốc 15:20 và 15:40 biểu diễn khoảng sai số quanh giờ nêu trong bài. Ánh xạ phần tim đường từ Hẻm 295 nằm phía đông cầu đến Huỳnh Tấn Phát. Hình học OSM chỉ dùng để định vị."
+    },
+    {
+      "id": "IRD44-1106-D1-ERA",
+      "local_date": "2025-11-06",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "published": "2025-11-06 18:02 GMT+7",
+      "source_ref": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+      "place": "Đường D1 dẫn vào Era Town từ D3 đến 15B",
+      "road": "Đường D1",
+      "ward": "Tân Mỹ",
+      "mode": "segment",
+      "anchors": ["Đường D3", "Đường 15B"],
+      "time": ["16:50", "17:10"],
+      "location_ref": "https://www.openstreetmap.org/way/205341984",
+      "note": "IRD DataSuds V1 / SRC_44. Bài báo ghi D1 ngập cùng lúc với đợt nước dâng khoảng 17:00 ở Phạm Hữu Lầu và chú thích ảnh xác nhận cả tuyến D1 dẫn vào chung cư Era Town ngập. Chỉ lấy tim đường D1 ở cụm Era Town giữa hai đường giao kiểm tra được. Khoảng giờ thể hiện mốc ước lượng từ bài; các ảnh D1 không có đồng hồ riêng."
+    },
+    {
+      "id": "IRD5-1024-BQ-140",
+      "local_date": "2025-10-24",
+      "event_group_id": "HCM-20251024-25-TIDE",
+      "published": "2025-10-25 05:55 GMT+7",
+      "source_ref": "https://znews.vn/trieu-cuong-dat-dinh-nguoi-dan-tphcm-phai-nhet-gach-vao-bon-cau-post1596681.html",
+      "place": "Đầu Hẻm 140 Bình Quới",
+      "road": "Bình Quới",
+      "ward": "Bình Quới",
+      "mode": "crossing",
+      "anchors": ["Hẻm 140 Bình Quới"],
+      "time": ["18:10", "19:00"],
+      "location_ref": "https://www.openstreetmap.org/#map=19/10.818322/106.722941",
+      "note": "Bài ảnh đối chiếu khu Thanh Đa–Bình Quới sau khi rà Obs_32 / SRC_5. Ảnh và nội dung ghi nước vượt hàng bao cát đặt ngay đầu Hẻm 140 chiều tối 24/10; các tuyến đường ngập sau 18:00, khoảng 19:00 triều đạt đỉnh. Chỉ dùng ô đầu hẻm cho khung 18:00–21:00. Ghi nhận này có ngày quan sát riêng với bản ghi Thanh Đa ngày 25/10."
+    }
+  ]
+}

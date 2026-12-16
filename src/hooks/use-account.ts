@@ -1,10 +1,11 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLocationStore } from "@/stores/location-store";
 import { useApiResource } from "./use-api-resource";
 import { apiRequest, errorMessage } from "@/lib/api/client";
+import { accountAvatar, accountName } from "@/lib/api/account";
 import { numberText, timeText } from "@/lib/api/presentation";
 import type { Metric, Notifications, Profile, Threshold } from "@/lib/api/types";
 
@@ -52,7 +53,7 @@ export function useThresholds(scope: string) {
   const edit = (row: Threshold) => { setEditing(row); setMetric(row.metric); setValue(String(row.threshold_value ?? "")); setValidation(""); };
   const save = async () => {
     const parsed = Number(value);
-    if (!value.trim() || !Number.isFinite(parsed) || parsed <= 0 || (metric === "aqi" && !Number.isInteger(parsed)) || (metric === "pm25" && Math.abs(parsed * 10 - Math.round(parsed * 10)) > 1e-7)) { setValidation("Nhập số dương hợp lệ: AQI là số nguyên, PM2.5 theo bước 0,1."); return; }
+    if (!value.trim() || !Number.isFinite(parsed) || parsed <= 0 || parsed > 3000 || (metric === "aqi" && !Number.isInteger(parsed)) || (metric === "pm25" && Math.abs(parsed * 10 - Math.round(parsed * 10)) > 1e-7)) { setValidation("Nhập số dương hợp lệ (tối đa 3.000): AQI là số nguyên, PM2.5 theo bước 0,1."); return; }
     if (!editing && !locationId) { setValidation("Chọn khu vực trước khi lưu."); return; }
     setValidation("");
     const saved = await mutation.run(() => apiRequest(editing ? `/api/me/thresholds/${encodeURIComponent(editing.id)}` : "/api/me/thresholds", { method: editing ? "PATCH" : "POST", body: JSON.stringify(editing ? { threshold_value: parsed } : { location_id: locationId, metric, threshold_value: parsed }) }), "Đã lưu ngưỡng.");
@@ -76,10 +77,20 @@ export function useProfile(scope: string) {
   const user = useAuthStore(state => state.user);
   const mutation = useAccountMutation(scope);
   const resource = useApiResource<Profile>(user ? "/api/me" : null, scope, mutation.revision);
+  const profile = resource.data?.id === user?.id ? resource.data : null;
+  const name = user ? accountName(user, profile?.display_name) : "";
+  const initializeFor = name && profile?.display_name === null ? profile.id : null;
+  useEffect(() => {
+    if (!initializeFor) return;
+    // Keep the derived name on failure; a later visit can retry the NULL-only update.
+    void apiRequest("/api/me", { method: "PATCH", body: JSON.stringify({ initializeFor }) }).catch(() => {});
+  }, [initializeFor]);
+  const username = name || "Tài khoản";
   const [draft, setDraft] = useState<string | null>(null);
   const [signOutError, setSignOutError] = useState("");
   const [signingOut, setSigningOut] = useState(false);
   const save = () => mutation.run(() => apiRequest("/api/me", { method: "PATCH", body: JSON.stringify({ display_name: (draft ?? resource.data?.display_name ?? "").trim() }) }), "Đã lưu tên hiển thị.");
   const signOut = async () => { setSigningOut(true); setSignOutError(""); const result = await useAuthStore.getState().signOut(); if (result.error) { setSignOutError(result.error); setSigningOut(false); return; } router.replace("/"); router.refresh(); };
-  return { resource, mutation, displayName: draft ?? resource.data?.display_name ?? "", setDraft, save, signOut, signOutError, signingOut, email: user?.email ?? "" };
+  return { resource, mutation, displayName: draft ?? profile?.display_name ?? name, setDraft, save, signOut, signOutError, signingOut, email: user?.email ?? "",
+    username, initial: Array.from(username)[0].toUpperCase(), avatar: user && accountAvatar(user) };
 }

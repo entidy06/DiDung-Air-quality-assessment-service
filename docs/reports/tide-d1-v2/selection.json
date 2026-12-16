@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-12-13T16:57:12.329094+07:00",
+  "rule": "Lower pooled MAE and balanced MAE, no increase in station MAE or missed III. Order by balanced MAE, MAE, RMSE, method order, descending alpha.",
+  "grid": [
+    [
+      "raw",
+      null
+    ],
+    [
+      "median",
+      null
+    ],
+    [
+      "ols",
+      null
+    ],
+    [
+      "ridge",
+      0.01
+    ],
+    [
+      "ridge",
+      0.1
+    ],
+    [
+      "ridge",
+      1.0
+    ],
+    [
+      "ridge",
+      10.0
+    ],
+    [
+      "ridge",
+      100.0
+    ],
+    [
+      "weighted_ridge",
+      0.01
+    ],
+    [
+      "weighted_ridge",
+      0.1
+    ],
+    [
+      "weighted_ridge",
+      1.0
+    ],
+    [
+      "weighted_ridge",
+      10.0
+    ],
+    [
+      "weighted_ridge",
+      100.0
+    ]
+  ],
+  "choice": [
+    "ridge",
+    100.0
+  ],
+  "finalists": [
+    [
+      "raw",
+      null
+    ],
+    [
+      "median",
+      null
+    ],
+    [
+      "ols",
+      null
+    ],
+    [
+      "ridge",
+      100.0
+    ],
+    [
+      "weighted_ridge",
+      100.0
+    ]
+  ],
+  "manifest_sha256": "33d527b5b7cf35b1f5abf52436e866cbfd9835e0af9eba426a4a37893ee97f67",
+  "validation": {
+    "benchmark/metrics.csv": "7d6f27f5ac105aea6d7658ccade7539e75a41828a80e769564440168ef2bc4a4",
+    "benchmark/models.json": "b21ad03c5c8f693c907a34e7ed9aaacdda57892a8b9fe90b7e078e2100960125",
+    "benchmark/predictions.csv": "8ff7fec10438dfe2986531f4953d5d57d8622b9a1609ac11b306178220f87275",
+    "benchmark/timing.csv": "b1ef2117f166862fba00140007a8cf12d8bb83680bc45cc4c0edeaa17bd58464",
+    "benchmark/weight_summary.csv": "283e496bb59e036cd81452c4ceabf35bd203848a7dec10be638943b69d76a977",
+    "benchmark/weights.csv": "c7a04097c353cf73fa133a48cc6ebe24010e448a0ebb28c5a2f34e504a8b4547"
+  }
+}

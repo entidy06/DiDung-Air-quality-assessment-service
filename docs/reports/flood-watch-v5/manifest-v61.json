@@ -1,0 +1,68 @@
+{
+  "scope": "retrospective_ranking_only",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "assumed_pi": 0.001,
+  "training": 40,
+  "timed_training": 28,
+  "review": {
+    "positive": 17,
+    "location": 10,
+    "weak_dry": 7,
+    "time": 5,
+    "duplicate": 4,
+    "context": 2
+  },
+  "primary": 17,
+  "events": 10,
+  "zones": 3,
+  "segments": 12,
+  "unseen": 12,
+  "zone_slots": 17136,
+  "segment_slots": 31433544,
+  "missing": {
+    "forecast_rain_sum_mm": 0,
+    "forecast_rain_max_hour_mm": 0,
+    "forecast_wet_hours": 0,
+    "prior_ifs_6h_mm": 0,
+    "prior_ifs_12h_mm": 0,
+    "prior_ifs_24h_mm": 0,
+    "prior_ifs_72h_mm": 0,
+    "rain_percentile": 0,
+    "forecast_runoff_sum_mm": 17136,
+    "soil_mean": 2448
+  },
+  "sample_planned": 448,
+  "sample_observed": 0,
+  "previous_weak_dry": 7,
+  "negative": 0,
+  "verified_stations": 0,
+  "calibration": "blocked_missing_representative_labels",
+  "probability": null,
+  "cause": null,
+  "class_prior": null,
+  "inputs": {
+    "docs/reports/flood-watch-v5/evidence-v61.csv": "1e430db055dcde652cf64cd9b06570729e17395ae78e379400f0dba06ba92039",
+    "docs/reports/flood-watch-v5/sources-v61.csv": "63dafc79e8269c4d5b1d9abd95dc4294c5ccb4e68be1270bba2e7f0346715eea",
+    "docs/specs/2026-12-15-flood-v61.md": "50c7b9a299d3f0719ee1c0e2f477ee7de02e10968ee1cfd622bfa32527a273e2",
+    "didung-flood-ml/reports/flood-watch-v5/v60/manifest.json": "71eea0535b4023cdad6f62c77e96779edc4675a3ff5e063ee340ca065a711949",
+    "didung-flood-ml/reports/flood-watch-v5/v61/archive.json": "105c61c6e374f4fd25c755761987a133b9561776737af9793a718e9720c2877c",
+    "didung-flood-ml/reports/flood-watch-v5/v586-sources/NEWS-1022-RC-DAT-TQN.jpg": "2768fd9e4769c1568cd738e7749db2d5f4efa208d541618dd6cc98d026e98152",
+    "didung-flood-ml/reports/flood-watch-v5/v52/CongDap.parquet": "99e61cb7b58c396f79377d95a8d4cf5598da3d56000e4cbcd194f9bfb4396f61",
+    "didung-flood-ml/reports/flood-watch-v5/v52/station-segments.parquet": "fb53cbe338b1a8d4f5ed63b67513f712734e82ebc9f52942f315bb31f3afdc7e"
+  },
+  "code": "4de2ba9a4e8dd523710460c9d517f823112c45663fd73cd70ca680e5218bdfbf",
+  "sha256": {
+    "archive.json": "105c61c6e374f4fd25c755761987a133b9561776737af9793a718e9720c2877c",
+    "weights.npz": "b4f5b156e53eac1c8d71b81839141e4a727fa281d0383c1f9cfd745ac77a17c4",
+    "rain.npz": "76a1be5dfd14866d3331e6046a2424b18d7867c3688441f82fc6c9bff588a4bc",
+    "cases.csv": "75a08aabe6f524dfcfea556b00b6a89b54ed7b7be916bf19423038a252b432ba",
+    "summary.csv": "23cbbe294b00aa5be06a13e11fdfdf185ec23d83482c21fc565bc97f3448dc77",
+    "explain.csv": "2fe827baedfb3ecde58976edcdb789b232f0a3779a3e829a578552b87a9d2956",
+    "epochs.csv": "c168518ba0405d9f404b7f25bb49d4731af7587f9c8b95ae588bbbfeda11c18b",
+    "missing.csv": "7544b5629f41cb1bdb06bbc6e0b6ea994ed6bd8262b8d92672ee9b1e6dd6a10c"
+  }
+}

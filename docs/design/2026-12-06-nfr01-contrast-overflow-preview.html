@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiDung · Bản vẽ sửa lỗi TC-NFR-01 &amp; AdviceCard</title>
+<style>
+  :root {
+    --cream:#FCECD8; --brown:#6E3511; --olive:#597928; --forest:#486C2F;
+    --sage:#91AC67; --butter:#F1E5A1; --orange:#EF6905; --crimson:#8B2626;
+    --neu-light:#FFF9F0; --neu-dark:#D9C7AE; --radius:1.25rem;
+    --raised:8px 8px 16px var(--neu-dark),-8px -8px 16px var(--neu-light);
+    --small:4px 4px 8px var(--neu-dark),-4px -4px 8px var(--neu-light);
+    --inset:inset 6px 6px 12px var(--neu-dark),inset -6px -6px 12px var(--neu-light);
+  }
+  * { box-sizing:border-box }
+  body { margin:0; padding:24px; background:var(--cream); color:var(--brown); font:15px/1.5 "Segoe UI",Arial,sans-serif }
+  h1,h2,h3,p,ul { margin:0 }
+  h1 { font-size:28px; line-height:1.2; margin-bottom:8px }
+  h2 { font-size:20px; margin-bottom:14px }
+  button,input,select { font:inherit; color:inherit; border:0; background:var(--cream) }
+  button,a,select { cursor:pointer }
+  :focus-visible { outline:2px solid var(--forest); outline-offset:3px }
+  .wrap { max-width:980px; margin:0 auto; display:grid; gap:24px }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start }
+  .card { min-width:0; border-radius:var(--radius); padding:24px; box-shadow:var(--raised); background:var(--cream) }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px }
+  nav a { color:var(--brown); padding:10px 14px; border-radius:12px; text-decoration:none }
+  nav a.current { background:var(--olive); color:var(--neu-light); font-weight:700 }
+  .segments { display:inline-flex; gap:4px; padding:4px; border-radius:15px; box-shadow:var(--inset) }
+  .segments button { background:transparent; border-radius:11px; padding:7px 14px; white-space:nowrap }
+  .segments button[aria-pressed="true"] { background:var(--olive); color:var(--neu-light); font-weight:700 }
+  .button { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:14px; box-shadow:var(--small); font-weight:700 }
+  .primary { background:var(--olive); color:var(--neu-light) }
+  .primary:hover { background:var(--forest) }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+  .pill { display:inline-block; border-radius:20px; padding:5px 12px; font-weight:700; font-size:13px }
+  .pill.good { background:var(--olive); color:var(--neu-light) }
+  .pill.moderate { background:var(--butter); color:var(--brown) }
+  .pill.sensitive { background:color-mix(in srgb,var(--orange) 22%,var(--cream)); color:var(--brown) }
+  .pill.sensitive::before { content:"● "; color:var(--orange) }
+  .pill.unhealthy { background:var(--crimson); color:var(--cream) }
+  .field { display:grid; gap:6px; font-weight:700; margin-bottom:14px; font-size:13px }
+  .field input, .field select { padding:10px 12px; border-radius:12px; box-shadow:var(--inset); font-size:15px; font-weight:400 }
+  input::placeholder { color:var(--brown); opacity:.8 }
+  .switch-link { background:none; padding:0; color:var(--forest); text-decoration:underline; font-weight:700 }
+  .phone-frame { max-width:342px; display:grid; gap:16px }
+  .threshold-list { list-style:none; padding:0; display:grid; gap:10px; margin-bottom:16px }
+  .threshold-list li { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 0; border-top:1px solid var(--sage) }
+  .threshold-list li:first-child { border-top:0 }
+  .threshold-list li > div { flex:1; min-width:110px }
+  .threshold-list li span { display:block; font-size:12px }
+  .threshold-list li > b { font-size:22px; min-width:0; max-width:100%; overflow-wrap:anywhere }
+  .advice { padding:16px; border-radius:15px; background:var(--butter); margin-bottom:14px }
+  .advice h3 { font-size:18px; margin-bottom:8px }
+  .meta { font-size:13px }
+  .ratio { font-size:12px; margin-top:6px }
+  @media (max-width:740px) { .grid { grid-template-columns:1fr } }
+</style>
+<main class="wrap">
+  <header>
+    <h1>Bản vẽ sửa lỗi TC-NFR-01 &amp; AdviceCard</h1>
+    <p class="meta">Chỉ sử dụng palette &amp; Neumorphism của <code>design.md</code> · Mọi cặp chữ thường đạt ≥ 4.5:1 (WCAG 2.1 AA).</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="nav-seg-title">
+      <h2 id="nav-seg-title">1. Điều hướng, nút chính &amp; Segmented</h2>
+      <nav aria-label="Mẫu điều hướng">
+        <a class="current" href="#nav-seg-title">Tổng quan</a>
+        <a href="#pills-title">Bản đồ</a>
+        <a href="#threshold-title">Ngưỡng của tôi</a>
+      </nav>
+      <div class="segments" role="group" aria-label="Chỉ số">
+        <button type="button" aria-pressed="true">US AQI</button>
+        <button type="button" aria-pressed="false">PM2.5</button>
+      </div>
+      <p class="ratio">Nền <code>--olive</code> (#597928) + chữ <code>--neu-light</code> (#FFF9F0): <strong>4.79:1</strong> (hover <code>--forest</code>: <strong>5.80:1</strong>).</p>
+    </section>
+
+    <section class="card" aria-labelledby="pills-title">
+      <h2 id="pills-title">2. Nhãn mức độ AQI</h2>
+      <div class="pills">
+        <span class="pill good">tốt (4.79:1)</span>
+        <span class="pill moderate">trung bình (7.55:1)</span>
+        <span class="pill sensitive">nhạy cảm (6.68:1)</span>
+        <span class="pill unhealthy">xấu (7.54:1)</span>
+      </div>
+      <p class="ratio">Mức <em>nhạy cảm</em> kết hợp nền cam nhạt 22% trên <code>--cream</code> + chấm <code>--orange</code> + chữ <code>--brown</code>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="auth-title">
+      <h2 id="auth-title">3. Placeholder &amp; Chuyển chế độ Auth</h2>
+      <label class="field">Email<input type="email" placeholder="ban@example.com"></label>
+      <label class="field">Mật khẩu<input type="password" placeholder="Nhập mật khẩu"></label>
+      <p class="meta">Đã có tài khoản? <button class="switch-link" type="button">Đăng nhập</button></p>
+      <p class="ratio">Placeholder dùng <code>--brown</code> với <code>opacity: 0.8</code> trên <code>--cream</code>: <strong>5.03:1</strong>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="advice-title">
+      <h2 id="advice-title">4. Lời gợi ý (hiển thị nhãn dữ liệu cũ)</h2>
+      <div class="advice">
+        <h3>Hạn chế vận động gắng sức ngoài trời</h3>
+        <p>Theo dõi thêm diễn biến chất lượng không khí trong giờ tới.</p>
+      </div>
+      <p class="meta">Hiệu lực 01:00 17/11/2026 · UTC+7 · Dữ liệu cũ · AI: ag/gemini-3.8-flash-low. Gợi ý tổng quát, không thay thế tư vấn y tế.</p>
+    </section>
+  </div>
+
+  <section class="card phone-frame" id="threshold-title" aria-labelledby="thresh-heading">
+    <h2 id="thresh-heading">5. Ngưỡng của tôi (khung mô phỏng 390px, không tràn ngang)</h2>
+    <ul class="threshold-list">
+      <li>
+        <div><strong>US AQI</strong><span>An Đông · Đang bật</span></div>
+        <b>129.384.712.398.472.130.000.000.000.000.000.000.000.000.000.000.000.000</b>
+        <button class="switch-link" type="button">Sửa</button>
+        <button class="switch-link" type="button">Xóa</button>
+      </li>
+      <li>
+        <div><strong>PM2.5 (µg/m³)</strong><span>Bình Thạnh · Đang bật</span></div>
+        <b>35,5</b>
+        <button class="switch-link" type="button">Sửa</button>
+        <button class="switch-link" type="button">Xóa</button>
+      </li>
+    </ul>
+    <label class="field">Ngưỡng (1 – 3.000)<input type="number" min="1" max="3000" step="1" placeholder="100"></label>
+    <button class="button primary" type="button">Thêm ngưỡng</button>
+    <p class="ratio">Số dài tự ngắt dòng (`overflow-wrap: anywhere`), nút dùng <code>.primary</code> (<strong>4.79:1</strong>), API chặn <code>0 &lt; value &lt;= 3000</code>.</p>
+  </section>
+</main>
+</html>

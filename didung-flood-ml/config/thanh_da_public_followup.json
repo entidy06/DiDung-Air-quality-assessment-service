@@ -1,0 +1,16 @@
+{
+  "observations": [
+    {"date":"2025-10-24","slots":[2],"event":"HCM-20251024-25-TIDE","location":"Đường Bình Quới","state":"flooded","note":"Bài ghi xe chết máy buổi sáng và khoảng 07:30 nước bắt đầu rút. Mốc giờ này áp dụng cho tuyến, chưa xác định được phần nào của đoạn 206–352 còn ngập.","url":"https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html"},
+    {"date":"2025-10-24","slots":[6],"event":"HCM-20251024-25-TIDE","location":"Đường trong khu Thanh Đa, phường Bình Quới","state":"flooded","note":"Phóng viên ghi nhận ngập khoảng 19 giờ, xe máy phải dắt bộ. Chưa có mốc địa chỉ trong chú thích.","url":"https://vtv.vn/nguoi-dan-tp-ho-chi-minh-tro-tay-khong-kip-khi-trieu-cuong-dat-dinh-100251024213158329.htm"},
+    {"date":"2025-10-24","slots":[7],"event":"HCM-20251024-25-TIDE","location":"Các hẻm ở Bình Quới","state":"flooded","note":"Phóng viên mô tả các hẻm bị ngập đến gần nửa đêm 24/10. Tên hẻm 140 xuất hiện ở đoạn khác với mốc chiều. Chỉ ghi vùng cho mốc khuya.","url":"https://tuoitre.vn/giaoduc/tp-hcm-ca-xom-thuc-trang-de-giu-nha-giua-dong-trieu-dang-108910021.htm"},
+    {"date":"2025-11-06","slots":[5],"event":"HCM-20251106-08-TIDE","location":"Nhiều đoạn đường Bình Quới","state":"flooded","note":"Phóng viên nêu 17:00 và 17:30. Chiều dài tuyến khoảng 5 km, các đoạn ngập rời nhau và thiếu hai đầu đoạn.","url":"https://tuoitre.vn/nld/tp-hcm-nhieu-nguoi-chat-vat-dat-xe-may-ve-nha-khi-trieu-cuong-vuot-muc-lich-su-196251106161028978.htm"},
+    {"date":"2025-11-06","slots":[6],"event":"HCM-20251106-08-TIDE","location":"Khu dân cư ven bờ đê Thanh Đa","state":"flooded","note":"Chú thích ảnh xác định khu vực ven bờ đê ngập gần 19 giờ. Bài cũng mô tả nhiều đoạn đường Bình Quới bị ngập, thiếu mốc ô cho khung này.","url":"https://thanhnien.vn/trieu-cuong-o-tphcm-nguoi-dan-thanh-da-lai-kho-so-chong-choi-trong-dem-185251106210051224.htm"}
+  ],
+  "source_checks": [
+    {"url":"https://denhnuoc.com/tp-ho-chi-minh/dia-diem/khu-thanh-da-bao-khu-thanh-da","result":"Lịch sử ở điểm Thanh Đa bắt đầu 06/10/2026, ngoài kỳ nghiên cứu."},
+    {"url":"https://dieuhanhgiaothong-sxd.hochiminhcity.gov.vn/cap-nhat-phien-ban-3-cong-thong-tin-giao-thong-tphcm-nam2017-421.html","result":"Trang giới thiệu camera trực tuyến. Chưa xác minh được bản lưu công khai đủ ba giờ tại một trong hai điểm năm 2025."},
+    {"url":"https://voh.com.vn/xa-hoi/tphcm-mua-lon-trung-trieu-cuong-nhieu-tuyen-duong-ngap-nang-616695.html","result":"Ngày 09/09 có tên Bình Quới trong mô tả mưa và nước dâng. Thiếu đoạn đường ngập và giờ quan sát cụ thể."},
+    {"url":"https://tuoitre.vn/nhieu-nguoi-dan-tp-hcm-uot-nhep-gio-tan-tam-du-troi-khong-mua-20251120181049793.htm","result":"Các ghi nhận có giờ trên những đường khác. Không gán cho bán đảo theo cùng đỉnh triều."},
+    {"url":"https://znews.vn/trieu-cuong-dat-dinh-nguoi-dan-tphcm-phai-nhet-gach-vao-bon-cau-post1596681.html","result":"Nước chưa vượt đê gần 18 giờ rồi tràn sau đó khoảng 10 phút. Thiếu bằng chứng mặt đường khô liên tục."}
+  ]
+}

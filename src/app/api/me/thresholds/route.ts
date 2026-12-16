@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { badRequest, isLocationId, isThresholdValue, readJsonObject } from "@/lib/api/validation";
 
 export async function GET() {
   const supabase = await createClient();
@@ -27,13 +28,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await request.json();
+  const body = await readJsonObject(request);
+  if (!body) return badRequest("Body phải là JSON object hợp lệ");
   const { location_id, metric, threshold_value } = body;
-  if (!location_id || !["pm25", "aqi"].includes(metric) || typeof threshold_value !== "number") {
-    return NextResponse.json(
-      { error: "Thiếu hoặc sai location_id / metric (pm25|aqi) / threshold_value" },
-      { status: 400 },
-    );
+  if (!isLocationId(location_id) || !isThresholdValue(metric, threshold_value)) {
+    return badRequest("Thiếu hoặc sai location_id / metric (pm25|aqi) / threshold_value");
   }
 
   const { data, error } = await supabase

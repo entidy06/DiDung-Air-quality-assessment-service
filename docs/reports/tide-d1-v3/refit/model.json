@@ -1,0 +1,54 @@
+{
+  "version": 3,
+  "model": {
+    "config": "V2",
+    "features": [
+      "forecast_peak_m",
+      "station_code",
+      "forecast_peak_gap_m"
+    ],
+    "median": [
+      1.43,
+      1.0,
+      0.10000000000000009
+    ],
+    "mean": [
+      1.4176939203354297,
+      0.5031446540880503,
+      0.16823899371069181
+    ],
+    "scale": [
+      0.1939940094623349,
+      0.49999011105287516,
+      0.1784660985530305
+    ],
+    "intercept_m": 0.0014884696016771515,
+    "coefficients_m": [
+      -0.013298867468314332,
+      0.0028224521374786743,
+      -0.00804337078474327
+    ]
+  },
+  "station_codes": {
+    "phu_an": 0,
+    "nha_be": 1
+  },
+  "alpha": 100.0,
+  "n_fit": 477,
+  "fit_cutoff": "2026-12-01T12:00:00+07:00",
+  "exported_at": "2026-12-13T17:49:57.297686+07:00",
+  "decision": "12:00 D-1 Asia/Ho_Chi_Minh",
+  "units": "m, rain mm",
+  "target": "observed peak minus forecast peak",
+  "cycle_epoch": "2000-01-01",
+  "period_days": 14.765,
+  "rain": "nha_be 24/72h ending 07:00 D-1",
+  "lags": [
+    2,
+    3,
+    4
+  ],
+  "missing": "flags before pooled training median imputation",
+  "trend": "peak minus same edition D-1, peak minus previous edition D",
+  "selection_sha256": "0063a41473264f25d4f83a57df08002ad1b6a3deeeb7105e2c28321922323888"
+}

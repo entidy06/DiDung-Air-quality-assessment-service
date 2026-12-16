@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { fetchAirQualityForLocations, toUtcIso } from "@/lib/open-meteo";
+import { CAMS_FORECAST_MODEL, fetchAirQualitySnapshot, toUtcIso } from "@/lib/open-meteo";
+import { writeDataSyncLog } from "@/lib/supabase/data-sync-log";
 
 // Trigger bởi pg_cron + pg_net (xem supabase/migrations/..._setup_cron_sync_trigger.sql),
 // toàn bộ logic nghiệp vụ nằm ở đây (tầng Model, MVVM — AGENTS.md §3), không ở Postgres.
 export const maxDuration = 60;
+
+const PM25_UNITS = new Set(["μg/m³", "µg/m³"]);
+const METRICS = ["pm2_5", "european_aqi", "us_aqi"] as const;
+
+function isValidReading(value: unknown): value is number | null {
+  return value === null || (typeof value === "number" && Number.isFinite(value) && value >= 0);
+}
 
 export async function POST(request: Request) {
   const secret = request.headers.get("x-cron-secret");
@@ -21,10 +29,9 @@ export async function POST(request: Request) {
     .eq("is_active", true);
 
   if (locationsError || !locations) {
-    await supabase.from("data_sync_log").insert({
+    await writeDataSyncLog(supabase, {
       source: "open-meteo-air-quality",
       started_at: startedAt,
-      finished_at: new Date().toISOString(),
       status: "failed",
       records_synced: 0,
       error_message: locationsError?.message ?? "Không lấy được danh sách locations",
@@ -34,43 +41,112 @@ export async function POST(request: Request) {
 
   let recordsSynced = 0;
   let errorMessage: string | null = null;
+  let status: "success" | "partial" | "failed" = "success";
 
   try {
-    const results = await fetchAirQualityForLocations(locations);
+    const snapshot = await fetchAirQualitySnapshot(locations);
+    const rejections: { location_id: string; valid_at?: string; rejection_reason: string }[] = [];
+    const rows = snapshot.results.flatMap(({ locationId, hourly, hourlyUnits }) => {
+      const pm25Unit = hourlyUnits?.pm2_5;
+      if (typeof pm25Unit !== "string" || !PM25_UNITS.has(pm25Unit)) {
+        rejections.push({ location_id: locationId, rejection_reason: "Đơn vị PM2.5 thiếu hoặc không hợp lệ" });
+        return [];
+      }
 
-    const rows = results.flatMap(({ locationId, hourly }) =>
-      hourly.time.map((time, idx) => ({
-        location_id: locationId,
-        valid_at: toUtcIso(time),
-        pm2_5: hourly.pm2_5?.[idx] ?? null,
-        european_aqi: hourly.european_aqi?.[idx] ?? null,
-        us_aqi: hourly.us_aqi?.[idx] ?? null,
-        source: "open-meteo",
-      })),
-    );
+      if (hourly.time.length === 0 || METRICS.some(metric =>
+        !Array.isArray(hourly[metric]) || hourly[metric].length !== hourly.time.length
+      )) {
+        rejections.push({ location_id: locationId, rejection_reason: "Thiếu chuỗi số liệu hoặc số phần tử không khớp" });
+        return [];
+      }
 
+      return hourly.time.flatMap((time, idx) => {
+        const validAt = typeof time === "string" ? toUtcIso(time) : "";
+        const parsed = new Date(validAt);
+        if (!Number.isFinite(parsed.getTime()) || parsed.toISOString() !== `${time}:00.000Z`) {
+          rejections.push({ location_id: locationId, rejection_reason: `Timestamp không hợp lệ tại vị trí ${idx}` });
+          return [];
+        }
+
+        const invalidMetric = METRICS.find(metric => !isValidReading(hourly[metric][idx]));
+        if (invalidMetric) {
+          rejections.push({ location_id: locationId, valid_at: validAt, rejection_reason: `${invalidMetric} không hợp lệ` });
+          return [];
+        }
+
+        return [{
+          location_id: locationId,
+          valid_at: validAt,
+          pm2_5: hourly.pm2_5[idx],
+          european_aqi: hourly.european_aqi[idx],
+          us_aqi: hourly.us_aqi[idx],
+          source: "open-meteo",
+        }];
+      });
+    });
+
+    const nowMs = Date.now();
     if (rows.length > 0) {
       const { error: upsertError } = await supabase
         .from("air_quality_model")
         .upsert(rows, { onConflict: "location_id,valid_at" });
       if (upsertError) throw upsertError;
+
+      if (snapshot.run) {
+        const generatedAt = new Date(snapshot.run.initialised * 1_000).toISOString();
+        const dataEndMs = snapshot.run.dataEnd * 1_000;
+        const forecastRows = rows.flatMap(row => {
+          const validMs = Date.parse(row.valid_at);
+          if (validMs <= nowMs || validMs > dataEndMs) return [];
+          return [{
+            location_id: row.location_id,
+            generated_at: generatedAt,
+            target_time: row.valid_at,
+            predicted_pm25: row.pm2_5,
+            predicted_aqi: row.us_aqi,
+            model_name: CAMS_FORECAST_MODEL,
+          }];
+        });
+        if (forecastRows.length > 0) {
+          const { error: forecastError } = await supabase
+            .from("forecasts")
+            .upsert(forecastRows, { onConflict: "location_id,target_time,model_name" });
+          if (forecastError) throw forecastError;
+        }
+      }
+    }
+
+    if (!snapshot.run && snapshot.metadataError === "metadata_run_mismatch" &&
+        rows.some(row => Date.parse(row.valid_at) > nowMs)) {
+      rejections.push({
+        location_id: "*",
+        reason_code: "metadata_run_mismatch",
+        rejection_reason: "Không xác minh được lượt chạy mô hình CAMS thống nhất; giữ nguyên dự báo đã xác minh trước đó",
+      } as { location_id: string; valid_at?: string; rejection_reason: string });
     }
     recordsSynced = rows.length;
+    if (rejections.length > 0) {
+      status = rows.length > 0 ? "partial" : "failed";
+      errorMessage = JSON.stringify({ rejections });
+    }
   } catch (err) {
+    status = "failed";
     errorMessage = err instanceof Error ? err.message : String(err);
   }
 
-  await supabase.from("data_sync_log").insert({
+  await writeDataSyncLog(supabase, {
     source: "open-meteo-air-quality",
     started_at: startedAt,
-    finished_at: new Date().toISOString(),
-    status: errorMessage ? "failed" : "success",
+    status,
     records_synced: recordsSynced,
     error_message: errorMessage,
   });
 
-  if (errorMessage) {
+  if (status === "failed") {
     return NextResponse.json({ error: errorMessage }, { status: 500 });
+  }
+  if (status === "partial") {
+    return NextResponse.json({ ok: true, status, records_synced: recordsSynced });
   }
   return NextResponse.json({ ok: true, records_synced: recordsSynced });
 }

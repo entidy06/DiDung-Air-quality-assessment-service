@@ -1,0 +1,48 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { authPathForRole } from "@/lib/auth-navigation";
+import { airPresentation, isOld, timeText } from "@/lib/api/presentation";
+import { T0 } from "./fixtures/supabase";
+
+afterEach(() => vi.useRealTimers());
+
+describe("DiDung presentation and navigation", () => {
+  it.each([
+    [0, "good"], [50, "good"],
+    [51, "moderate"], [100, "moderate"],
+    [101, "sensitive"], [150, "sensitive"],
+    [151, "unhealthy"], [200, "unhealthy"], [201, "unhealthy"], [300, "unhealthy"],
+    [301, "unhealthy"], [500, "unhealthy"], [501, "unhealthy"],
+  ])("TC-01-03 US AQI %i keeps its value and maps to %s", (value, level) => {
+    expect(airPresentation(value)).toMatchObject({ value: String(value), level });
+  });
+
+  it("TC-01-03 missing AQI displays the explicit missing state", () => {
+    expect(airPresentation(null)).toEqual({ value: "—", level: "missing", label: "Chưa có dữ liệu" });
+  });
+
+  it.each([
+    ["user", "/app?origin=test", "/app?origin=test"],
+    ["user", "/admin", "/app"],
+    ["user", "https://example.test", "/app"],
+    ["admin", "/admin", "/admin"],
+  ] as const)("TC-04-06 %s requesting %s lands at %s", (role, requested, expected) => {
+    expect(authPathForRole(requested, role)).toBe(expected);
+  });
+
+  it("TC-09-01 renders the two distinct fixture timestamps in Vietnam time", () => {
+    expect(timeText("2026-12-03T02:00:00.000Z")).toContain("09:00");
+    expect(timeText("2026-12-03T02:45:00.000Z")).toContain("09:45");
+    expect(timeText("2026-12-03T02:00:00.000Z")).toContain("UTC+7");
+  });
+
+  it("TC-10-01 treats data as stale only beyond three hours", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(T0));
+    expect(isOld("2026-12-03T00:00:00.000Z")).toBe(false);
+    expect(isOld("2026-12-02T23:59:59.000Z")).toBe(true);
+  });
+
+  it.each([null, "invalid-date"])("TC-10-05 does not invent a display time for %s", validAt => {
+    expect(timeText(validAt)).toBe("Chưa có thời điểm dữ liệu");
+  });
+});

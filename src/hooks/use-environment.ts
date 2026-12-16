@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useLocationStore } from "@/stores/location-store";
 import { useApiResource } from "./use-api-resource";
 import { airPresentation, chartPresentation, isOld, numberText, timeText } from "@/lib/api/presentation";
-import type { AirReading, WeatherReading, Advisory, Series, Snapshot } from "@/lib/api/types";
+import type { AirReading, WeatherReading, Advisory, Metric, Series, Snapshot } from "@/lib/api/types";
 
 export function useSelectedLocation() {
   const id = useLocationStore(state => state.selectedId);
@@ -15,23 +15,31 @@ export function useAirQuality() {
   const resource = useApiResource<AirReading>(id ? `/api/air-quality/current?locationId=${encodeURIComponent(id)}` : null);
   return { ...resource, locationName: location?.name ?? "Chưa chọn khu vực", air: airPresentation(resource.data?.us_aqi), pm: numberText(resource.data?.pm2_5), time: timeText(resource.data?.valid_at), stale: isOld(resource.data?.valid_at), source: resource.data?.source ?? "Open-Meteo / CAMS" };
 }
-export function useWeather() {
-  const { id } = useSelectedLocation();
-  const weather = useApiResource<WeatherReading>(id ? `/api/weather/current?locationId=${encodeURIComponent(id)}` : null);
-  const advice = useApiResource<Advisory>(id ? `/api/advisories/current?locationId=${encodeURIComponent(id)}` : null);
+export function useWeatherAtLocation(id: string, scope = "public") {
+  const weather = useApiResource<WeatherReading>(id ? `/api/weather/current?locationId=${encodeURIComponent(id)}` : null, scope);
   const tiles = [
     { label: "Khả năng mưa", icon: "☂", value: numberText(weather.data?.precipitation_probability), unit: "%" },
     { label: "Độ ẩm", icon: "♧", value: numberText(weather.data?.relative_humidity), unit: "%" },
     { label: "Gió", icon: "≋", value: numberText(weather.data?.wind_speed), unit: " km/h" },
     { label: "Lượng mưa", icon: "☂", value: numberText(weather.data?.precipitation), unit: " mm" },
   ];
-  return { weather, advice, tiles, time: timeText(weather.data?.valid_at), stale: isOld(weather.data?.valid_at), adviceTime: timeText(advice.data?.valid_at) };
+  return { weather, tiles, time: timeText(weather.data?.valid_at), stale: isOld(weather.data?.valid_at) };
+}
+export function useWeather() {
+  const { id } = useSelectedLocation();
+  const current = useWeatherAtLocation(id);
+  const advice = useApiResource<Advisory>(id ? `/api/advisories/current?locationId=${encodeURIComponent(id)}` : null);
+  return { ...current, advice, adviceTime: timeText(advice.data?.valid_at), adviceStale: isOld(advice.data?.valid_at) };
 }
 export function useAirTrend() {
   const { id } = useSelectedLocation();
   const [period, setPeriod] = useState<"history" | "forecast">("forecast");
+  const [metric, setMetric] = useState<Metric>("aqi");
   const resource = useApiResource<Series>(id ? `/api/air-quality/${period}?locationId=${encodeURIComponent(id)}` : null);
-  return { ...resource, period, setPeriod, chart: chartPresentation(resource.data?.items ?? [], period) };
+  return {
+    ...resource, period, setPeriod, metric, setMetric,
+    chart: chartPresentation(resource.data?.items ?? [], period, metric, resource.data?.fetched_at, resource.data?.issue_time),
+  };
 }
 export function useMapSnapshot() {
   const resource = useApiResource<Snapshot>("/api/map/snapshot");

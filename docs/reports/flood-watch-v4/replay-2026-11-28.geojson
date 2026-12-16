@@ -1,0 +1,174 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "R3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7319535,
+          10.7307983
+        ]
+      },
+      "properties": {
+        "result": "rain",
+        "rain_flag": true,
+        "tide_flag": null,
+        "zone_id": "ifs:10.72056:106.69611",
+        "rain_run": "2026-11-27T00:00:00Z",
+        "rain_3h_mm": null,
+        "rain_max_3h_mm": 13.4,
+        "rain_windows": [
+          "12:00–15:00"
+        ],
+        "rain_slots": [
+          0.30000000000000004,
+          0,
+          0.1,
+          1.7,
+          13.4,
+          5.7,
+          1.1,
+          0
+        ],
+        "p90_mm": 5.75,
+        "threshold": {
+          "mm": 5.75,
+          "wet": 396,
+          "days": 88,
+          "q": 0.9
+        },
+        "station_id": null,
+        "stations": [
+          {
+            "station": "phu_an",
+            "issued": "2026-11-27T08:56:00+07:00",
+            "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2026/11-2026/HCMC_TVHN_20261127.pdf",
+            "peaks": [
+              {
+                "at": "2026-11-28T05:00:00+07:00",
+                "level": 1.48
+              },
+              {
+                "at": "2026-11-28T20:00:00+07:00",
+                "level": 1.45
+              }
+            ],
+            "high": 1.48,
+            "ridge": 1.4837203118146942,
+            "flag": true,
+            "reason": "OFFICIAL_PEAK",
+            "complete": true,
+            "grade": 1,
+            "model_status": "v2-ridge-100",
+            "linked": false
+          },
+          {
+            "station": "nha_be",
+            "issued": "2026-11-27T08:56:00+07:00",
+            "source": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2026/11-2026/HCMC_TVHN_20261127.pdf",
+            "peaks": [
+              {
+                "at": "2026-11-28T04:30:00+07:00",
+                "level": 1.49
+              },
+              {
+                "at": "2026-11-28T20:00:00+07:00",
+                "level": 1.46
+              }
+            ],
+            "high": 1.49,
+            "ridge": 1.4992874473660105,
+            "flag": true,
+            "reason": "OFFICIAL_PEAK",
+            "complete": true,
+            "grade": 1,
+            "model_status": "v2-ridge-100",
+            "linked": false
+          }
+        ],
+        "advisories": [],
+        "tide_basis": "none",
+        "raw_daily_max_m": null,
+        "ridge_daily_max_m": null,
+        "model": null,
+        "reason_codes": [
+          "RAIN_P90",
+          "NO_STATION_LINK"
+        ],
+        "display_name": "Huỳnh Tấn Phát – Phú Thuận",
+        "street_name": "Huỳnh Tấn Phát",
+        "from_name": null,
+        "to_name": null,
+        "revision": 1,
+        "longitude": 106.7319535,
+        "latitude": 10.7307983,
+        "catalog_source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1"
+      }
+    }
+  ],
+  "meta": {
+    "mode": "illustration",
+    "window": "tomorrow",
+    "run_id": "retrospective-2026-11-28",
+    "decision_at": "2026-11-27T05:00:00.000Z",
+    "valid_from": "2026-11-27T17:00:00.000Z",
+    "valid_to": "2026-11-28T17:00:00.000Z",
+    "rules_version": "4.1",
+    "status": "partial",
+    "coverage": {
+      "catalog": 6,
+      "mapped": 3,
+      "flagged": 1,
+      "unknown": 2,
+      "unlocated": 3,
+      "below": 0
+    },
+    "pending": [
+      {
+        "site_id": "R1",
+        "name": "Ngã tư Bảy Hiền",
+        "reasons": [
+          "NO_GEOMETRY"
+        ]
+      },
+      {
+        "site_id": "R2",
+        "name": "Mai Chí Thọ – Tố Hữu",
+        "reasons": [
+          "NO_GEOMETRY"
+        ]
+      },
+      {
+        "site_id": "T1",
+        "name": "Kè lô F, cư xá Thanh Đa",
+        "reasons": [
+          "NO_GEOMETRY"
+        ]
+      },
+      {
+        "site_id": "T2",
+        "name": "Trần Xuân Soạn · Lâm Văn Bền – Huỳnh Tấn Phát",
+        "reasons": [
+          "NO_RAIN_LINK",
+          "NO_STATION_LINK"
+        ]
+      },
+      {
+        "site_id": "T3",
+        "name": "Nguyễn Thị Thập – Tân Mỹ",
+        "reasons": [
+          "NO_RAIN_LINK",
+          "NO_STATION_LINK"
+        ]
+      }
+    ],
+    "notices": [],
+    "sources": [
+      "Open-Meteo IFS",
+      "Bản tin thủy văn",
+      "OpenStreetMap contributors"
+    ]
+  }
+}

@@ -1,0 +1,326 @@
+.exp-card.flood-card {
+  padding: 16px;
+  container-type: inline-size;
+  color: var(--brown);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.flood-card h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.65px;
+}
+.flood-card .exp-map-canvas {
+  height: 316px;
+  border-radius: 18px;
+}
+.flood-card a {
+  text-decoration: underline;
+}
+.flood-card :is(button, summary, a):focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+.flood-row,
+.flood-tabs,
+.flood-legend,
+.flood-name,
+.flood-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flood-row {
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.flood-row strong {
+  font-size: 16px;
+}
+.flood-tabs {
+  border-radius: 16px;
+  padding: 5px;
+  box-shadow: var(--neu-inset);
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+.flood-card > .flood-tabs {
+  margin: 12px 0;
+}
+.flood-tabs button {
+  flex: auto;
+  padding: 7px 12px;
+  font-weight: 650;
+  border-radius: 12px;
+  transition: box-shadow 0.2s;
+}
+.flood-card :is(button, summary) {
+  cursor: pointer;
+}
+.flood-tabs button[aria-pressed="true"] {
+  background: var(--forest);
+  color: var(--cream);
+}
+.flood-tabs button[aria-pressed="false"]:hover {
+  box-shadow: var(--neu-raised-sm);
+}
+.flood-tag {
+  background: var(--butter);
+  color: var(--brown);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.flood-legend {
+  font-size: 13px;
+  gap: 8px 16px;
+  margin: 10px 0 14px;
+}
+.flood-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.flood-card .rain {
+  background: var(--orange);
+  color: var(--brown);
+}
+.flood-card .tide {
+  background: var(--forest);
+  color: var(--cream);
+}
+.flood-card .both,
+.flood-card .advisory {
+  background: var(--crimson);
+  color: var(--cream);
+}
+.flood-legend i.tide {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.flood-legend i.both {
+  width: 22px;
+  height: 6px;
+  border-radius: 6px;
+}
+.flood-box {
+  border-radius: 18px;
+  box-shadow: var(--neu-raised-sm);
+  padding: 14px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.flood-box .flood-row {
+  margin-bottom: 4px;
+}
+.flood-box p {
+  margin: 4px 0;
+}
+.flood-call, .flood-reference-bar, .flood-reference-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.flood-call > span, .flood-reference-list button, .flood-pin.reference {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+  border: 2px solid var(--brown);
+  font-weight: 700;
+}
+.flood-call > span { background: var(--butter); border: 0; }
+.flood-call strong, .flood-box strong { font-size: 16px; }
+.flood-call p, .flood-reference-bar { font-size: 13px; }
+.flood-reference-bar { justify-content: space-between; flex-wrap: wrap; }
+.flood-reference-bar button { text-decoration: underline; }
+.flood-reference-list { margin: 0 0 8px; flex-wrap: wrap; }
+.flood-pin.reference[aria-pressed="true"], .flood-reference-list button[aria-pressed="true"] {
+  background: var(--brown);
+  color: var(--cream);
+}
+.flood-pin-label {
+  position: absolute;
+  left: calc(100% + 5px);
+  width: max-content;
+  max-width: 125px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--brown);
+  box-shadow: var(--neu-raised-sm);
+  font: 650 12px/1.25 system-ui, sans-serif;
+}
+.flood-pin[data-side="left"] .flood-pin-label { left: auto; right: calc(100% + 5px); }
+.flood-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 12px;
+  box-shadow: var(--neu-inset);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.flood-stats b { display: block; font-size: 19px; }
+.flood-name {
+  font-weight: 700;
+  text-align: left;
+  font-size: 18px;
+}
+.flood-other {
+  width: 100%;
+  padding: 8px 2px;
+  font-size: 14px;
+}
+.flood-other span:last-child {
+  margin-left: auto;
+}
+.flood-index,
+.flood-pin {
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  border-radius: 9px;
+}
+.flood-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--cream);
+}
+.flood-pin.tide {
+  width: 40px;
+  height: 40px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.flood-card .ridge {
+  background: var(--cream);
+  box-shadow: inset 0 0 0 3px var(--crimson);
+  color: var(--brown);
+}
+.flood-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+.flood-metrics div {
+  box-shadow: var(--neu-inset);
+  padding: 11px 13px;
+  border-radius: 14px;
+}
+.flood-metrics b {
+  display: block;
+  font-size: 18px;
+  margin: 3px 0;
+  letter-spacing: -0.4px;
+}
+.flood-card details {
+  margin: 9px 0;
+  font-size: 13px;
+}
+.flood-card summary {
+  font-weight: 650;
+}
+@container (max-width:560px) {
+  .flood-stats > :first-child { grid-column: 1 / -1; }
+  .flood-tabs {
+    width: 100%;
+  }
+  .flood-tabs button {
+    font-size: 12px;
+    padding: 7px 2px;
+  }
+  .flood-card .exp-map-canvas {
+    height: 285px;
+  }
+  .flood-metrics {
+    grid-template-columns: 1fr;
+  }
+  .flood-box {
+    padding: 12px;
+  }
+  .flood-other {
+    font-size: 13px;
+  }
+  .flood-legend {
+    font-size: 12px;
+    gap: 7px 12px;
+  }
+}
+.flood-card:has(.flood-ml) .exp-map-canvas { height: 264px; border-radius: 16px; }
+.flood-card:has(p.flood-ml) .exp-map-canvas { height: 210px; }
+.flood-locate {
+  color: var(--forest); font-weight: bold; box-shadow: var(--neu-raised-sm); padding: 11px 14px;
+  border-radius: 12px; transition: box-shadow .2s;
+}
+.flood-locate:hover { box-shadow: var(--neu-raised); }
+.flood-locate:active { box-shadow: var(--neu-inset); }
+.flood-user {
+  display: grid; place-items: center; font-size: 13px; font-weight: bold;
+  color: var(--brown); pointer-events: none;
+  height: 16px; padding-top: 18px; text-shadow: 0 0 3px var(--cream);
+}
+.flood-user::before {
+  content: ""; position: absolute; top: 1px; width: 13px; height: 13px; background: var(--forest);
+  box-shadow: 0 0 0 3px var(--cream); border-radius: 50%;
+}
+.flood-center {
+  height: 26px; min-width: 112px; padding: 0 14px; border-radius: 13px;
+  background: var(--forest); color: var(--cream); text-shadow: none; white-space: nowrap;
+}
+.flood-center::before {
+  top: -29px; width: 15px; height: 15px;
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 10px color-mix(in srgb, var(--olive) 24%, transparent);
+}
+.flood-area {
+  width: 50px; height: 50px; border-radius: 50%; font-size: 13px; font-weight: bold;
+  background: var(--area-color); box-shadow: 0 0 0 18px color-mix(in srgb, var(--area-color) 20%, transparent);
+}
+.flood-area::before {
+  content: ""; position: absolute; left: 24px; width: 2px; pointer-events: none; background: var(--area-color);
+  top: min(50px, 25px - var(--pin-offset)); bottom: min(50px, 25px + var(--pin-offset)); z-index: -1;
+}
+.flood-area[aria-pressed="true"] {
+  z-index: 1;
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--brown), 0 0 0 18px color-mix(in srgb, var(--area-color) 20%, transparent);
+}
+.flood-card .flood-area:focus-visible { outline-offset: 7px; }
+.flood-ml { line-height: 1.45; margin-top: 12px; }
+p.flood-ml, .flood-ml p { font-size: 13px; }
+.flood-scale { display: flex; justify-content: space-between; position: relative; margin-top: 6px; padding-top: 12px; font-size: 12px; }
+.flood-scale::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 9px; border-radius: 10px;
+  background: linear-gradient(to right in srgb, var(--olive), var(--butter), var(--crimson));
+}
+.flood-ml h3 { margin: 14px 0 9px; font-size: 16px; font-weight: bold; }
+.flood-ml-detail {
+  display: grid; gap: 12px; grid-template-columns: 1fr 1fr;
+  padding: 12px 14px; box-shadow: var(--neu-inset); border-radius: 15px;
+}
+.flood-ml-detail strong { display: block; font-size: 20px; color: var(--forest); font-variant-numeric: tabular-nums; }
+.flood-ml-detail small { font-size: 12px; }
+.flood-ml-detail b { display: block; font-size: 16px; }
+@container (max-width:520px) {
+  .flood-card:has(.flood-ml) .exp-map-canvas { height: 220px; }
+  .flood-card:has(p.flood-ml) .exp-map-canvas { height: 175px; }
+  .flood-ml-detail { font-size: 13px; }
+  .flood-ml-detail b { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flood-locate,
+  .flood-tabs button {
+    transition: none;
+  }
+}

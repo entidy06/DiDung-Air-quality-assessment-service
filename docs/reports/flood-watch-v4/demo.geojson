@@ -1,0 +1,455 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "T2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7158332,
+            10.7518694
+          ],
+          [
+            106.7159145,
+            10.7518675
+          ],
+          [
+            106.7164047,
+            10.7518631
+          ],
+          [
+            106.7169184,
+            10.751871
+          ],
+          [
+            106.7170129,
+            10.7518712
+          ],
+          [
+            106.7171332,
+            10.7518786
+          ],
+          [
+            106.7172499,
+            10.7518918
+          ],
+          [
+            106.7173607,
+            10.7519141
+          ],
+          [
+            106.7174712,
+            10.7519418
+          ],
+          [
+            106.717578,
+            10.7519735
+          ],
+          [
+            106.7176651,
+            10.7520031
+          ],
+          [
+            106.717711,
+            10.752023
+          ],
+          [
+            106.7177729,
+            10.7520499
+          ],
+          [
+            106.7179057,
+            10.7521197
+          ],
+          [
+            106.718013,
+            10.7521816
+          ],
+          [
+            106.7180835,
+            10.7522226
+          ],
+          [
+            106.7181379,
+            10.7522541
+          ],
+          [
+            106.7181791,
+            10.7522769
+          ],
+          [
+            106.7182154,
+            10.7522977
+          ],
+          [
+            106.7184028,
+            10.752398
+          ],
+          [
+            106.7186718,
+            10.7525638
+          ],
+          [
+            106.71905,
+            10.7527875
+          ],
+          [
+            106.7193474,
+            10.7529814
+          ],
+          [
+            106.7195904,
+            10.75316
+          ],
+          [
+            106.7196341,
+            10.7532018
+          ],
+          [
+            106.7196599,
+            10.7532265
+          ],
+          [
+            106.7197189,
+            10.753291
+          ],
+          [
+            106.7197658,
+            10.7533503
+          ],
+          [
+            106.7203638,
+            10.7541008
+          ],
+          [
+            106.7204068,
+            10.7541556
+          ],
+          [
+            106.7204651,
+            10.7542575
+          ],
+          [
+            106.7206363,
+            10.7545566
+          ],
+          [
+            106.7206983,
+            10.7546657
+          ],
+          [
+            106.7207729,
+            10.7548051
+          ],
+          [
+            106.7208779,
+            10.7549852
+          ],
+          [
+            106.7209861,
+            10.7552454
+          ],
+          [
+            106.7210507,
+            10.7553865
+          ],
+          [
+            106.7211726,
+            10.7556517
+          ],
+          [
+            106.7212772,
+            10.7558794
+          ]
+        ]
+      },
+      "properties": {
+        "result": "both",
+        "rain_flag": true,
+        "tide_flag": true,
+        "zone_id": "ifs:10.72056:106.69611",
+        "rain_run": null,
+        "rain_3h_mm": null,
+        "rain_max_3h_mm": 18,
+        "rain_windows": [
+          "15:00–18:00"
+        ],
+        "rain_slots": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          18,
+          0,
+          0
+        ],
+        "p90_mm": 14,
+        "threshold": {
+          "mm": 14,
+          "days": 40,
+          "wet": 80,
+          "q": 0.9
+        },
+        "station_id": "nha_be",
+        "stations": [
+          {
+            "station": "nha_be",
+            "issued": "2026-11-09T09:06+07:00",
+            "source": "illustration",
+            "peaks": [
+              {
+                "at": "2026-11-10T17:00+07:00",
+                "level": 1.57
+              },
+              {
+                "at": "2026-11-10T03:00+07:00",
+                "level": 1.5
+              }
+            ],
+            "high": 1.57,
+            "ridge": 1.57340875162997,
+            "flag": true,
+            "reason": "OFFICIAL_PEAK",
+            "complete": true,
+            "grade": 2,
+            "model_status": "v2-ridge-100",
+            "linked": true
+          }
+        ],
+        "advisories": [],
+        "tide_basis": "official_peak",
+        "raw_daily_max_m": 1.57,
+        "ridge_daily_max_m": 1.57340875162997,
+        "model": "v2-ridge-100",
+        "reason_codes": [
+          "RAIN_P90",
+          "OFFICIAL_PEAK"
+        ],
+        "display_name": "Trần Xuân Soạn · Lâm Văn Bền – Huỳnh Tấn Phát",
+        "street_name": "Trần Xuân Soạn",
+        "from_name": "Lâm Văn Bền",
+        "to_name": "Huỳnh Tấn Phát",
+        "revision": 1,
+        "longitude": 106.7195904,
+        "latitude": 10.75316,
+        "catalog_source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7319535,
+          10.7307983
+        ]
+      },
+      "properties": {
+        "result": "rain",
+        "rain_flag": true,
+        "tide_flag": null,
+        "zone_id": "ifs:10.72056:106.69611",
+        "rain_run": null,
+        "rain_3h_mm": null,
+        "rain_max_3h_mm": 18,
+        "rain_windows": [
+          "15:00–18:00"
+        ],
+        "rain_slots": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          18,
+          0,
+          0
+        ],
+        "p90_mm": 14,
+        "threshold": {
+          "mm": 14,
+          "days": 40,
+          "wet": 80,
+          "q": 0.9
+        },
+        "station_id": null,
+        "stations": [
+          {
+            "station": "nha_be",
+            "issued": "2026-11-09T09:06+07:00",
+            "source": "illustration",
+            "peaks": [
+              {
+                "at": "2026-11-10T17:00+07:00",
+                "level": 1.57
+              },
+              {
+                "at": "2026-11-10T03:00+07:00",
+                "level": 1.5
+              }
+            ],
+            "high": 1.57,
+            "ridge": 1.57340875162997,
+            "flag": true,
+            "reason": "OFFICIAL_PEAK",
+            "complete": true,
+            "grade": 2,
+            "model_status": "v2-ridge-100",
+            "linked": false
+          }
+        ],
+        "advisories": [],
+        "tide_basis": "none",
+        "raw_daily_max_m": null,
+        "ridge_daily_max_m": null,
+        "model": null,
+        "reason_codes": [
+          "RAIN_P90",
+          "NO_STATION_LINK"
+        ],
+        "display_name": "Huỳnh Tấn Phát – Phú Thuận",
+        "street_name": "Huỳnh Tấn Phát",
+        "from_name": null,
+        "to_name": null,
+        "revision": 1,
+        "longitude": 106.7319535,
+        "latitude": 10.7307983,
+        "catalog_source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "T3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7183624,
+          10.7381708
+        ]
+      },
+      "properties": {
+        "result": "tide",
+        "rain_flag": null,
+        "tide_flag": true,
+        "zone_id": "ifs:10.72056:106.69611",
+        "rain_run": null,
+        "rain_3h_mm": null,
+        "rain_max_3h_mm": 18,
+        "rain_windows": [
+          "15:00–18:00"
+        ],
+        "rain_slots": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          18,
+          0,
+          0
+        ],
+        "p90_mm": 14,
+        "threshold": {
+          "mm": 14,
+          "days": 40,
+          "wet": 80,
+          "q": 0.9
+        },
+        "station_id": "nha_be",
+        "stations": [
+          {
+            "station": "nha_be",
+            "issued": "2026-11-09T09:06+07:00",
+            "source": "illustration",
+            "peaks": [
+              {
+                "at": "2026-11-10T17:00+07:00",
+                "level": 1.57
+              },
+              {
+                "at": "2026-11-10T03:00+07:00",
+                "level": 1.5
+              }
+            ],
+            "high": 1.57,
+            "ridge": 1.57340875162997,
+            "flag": true,
+            "reason": "OFFICIAL_PEAK",
+            "complete": true,
+            "grade": 2,
+            "model_status": "v2-ridge-100",
+            "linked": true
+          }
+        ],
+        "advisories": [],
+        "tide_basis": "official_peak",
+        "raw_daily_max_m": 1.57,
+        "ridge_daily_max_m": 1.57340875162997,
+        "model": "v2-ridge-100",
+        "reason_codes": [
+          "NO_RAIN_LINK",
+          "OFFICIAL_PEAK"
+        ],
+        "display_name": "Nguyễn Thị Thập – Tân Mỹ",
+        "street_name": "Nguyễn Thị Thập",
+        "from_name": null,
+        "to_name": null,
+        "revision": 1,
+        "longitude": 106.7183624,
+        "latitude": 10.7381708,
+        "catalog_source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1"
+      }
+    }
+  ],
+  "meta": {
+    "mode": "illustration",
+    "window": "tomorrow",
+    "run_id": "illustration",
+    "decision_at": "2026-11-09T05:00:00.000Z",
+    "valid_from": "2026-11-09T17:00:00.000Z",
+    "valid_to": "2026-11-10T17:00:00.000Z",
+    "rules_version": "4.1",
+    "status": "partial",
+    "coverage": {
+      "catalog": 6,
+      "mapped": 3,
+      "flagged": 3,
+      "unknown": 0,
+      "unlocated": 3,
+      "below": 0
+    },
+    "pending": [
+      {
+        "site_id": "R1",
+        "name": "Ngã tư Bảy Hiền",
+        "reasons": [
+          "NO_GEOMETRY"
+        ]
+      },
+      {
+        "site_id": "R2",
+        "name": "Mai Chí Thọ – Tố Hữu",
+        "reasons": [
+          "NO_GEOMETRY"
+        ]
+      },
+      {
+        "site_id": "T1",
+        "name": "Kè lô F, cư xá Thanh Đa",
+        "reasons": [
+          "NO_GEOMETRY"
+        ]
+      }
+    ],
+    "notices": [],
+    "sources": [
+      "Open-Meteo IFS",
+      "Bản tin thủy văn",
+      "OpenStreetMap contributors"
+    ]
+  }
+}

@@ -1,0 +1,793 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "2af586018ce1cb992e3a",
+        "road": "đinh tiên hoàng",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -20.213232708501216,
+        "distance_to_named_waterway_m": 652.5805602251348,
+        "forecast_rain_sum_mm": 0,
+        "score": 5.10907658867009,
+        "rank": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7028245,
+            10.785452099999999
+          ],
+          [
+            106.702856,
+            10.785377599999999
+          ],
+          [
+            106.70295180000001,
+            10.7852932
+          ],
+          [
+            106.7030012,
+            10.7851975
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "31c2390d86183c8dbc3d",
+        "road": "đinh tiên hoàng",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -16.030047408568063,
+        "distance_to_named_waterway_m": 624.1703890551009,
+        "forecast_rain_sum_mm": 0,
+        "score": 4.248578929785016,
+        "rank": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7030967,
+            10.7852943
+          ],
+          [
+            106.7030214,
+            10.7853342
+          ],
+          [
+            106.7029238,
+            10.785418699999997
+          ],
+          [
+            106.7028245,
+            10.785452099999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "8b9a90266e34bab9f9c2",
+        "road": "hồ huấn nghiệp",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -7.953777313232421,
+        "distance_to_named_waterway_m": 192.95560279574212,
+        "forecast_rain_sum_mm": 0,
+        "score": 3.00333218025763,
+        "rank": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7050468,
+            10.7742525
+          ],
+          [
+            106.70539630000002,
+            10.7745123
+          ],
+          [
+            106.705512,
+            10.7745983
+          ],
+          [
+            106.7055238,
+            10.7746071
+          ],
+          [
+            106.7058636,
+            10.7748598
+          ],
+          [
+            106.70593880000001,
+            10.774915700000001
+          ],
+          [
+            106.7060302,
+            10.774985999999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "b4e14d3f11b9180a6228",
+        "road": "ngô ðức kế",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -7.953777313232422,
+        "distance_to_named_waterway_m": 192.95560279574212,
+        "forecast_rain_sum_mm": 0,
+        "score": 3.00333218025763,
+        "rank": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7050529,
+            10.773015199999996
+          ],
+          [
+            106.7051152,
+            10.7730822
+          ],
+          [
+            106.7053711,
+            10.773358099999998
+          ],
+          [
+            106.7056098,
+            10.773621399999998
+          ],
+          [
+            106.7056516,
+            10.7736801
+          ],
+          [
+            106.7056883,
+            10.7737453
+          ],
+          [
+            106.7061514,
+            10.7746529
+          ],
+          [
+            106.706182,
+            10.774716100000003
+          ],
+          [
+            106.70623620000002,
+            10.774823499999997
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "d394cf34e4acb2a2bcf0",
+        "road": "lê duẩn",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -9.29442672266243,
+        "distance_to_named_waterway_m": 623.0823780985448,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.813666581589388,
+        "rank": 5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.70086220000002,
+            10.7827922
+          ],
+          [
+            106.7009584,
+            10.7828957
+          ],
+          [
+            106.7012045,
+            10.783160399999998
+          ],
+          [
+            106.7012624,
+            10.783221699999999
+          ],
+          [
+            106.702019,
+            10.784022199999999
+          ],
+          [
+            106.702541,
+            10.784572200000001
+          ],
+          [
+            106.7025731,
+            10.784605899999999
+          ],
+          [
+            106.7027619,
+            10.7848055
+          ],
+          [
+            106.7028608,
+            10.784909999999998
+          ],
+          [
+            106.7029681,
+            10.785023399999996
+          ],
+          [
+            106.7030012,
+            10.785058099999999
+          ],
+          [
+            106.7030685,
+            10.7851309
+          ],
+          [
+            106.703163,
+            10.7852326
+          ],
+          [
+            106.70323110000001,
+            10.785305999999997
+          ],
+          [
+            106.7036153,
+            10.785714800000001
+          ],
+          [
+            106.7037284,
+            10.7858351
+          ],
+          [
+            106.7040512,
+            10.7861785
+          ],
+          [
+            106.7048887,
+            10.787069500000001
+          ],
+          [
+            106.704967,
+            10.7871528
+          ],
+          [
+            106.7050349,
+            10.787225200000002
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "a635a60b69f6478d9887",
+        "road": "lê duẩn",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -8.648021464932622,
+        "distance_to_named_waterway_m": 627.3107956143447,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.6711706793858405,
+        "rank": 6
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.70497760000002,
+            10.787278199999996
+          ],
+          [
+            106.7049108,
+            10.7872074
+          ],
+          [
+            106.70483210000002,
+            10.787122999999996
+          ],
+          [
+            106.70399,
+            10.786234900000002
+          ],
+          [
+            106.7035551,
+            10.7857756
+          ],
+          [
+            106.7032085,
+            10.785409599999998
+          ],
+          [
+            106.703167,
+            10.785365700000002
+          ],
+          [
+            106.7030967,
+            10.7852943
+          ],
+          [
+            106.7030012,
+            10.7851975
+          ],
+          [
+            106.7029298,
+            10.785125
+          ],
+          [
+            106.7012086,
+            10.783272300000002
+          ],
+          [
+            106.70115030000001,
+            10.7832096
+          ],
+          [
+            106.7008098,
+            10.782844299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "d63906b713e28937632e",
+        "road": "cầu d1",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -4.478678758819888,
+        "distance_to_named_waterway_m": 39.48062676351437,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.4320671228984896,
+        "rank": 7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6946971,
+            10.733859399999998
+          ],
+          [
+            106.6941622,
+            10.732961899999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "3b6d09559b09b0e9e4eb",
+        "road": "cầu d1",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -4.348820924794165,
+        "distance_to_named_waterway_m": 42.673945179150564,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.400849638800856,
+        "rank": 8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6942067,
+            10.732924699999998
+          ],
+          [
+            106.6947536,
+            10.7338382
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "711cdd80e7528afe63c0",
+        "road": "nam kỳ khởi nghĩa",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -7.342489242553711,
+        "distance_to_named_waterway_m": 643.9749769740713,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.374393176008849,
+        "rank": 9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7000909,
+            10.773114700000002
+          ],
+          [
+            106.70029920000002,
+            10.7729233
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "01d4d6f1e1839dd379e7",
+        "road": "số 71",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -4.587644577026367,
+        "distance_to_named_waterway_m": 243.25066079065826,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.2300307540568634,
+        "rank": 10
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7057859,
+            10.7390282
+          ],
+          [
+            106.7057354,
+            10.738665299999994
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "8f28f3f18ef1d4029907",
+        "road": "số 73",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -4.587644577026367,
+        "distance_to_named_waterway_m": 243.25066079065823,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.2300307540568634,
+        "rank": 10
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7055122,
+            10.739556899999998
+          ],
+          [
+            106.7055007,
+            10.739482000000002
+          ],
+          [
+            106.7054388,
+            10.739080699999999
+          ],
+          [
+            106.7053481,
+            10.738525399999999
+          ],
+          [
+            106.7053378,
+            10.738462
+          ],
+          [
+            106.7053374,
+            10.738385099999999
+          ],
+          [
+            106.7053351,
+            10.737993900000001
+          ],
+          [
+            106.7053796,
+            10.7376984
+          ],
+          [
+            106.705466,
+            10.737515099999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "0cfe8cc7d678a4daa3c7",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6917944,
+            10.7453526
+          ],
+          [
+            106.6917904,
+            10.745236699999998
+          ],
+          [
+            106.6918239,
+            10.7452367
+          ],
+          [
+            106.6919593,
+            10.7452578
+          ],
+          [
+            106.6919768,
+            10.745398799999998
+          ],
+          [
+            106.6920444,
+            10.745421699999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "44c365e7aba99015c4eb",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.692064,
+            10.7453685
+          ],
+          [
+            106.6920444,
+            10.745421699999996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "4afb271fe0d33ec66783",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.692064,
+            10.7453685
+          ],
+          [
+            106.6921364,
+            10.7453961
+          ],
+          [
+            106.69241800000002,
+            10.745393499999999
+          ],
+          [
+            106.6924261,
+            10.7451695
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "5092ba54a9ea025a8466",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6920593,
+            10.745058899999998
+          ],
+          [
+            106.692064,
+            10.7453685
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "7523b796573736bf4e5b",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6919674,
+            10.745679299999999
+          ],
+          [
+            106.6921042,
+            10.745700400000002
+          ],
+          [
+            106.6921619,
+            10.7457005
+          ],
+          [
+            106.6922115,
+            10.745663599999999
+          ],
+          [
+            106.6922343,
+            10.7456267
+          ],
+          [
+            106.69227450000001,
+            10.7454818
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "efeda092abf38f7ffb2a",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6920593,
+            10.745058899999998
+          ],
+          [
+            106.69181320000001,
+            10.745089099999998
+          ],
+          [
+            106.6917555,
+            10.745077299999997
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "f328eb5a8627735cef01",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6920444,
+            10.745421699999996
+          ],
+          [
+            106.6919956,
+            10.7455542
+          ],
+          [
+            106.6919674,
+            10.745679299999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "ffcda4c86bffdf139733",
+        "road": "hẻm 231 đường dương bá trạc",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -3.3170671463012695,
+        "distance_to_named_waterway_m": 0.0,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.22804369604252,
+        "rank": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.6920586,
+            10.745012699999998
+          ],
+          [
+            106.6920593,
+            10.745058899999998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "816ff286db66a8f6b449",
+        "road": "số 62",
+        "zone": "ifs:10.72056:106.69611",
+        "relative_depression_m": -4.4370912735775345,
+        "distance_to_named_waterway_m": 243.60468938814273,
+        "forecast_rain_sum_mm": 0,
+        "score": 2.1975396021769296,
+        "rank": 20
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7057354,
+            10.738665299999994
+          ],
+          [
+            106.7062695,
+            10.738571
+          ]
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "purpose": "review_only",
+    "start": "2026-12-13T14:00:00.000Z",
+    "end": "2026-12-13T17:00:00.000Z",
+    "run": "4052d1a8f7ef4a1a7ee412f6b37935ea728f3710a75b8b5e22d66729ea76c25d",
+    "rain_mm": {
+      "ifs:10.72056:106.69611": 0
+    },
+    "eligible": 5043,
+    "excluded": 20638,
+    "model_sha256": "b55e2afc886bb9e8f96515f5284bc3b929c8abc0656816014b7b4edc1f2a5205"
+  }
+}

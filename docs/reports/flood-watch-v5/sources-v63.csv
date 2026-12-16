@@ -1,0 +1,9 @@
+file,sha256,url,role
+cp25-table.jpg,479f4a27eaa720f018bb69f07766b7d01940453ed98d6eb56174f8ba096f2ca2,https://tphcm.cdnchinhphu.vn/334895287454388224/2026/11/25/bang-kiem-soat-1795614638102144786463.jpg,water_levels
+cp25.html,25e5e90c418b3ff3c5ff7ac52e462e0fbcb059043b8ba7c4303a0cfa014274b8,https://tphcm.chinhphu.vn/cong-ngan-trieu-van-hanh-lien-hoan-nhieu-tuyen-duong-tphcm-kho-rao-101261125205827072.htm,table_context
+tn26.html,9580d26573df3e118eb6c104ab0d633726ea0aaed7651325786185f7aa90a74e,https://thanhnien.vn/he-thong-cong-ngan-trieu-10000-ti-da-chan-dung-dinh-trieu-cao-nhat-nam-the-nao-185261126102035902.htm,conflict_ben_nghe
+tn27.html,6aefd5718490bd21e71d4517e4abaf1bd11f03b1f047c2c70bebce618a5381da,https://thanhnien.vn/lan-dau-tien-sieu-du-an-ngan-trieu-10000-ti-dong-o-tphcm-dong-cong-xuyen-dem-185261127202750536.htm,operations_context
+tn29.html,e122afe80b3f43d3a11ba196795ce9072b9a8b1a7fc88bf445c98719b3a81936,https://thanhnien.vn/dong-cong-ngan-trieu-xuyen-2-dem-lien-tiep-loat-ron-ngap-phia-nam-tphcm-ra-sao-185261129121418046.htm,water_levels
+sggp.html,efd4d9e8acb4f41d048a3b630584d6910461107ed0d3e4332c4ba074a1a236e2,https://dttc.sggp.org.vn/van-hanh-thu-nghiem-cac-cong-ngan-trieu-nhieu-vi-tri-chua-khep-kin-gay-ngap-cuc-bo-post139646.html,reporting_interval
+sggp19.html,89d63dbdc242b7f253711dfb15d4b77c4cc786440e5f474dcca2053ff114d3ad,https://sggp.org.vn/van-hanh-he-thong-cong-ngan-trieu-buoc-dau-nguoi-dan-thay-nha-khong-ngap-nhu-truoc-post883471.html,operations_context
+cameras.json,0c14af5cd24f592cd8bf1e88998017aa8c5167987c71f9d370fc8a57eef130d3,https://raw.githubusercontent.com/MeoPaoo/camera-giao-thong-data/4cc3cd58a6989e23448bc2560a0f90a815eaf01a/docs/cameras.json,community_metadata

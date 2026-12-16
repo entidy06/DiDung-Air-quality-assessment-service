@@ -1,0 +1,867 @@
+[
+  {
+    "site_id": "R1",
+    "revision": 1,
+    "street_name": "Bảy Hiền",
+    "display_name": "Ngã tư Bảy Hiền",
+    "from_name": null,
+    "to_name": null,
+    "geometry": null,
+    "anchor_lon": null,
+    "anchor_lat": null,
+    "zone_id": null,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": null,
+    "active": false,
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "anchor_node": null,
+      "cells": {},
+      "ways": [],
+      "osm": "2026-06-01T08:52:28Z",
+      "review": "pending"
+    }
+  },
+  {
+    "site_id": "R2",
+    "revision": 2,
+    "street_name": "Mai Chí Thọ",
+    "display_name": "Mai Chí Thọ – Tố Hữu",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7168279,
+        10.7713659
+      ]
+    },
+    "anchor_lon": 106.7168279,
+    "anchor_lat": 10.7713659,
+    "zone_id": "ifs:10.72056:106.69611",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 2965462039,
+      "cells": [
+        "h28v07:r4429:c3224"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "R3",
+    "revision": 1,
+    "street_name": "Huỳnh Tấn Phát",
+    "display_name": "Huỳnh Tấn Phát – Phú Thuận",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7319535,
+        10.7307983
+      ]
+    },
+    "anchor_lon": 106.7319535,
+    "anchor_lat": 10.7307983,
+    "zone_id": "ifs:10.72056:106.69611",
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T18:42:00+07:00",
+    "active": true,
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "anchor_node": 1768341197,
+      "cells": {
+        "h28v07:r4449:c3231": "ifs:10.72056:106.69611"
+      },
+      "ways": [],
+      "osm": "2026-06-01T08:52:28Z",
+      "review": "CSGT + OSM + MODIS grid"
+    }
+  },
+  {
+    "site_id": "T1",
+    "revision": 1,
+    "street_name": "Thanh Đa",
+    "display_name": "Kè lô F, cư xá Thanh Đa",
+    "from_name": null,
+    "to_name": null,
+    "geometry": null,
+    "anchor_lon": null,
+    "anchor_lat": null,
+    "zone_id": null,
+    "rain_sensitive": null,
+    "tide_sensitive": true,
+    "station_links": [],
+    "reviewed_at": null,
+    "active": false,
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "anchor_node": null,
+      "cells": {},
+      "ways": [],
+      "osm": "2026-06-01T08:52:28Z",
+      "review": "pending"
+    }
+  },
+  {
+    "site_id": "T2",
+    "revision": 1,
+    "street_name": "Trần Xuân Soạn",
+    "display_name": "Trần Xuân Soạn · Lâm Văn Bền – Huỳnh Tấn Phát",
+    "from_name": "Lâm Văn Bền",
+    "to_name": "Huỳnh Tấn Phát",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          106.7158332,
+          10.7518694
+        ],
+        [
+          106.7159145,
+          10.7518675
+        ],
+        [
+          106.7164047,
+          10.7518631
+        ],
+        [
+          106.7169184,
+          10.751871
+        ],
+        [
+          106.7170129,
+          10.7518712
+        ],
+        [
+          106.7171332,
+          10.7518786
+        ],
+        [
+          106.7172499,
+          10.7518918
+        ],
+        [
+          106.7173607,
+          10.7519141
+        ],
+        [
+          106.7174712,
+          10.7519418
+        ],
+        [
+          106.717578,
+          10.7519735
+        ],
+        [
+          106.7176651,
+          10.7520031
+        ],
+        [
+          106.717711,
+          10.752023
+        ],
+        [
+          106.7177729,
+          10.7520499
+        ],
+        [
+          106.7179057,
+          10.7521197
+        ],
+        [
+          106.718013,
+          10.7521816
+        ],
+        [
+          106.7180835,
+          10.7522226
+        ],
+        [
+          106.7181379,
+          10.7522541
+        ],
+        [
+          106.7181791,
+          10.7522769
+        ],
+        [
+          106.7182154,
+          10.7522977
+        ],
+        [
+          106.7184028,
+          10.752398
+        ],
+        [
+          106.7186718,
+          10.7525638
+        ],
+        [
+          106.71905,
+          10.7527875
+        ],
+        [
+          106.7193474,
+          10.7529814
+        ],
+        [
+          106.7195904,
+          10.75316
+        ],
+        [
+          106.7196341,
+          10.7532018
+        ],
+        [
+          106.7196599,
+          10.7532265
+        ],
+        [
+          106.7197189,
+          10.753291
+        ],
+        [
+          106.7197658,
+          10.7533503
+        ],
+        [
+          106.7203638,
+          10.7541008
+        ],
+        [
+          106.7204068,
+          10.7541556
+        ],
+        [
+          106.7204651,
+          10.7542575
+        ],
+        [
+          106.7206363,
+          10.7545566
+        ],
+        [
+          106.7206983,
+          10.7546657
+        ],
+        [
+          106.7207729,
+          10.7548051
+        ],
+        [
+          106.7208779,
+          10.7549852
+        ],
+        [
+          106.7209861,
+          10.7552454
+        ],
+        [
+          106.7210507,
+          10.7553865
+        ],
+        [
+          106.7211726,
+          10.7556517
+        ],
+        [
+          106.7212772,
+          10.7558794
+        ]
+      ]
+    },
+    "anchor_lon": 106.7195904,
+    "anchor_lat": 10.75316,
+    "zone_id": "ifs:10.72056:106.69611",
+    "rain_sensitive": null,
+    "tide_sensitive": true,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T18:42:00+07:00",
+    "active": true,
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "anchor_node": 366408843,
+      "cells": {
+        "h28v07:r4439:c3223": "ifs:10.72056:106.69611",
+        "h28v07:r4439:c3224": "ifs:10.72056:106.69611",
+        "h28v07:r4438:c3224": "ifs:10.72056:106.69611",
+        "h28v07:r4438:c3225": "ifs:10.72056:106.69611",
+        "h28v07:r4437:c3225": "ifs:10.72056:106.69611",
+        "h28v07:r4437:c3226": "ifs:10.72056:106.69611"
+      },
+      "ways": [
+        1218673270,
+        1294874724,
+        1267828446,
+        718322231,
+        1267582544,
+        395926804,
+        1267582546,
+        1267582545
+      ],
+      "osm": "2026-06-01T08:52:28Z",
+      "review": "CSGT + OSM + MODIS grid"
+    }
+  },
+  {
+    "site_id": "T3",
+    "revision": 1,
+    "street_name": "Nguyễn Thị Thập",
+    "display_name": "Nguyễn Thị Thập – Tân Mỹ",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7183624,
+        10.7381708
+      ]
+    },
+    "anchor_lon": 106.7183624,
+    "anchor_lat": 10.7381708,
+    "zone_id": "ifs:10.72056:106.69611",
+    "rain_sensitive": null,
+    "tide_sensitive": true,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T18:42:00+07:00",
+    "active": true,
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "anchor_node": 2304554792,
+      "cells": {
+        "h28v07:r4445:c3224": "ifs:10.72056:106.69611"
+      },
+      "ways": [],
+      "osm": "2026-06-01T08:52:28Z",
+      "review": "CSGT + OSM + MODIS grid"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-10",
+    "revision": 1,
+    "street_name": "Lê Quang Đạo",
+    "display_name": "Lê Quang Đạo · Trần Văn Mười",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.5913288,
+        10.8777391
+      ]
+    },
+    "anchor_lon": 106.5913288,
+    "anchor_lat": 10.8777391,
+    "zone_id": "ifs:10.86116:106.56638",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 5740180436,
+      "cells": [
+        "h28v07:r4378:c3163"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-16",
+    "revision": 1,
+    "street_name": "Trưng Nữ Vương",
+    "display_name": "Trưng Nữ Vương · Quang Trung – Đỗ Văn Dậy",
+    "from_name": "Quang Trung",
+    "to_name": "Đỗ Văn Dậy",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          106.5965152,
+          10.888373799999998
+        ],
+        [
+          106.5965303,
+          10.888674200000002
+        ],
+        [
+          106.59656310000001,
+          10.889126799999998
+        ],
+        [
+          106.59658920000001,
+          10.8895776
+        ],
+        [
+          106.5965866,
+          10.889759
+        ],
+        [
+          106.5965956,
+          10.890034
+        ],
+        [
+          106.5966167,
+          10.8906788
+        ],
+        [
+          106.5966178,
+          10.8909555
+        ],
+        [
+          106.5966308,
+          10.8911164
+        ],
+        [
+          106.5966489,
+          10.8912434
+        ],
+        [
+          106.596667,
+          10.8913644
+        ],
+        [
+          106.5967038,
+          10.8914734
+        ],
+        [
+          106.5967639,
+          10.8916273
+        ],
+        [
+          106.5968186,
+          10.8917581
+        ],
+        [
+          106.5969212,
+          10.8920034
+        ],
+        [
+          106.5971597,
+          10.892597799999999
+        ],
+        [
+          106.597279,
+          10.8928923
+        ],
+        [
+          106.5974062,
+          10.8931881
+        ],
+        [
+          106.5977553,
+          10.893962700000001
+        ],
+        [
+          106.5977748,
+          10.894006
+        ]
+      ]
+    },
+    "anchor_lon": 106.596667,
+    "anchor_lat": 10.8913644,
+    "zone_id": "ifs:10.86116:106.56638",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": null,
+      "cells": [
+        "h28v07:r4373:c3166",
+        "h28v07:r4372:c3166",
+        "h28v07:r4371:c3166",
+        "h28v07:r4370:c3166"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-27",
+    "revision": 1,
+    "street_name": "Võ Trường Toản",
+    "display_name": "Võ Trường Toản · song hành Võ Nguyên Giáp",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7481577,
+        10.8031937
+      ]
+    },
+    "anchor_lon": 106.7481577,
+    "anchor_lat": 10.8031937,
+    "zone_id": "ifs:10.86116:106.72567",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 7593976753,
+      "cells": [
+        "h28v07:r4414:c3239"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-30",
+    "revision": 1,
+    "street_name": "Mai Chí Thọ",
+    "display_name": "Mai Chí Thọ · Lương Định Của",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7515421,
+        10.7923671
+      ]
+    },
+    "anchor_lon": 106.7515421,
+    "anchor_lat": 10.7923671,
+    "zone_id": "ifs:10.86116:106.72567",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 745747049,
+      "cells": [
+        "h28v07:r4419:c3240"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-32",
+    "revision": 1,
+    "street_name": "Tô Ngọc Vân",
+    "display_name": "Tô Ngọc Vân · Phạm Văn Đồng",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.751291,
+        10.8535093
+      ]
+    },
+    "anchor_lon": 106.751291,
+    "anchor_lat": 10.8535093,
+    "zone_id": "ifs:10.86116:106.72567",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 9297896271,
+      "cells": [
+        "h28v07:r4390:c3240"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-33",
+    "revision": 1,
+    "street_name": "Tô Ngọc Vân",
+    "display_name": "Tô Ngọc Vân · Linh Đông",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7500166,
+        10.8567854
+      ]
+    },
+    "anchor_lon": 106.7500166,
+    "anchor_lat": 10.8567854,
+    "zone_id": "ifs:10.86116:106.72567",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 366383433,
+      "cells": [
+        "h28v07:r4388:c3240"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-35",
+    "revision": 1,
+    "street_name": "Phạm Văn Đồng",
+    "display_name": "Phạm Văn Đồng · Linh Đông",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7438175,
+        10.8414337
+      ]
+    },
+    "anchor_lon": 106.7438175,
+    "anchor_lat": 10.8414337,
+    "zone_id": "ifs:10.86116:106.72567",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 6669721265,
+      "cells": [
+        "h28v07:r4396:c3237"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-39",
+    "revision": 1,
+    "street_name": "Đỗ Xuân Hợp",
+    "display_name": "Đỗ Xuân Hợp · Tây Hòa",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7692227,
+        10.8244355
+      ]
+    },
+    "anchor_lon": 106.7692227,
+    "anchor_lat": 10.8244355,
+    "zone_id": "ifs:10.86116:106.80531",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 5740227944,
+      "cells": [
+        "h28v07:r4404:c3249"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-51",
+    "revision": 1,
+    "street_name": "Nguyễn Bình",
+    "display_name": "Nguyễn Bình · Lê Văn Lương",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7000797,
+        10.6810642
+      ]
+    },
+    "anchor_lon": 106.7000797,
+    "anchor_lat": 10.6810642,
+    "zone_id": "ifs:10.72056:106.69611",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 366387687,
+      "cells": [
+        "h28v07:r4473:c3216"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-rain-71",
+    "revision": 1,
+    "street_name": "Bình Trị Đông",
+    "display_name": "Bình Trị Đông · Chiến Lược",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.6100033,
+        10.7614068
+      ]
+    },
+    "anchor_lon": 106.6100033,
+    "anchor_lat": 10.7614068,
+    "zone_id": "ifs:10.79086:106.63130",
+    "active": true,
+    "rain_sensitive": true,
+    "tide_sensitive": null,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 366424466,
+      "cells": [
+        "h28v07:r4434:c3172"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-tide-06",
+    "revision": 1,
+    "street_name": "Nguyễn Thị Thập",
+    "display_name": "Nguyễn Thị Thập · Lê Văn Lương",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7035591,
+        10.7398574
+      ]
+    },
+    "anchor_lon": 106.7035591,
+    "anchor_lat": 10.7398574,
+    "zone_id": "ifs:10.72056:106.69611",
+    "active": true,
+    "rain_sensitive": null,
+    "tide_sensitive": true,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 2304882873,
+      "cells": [
+        "h28v07:r4444:c3217"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-tide-09",
+    "revision": 1,
+    "street_name": "Huỳnh Tấn Phát",
+    "display_name": "Huỳnh Tấn Phát · Phạm Hữu Lầu",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7375904,
+        10.7051983
+      ]
+    },
+    "anchor_lon": 106.7375904,
+    "anchor_lat": 10.7051983,
+    "zone_id": "ifs:10.72056:106.69611",
+    "active": true,
+    "rain_sensitive": null,
+    "tide_sensitive": true,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 6622948515,
+      "cells": [
+        "h28v07:r4461:c3234"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  },
+  {
+    "site_id": "CSGT-tide-37",
+    "revision": 1,
+    "street_name": "Liên Phường",
+    "display_name": "Liên Phường · Bưng Ông Thoàn",
+    "from_name": null,
+    "to_name": null,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7997531,
+        10.8047219
+      ]
+    },
+    "anchor_lon": 106.7997531,
+    "anchor_lat": 10.8047219,
+    "zone_id": "ifs:10.86116:106.80531",
+    "active": true,
+    "rain_sensitive": null,
+    "tide_sensitive": true,
+    "station_links": [],
+    "reviewed_at": "2026-12-13T23:03:00+07:00",
+    "evidence": {
+      "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+      "known_from": "2026-10-07",
+      "osm": "2026-06-01T08:52:28Z",
+      "anchor_node": 366473487,
+      "cells": [
+        "h28v07:r4413:c3263"
+      ],
+      "review": "CSGT + OSM + wards + V15"
+    }
+  }
+]

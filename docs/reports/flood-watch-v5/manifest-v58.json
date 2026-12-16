@@ -1,0 +1,335 @@
+{
+  "spatial": {
+    "fit": 20451,
+    "evaluation": 5230,
+    "variance": 0.5603258392802221,
+    "clusters": [
+      9386,
+      7218,
+      1114,
+      2733
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.43967416071977417,
+      "evaluation": 0.33567703492341594
+    },
+    "ae": {
+      "fit": 0.4466345617285067,
+      "evaluation": 0.3335752343674847
+    },
+    "dae": {
+      "fit": 0.4465455948697152,
+      "evaluation": 0.33156871361453333
+    }
+  },
+  "satellite": {
+    "fit": 20451,
+    "evaluation": 5230,
+    "variance": 0.7592521563298735,
+    "clusters": [
+      5570,
+      4405,
+      6254,
+      4222
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.24074784367012628,
+      "evaluation": 0.2386849841134208
+    },
+    "min_coverage": 1.0,
+    "pixels": 3167110,
+    "correlation": {
+      "relative_depression_m": 0.10546633280610858,
+      "distance_to_named_waterway_m": 0.13125497155602303,
+      "elevation_mean_m": 0.25593863557860663,
+      "elevation_min_m": 0.28569573452873837,
+      "slope_mean_deg": 0.10185396186569261,
+      "built_up_fraction": 0.7670381852388075,
+      "persistent_water_fraction": 0.062325001632527174,
+      "length_m": 0.2524321308951506,
+      "bridge_fraction": 0.18828844591647473,
+      "tunnel_fraction": 0.0447831923724015,
+      "crosses_bridge": 0.07443047318125126
+    }
+  },
+  "weather-10": {
+    "fit": 3360,
+    "evaluation": 3472,
+    "variance": 0.8889492555374399,
+    "clusters": [
+      539,
+      1411,
+      253,
+      1157
+    ],
+    "missing": {
+      "prior_ifs_72h_mm": 18,
+      "rain_percentile": 466
+    },
+    "pca": {
+      "fit": 0.09505960088327146,
+      "evaluation": 0.08284088366895492
+    },
+    "ae": {
+      "fit": 0.09599401433048957,
+      "evaluation": 0.08916008769788826
+    },
+    "dae": {
+      "fit": 0.0973319118552692,
+      "evaluation": 0.09075560005304678
+    }
+  },
+  "hydro-10": {
+    "fit": 3360,
+    "evaluation": 3472,
+    "variance": 0.8503976101363039,
+    "clusters": [
+      979,
+      1255,
+      214,
+      912
+    ],
+    "missing": {
+      "forecast_runoff_sum_mm": 3164,
+      "soil_mean": 1484,
+      "rain_on_wet_ground": 1484
+    },
+    "pca": {
+      "fit": 0.04471526748012312,
+      "evaluation": 0.02895830315157351
+    },
+    "ae": {
+      "fit": 0.034434645464484555,
+      "evaluation": 0.08921331320232717
+    },
+    "dae": {
+      "fit": 0.03730196935435478,
+      "evaluation": 0.0965770933275246
+    }
+  },
+  "rain-10": {
+    "fit": 3360,
+    "evaluation": 3472,
+    "variance": 0.7409113602340154,
+    "clusters": [
+      856,
+      826,
+      856,
+      822
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.2590886397659846,
+      "evaluation": 0.2608252085446557
+    },
+    "correlation": {
+      "forecast_rain_sum_mm": 0.4273139113794244,
+      "forecast_rain_max_hour_mm": 0.3936022130333833,
+      "forecast_wet_hours": 0.5448864800485107,
+      "prior_ifs_6h_mm": 0.5016508400259148,
+      "prior_ifs_12h_mm": 0.4514775615634072,
+      "prior_ifs_24h_mm": 0.17788715702143082,
+      "prior_ifs_72h_mm": 0.0389666065399703,
+      "rain_percentile": 0.535708465019474
+    }
+  },
+  "soil-10": {
+    "fit": 2880,
+    "evaluation": 2976,
+    "variance": 0.6481397285221056,
+    "clusters": [
+      718,
+      655,
+      730,
+      777
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.35186027147789406,
+      "evaluation": 0.4226074104102802
+    },
+    "correlation": {
+      "soil_mean": 0.13498407036011856
+    }
+  },
+  "station-10": {
+    "fit": 34,
+    "evaluation": 12,
+    "variance": 0.8412296861257754,
+    "clusters": [
+      4,
+      16,
+      4,
+      10
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.15877031387422452,
+      "evaluation": 0.7470101489906175
+    }
+  },
+  "weather-11": {
+    "fit": 6832,
+    "evaluation": 3360,
+    "variance": 0.9067827313834497,
+    "clusters": [
+      2229,
+      492,
+      978,
+      3133
+    ],
+    "missing": {
+      "prior_ifs_72h_mm": 18,
+      "rain_percentile": 466
+    },
+    "pca": {
+      "fit": 0.08414568637465557,
+      "evaluation": 0.050082009299062515
+    },
+    "ae": {
+      "fit": 0.08529058892528757,
+      "evaluation": 0.05135153036930176
+    },
+    "dae": {
+      "fit": 0.08730824603078231,
+      "evaluation": 0.05349934038600295
+    }
+  },
+  "hydro-11": {
+    "fit": 6832,
+    "evaluation": 3360,
+    "variance": 0.8515240425117706,
+    "clusters": [
+      323,
+      2416,
+      2079,
+      2014
+    ],
+    "missing": {
+      "forecast_runoff_sum_mm": 3164,
+      "soil_mean": 1484,
+      "rain_on_wet_ground": 1484
+    },
+    "pca": {
+      "fit": 0.04353061655011395,
+      "evaluation": 0.022679798775172476
+    },
+    "ae": {
+      "fit": 0.03978352785522023,
+      "evaluation": 0.02395773781491444
+    },
+    "dae": {
+      "fit": 0.0391896613888732,
+      "evaluation": 0.026899230760243226
+    }
+  },
+  "rain-11": {
+    "fit": 6832,
+    "evaluation": 3360,
+    "variance": 0.730284543995722,
+    "clusters": [
+      1623,
+      1783,
+      1725,
+      1701
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.26971545600427854,
+      "evaluation": 0.2825574367742194
+    },
+    "correlation": {
+      "forecast_rain_sum_mm": 0.4776235204626093,
+      "forecast_rain_max_hour_mm": 0.43729446614835354,
+      "forecast_wet_hours": 0.6244303165173786,
+      "prior_ifs_6h_mm": 0.40684106923553126,
+      "prior_ifs_12h_mm": 0.43469936040361384,
+      "prior_ifs_24h_mm": 0.3097119879629174,
+      "prior_ifs_72h_mm": 0.3112517621284528,
+      "rain_percentile": 0.6182894384188934
+    }
+  },
+  "soil-11": {
+    "fit": 5856,
+    "evaluation": 2880,
+    "variance": 0.6116930542609822,
+    "clusters": [
+      1535,
+      1671,
+      1143,
+      1507
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.3883069457390185,
+      "evaluation": 0.43065086088623167
+    },
+    "correlation": {
+      "soil_mean": 0.27832212920483695
+    }
+  },
+  "station-11": {
+    "fit": 46,
+    "evaluation": 44,
+    "variance": 0.7950189783615287,
+    "clusters": [
+      6,
+      14,
+      12,
+      14
+    ],
+    "missing": {},
+    "pca": {
+      "fit": 0.20498102163847134,
+      "evaluation": 0.38687239735012385
+    }
+  },
+  "local_replay": {
+    "rows": 51362,
+    "weather_only_zones": 14,
+    "source": "d20c07fa1aeb58c1beb44776a74e0dee7167cb0524ea945a93e223e0bc97c352"
+  },
+  "sha256": {
+    "alphaearth.parquet": "2ec8f702b2f034d6fd03262b1a15062cbf94aa6a338d276b30862f1cd897080e",
+    "chronos-rain.parquet": "d69cfb042715908a3f684b6bb57efc8cff52464cf699c9e073223ad08820654e",
+    "chronos-soil.parquet": "420c9fed479a6d3bf3dd0dcb856d3a28118792d9ccf5b926cae0069568726fae",
+    "chronos-tide-probe.parquet": "f23d90cfc7737556868c062d25035407fc1cf149358aa52882102e7e17b69ced",
+    "epochs.csv": "ebf90c6826c066316b13d1e0e943419966305d70c5a258610ead0bc6218c4285",
+    "hydro-10.npz": "4e572f24d4121aae8d0f40b9318fcec5abbaf0021bfc306d3791fb93fcca517a",
+    "hydro-10.parquet": "8cc238ebab81a554958a63645c68dd870f4910ee7a12a2c484ce461b8bc756d4",
+    "hydro-11.npz": "ddec79888f174332d9a7097f3ccfa9a6ca3075683026479bceb3cc04e0e7f5f3",
+    "hydro-11.parquet": "5e64cdc8386156a1a359927e814b525454421da05f8738d69e222ff0173d1e13",
+    "rain-10.npz": "72322b9b6022039a46c78e72ba88b3f725c2ca060eae0fe4a9d5f85589c5cb3c",
+    "rain-10.parquet": "98f38ae0cc8d43b796d58c30f11fd85b7216a363009ad7189101ff7d3e5d4073",
+    "rain-11.npz": "076f8b9d019a2d99c674c03bda44d5f6e35c32353de8d8d9f4331b6546e78e2a",
+    "rain-11.parquet": "9a854abd63a170fb9450a2fbd80d6fccdb11ce511274b7c5156a6d4675a2ed89",
+    "satellite.npz": "5ed9d0fbf127ae2e60694bd32228c75f20679e47efed371ecd4ebc115ebc3850",
+    "satellite.parquet": "3abcc923eb968f53af0c0411dada39323932506c1933eb198b4bf956dd48bb2b",
+    "soil-10.npz": "808eab9de8ee4fa6a794c186e9de6c2bb8faa1db8309f304a2a918962b8a7623",
+    "soil-10.parquet": "3c12f10c9183fb9e2428bfd48c234ec06941bb5c2e1edb6055f0439bb73b683d",
+    "soil-11.npz": "cc1d92ef7bcf45bd51c5d39bd464529afb5ef10f63fcf9420a528511c0a63307",
+    "soil-11.parquet": "1e2a76c0eaa3f21f3ab7e9644aca2a334c9831c82c6a5d28c3b19cbec405021f",
+    "spatial.npz": "bc1826a58525a0d3ece06c439e5bb599c2f7724876d7bf6b7e7b3e2ca54285f2",
+    "spatial.parquet": "a4874393385dc70597c74603d2ec2d542d3f359a5495f33f237133e1296a6dea",
+    "station-10.npz": "b5555178e7e4bd4fd2a12cf2254e7b15b6b36bd1283c18281d77883e24e6b0f8",
+    "station-10.parquet": "96bd6b0f16729e66a80e71a410d2970c3f3dcff400e1dbcfcd4f5d1010d95941",
+    "station-11.npz": "7c7dbff7c101bb25278c654c39f814a0f0f3b692f3493d92c1b1dfb4cb9f2982",
+    "station-11.parquet": "fe7fe67ad878b0611aa0604526f250aaad7f4300d5adc97a527ff5d8980899d5",
+    "weather-10.npz": "488771f03caea7b4664f869a839c66c23e37717afcd41d3bf77b3f611631976a",
+    "weather-10.parquet": "65f84cdba24c18c97671a99011ba11a6d9925f1a0cc9768804a6671a8289cc39",
+    "weather-11.npz": "e566aab44be35526e66fda0f87eb661b492f2ae242b0cf24b99e8a931e88f675",
+    "weather-11.parquet": "5a4cd3f2d36859072942848d0505cf7708a9a46384307cdee77168bb84d47b6f"
+  },
+  "sources": {
+    "aef_index.parquet": "f738e7d274ad582e56e20a3a8b444c6f2a3ece5781f8f9855bb7ca3d9ed2942f",
+    "config.json": "b107d9011b8cf4557d2cae9d2ab5be07af8ff102d2d4ff19b452f44c3af76552",
+    "generation_config.json": "e255d602baf228364ebfd4e787b9fa8a0f41d0ade452f76bdfd5cd57f7f9b8e4",
+    "model.safetensors": "eed458758bd8165d80f496a90bcd2cfed9f1bf7d7b08677acd64e0f7d72bdcf2",
+    "xfskt5qcwietigao2-0000000000-0000008192.partial.json": "090e307b6277ef9060f7029d1f099f100fa4ed2cace8504e562a9cd41794e725",
+    "xfskt5qcwietigao2-0000008192-0000008192.partial.json": "ef46321577adfbecb64315a8a3dfab87fe1c48c3a750e125e942eddd5b846464",
+    "xiuf3suwnj23lp5uy-0000000000-0000000000.partial.json": "52ea2785707fb6e0a4185749a7e9da1f5164472f11cc710531f4a37353755054",
+    "xiuf3suwnj23lp5uy-0000008192-0000000000.partial.json": "7493280aaadfda3827703bdea99f09faab25d420d0a7a702edd46b690efe370f"
+  }
+}

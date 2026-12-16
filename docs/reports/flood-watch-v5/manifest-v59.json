@@ -1,0 +1,34 @@
+{
+  "scope": "offline_ranking_only",
+  "probability": null,
+  "class_prior": null,
+  "reference": 0.001,
+  "scenarios": [
+    0.0001,
+    0.0005,
+    0.001,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "inputs": {
+    "v588/manifest.json": "b390a4c559f82fcf713c70fd0a00ee7cfcb027c3fba1306c3fddfbbc89289e3e",
+    "v58/manifest.json": "93b21d309de464ad66401ac116f446f4e36af0e09e9096710bc25a6ad21a027e",
+    "v55/manifest.json": "58dd44e17c31a38b228b07f03bf1d504da0a633a7d686789bb2e400a600f3388"
+  },
+  "torch": "2.9.1+cpu",
+  "runs": 282,
+  "code": "92911ae2f96ea1f3491e7068bd80c4b26450b53ea412767a5d8ba98b8ad7cf0e",
+  "sha256": {
+    "weights.npz": "619400ace582252c50dd37e68443323d915a6787a707f0cb873828cceac79cac",
+    "cases.csv": "a1be57932445ae1be6f4b154d5d308aa1a3d1bc6a20a9705975299e397dc17d8",
+    "epochs.csv": "591fc0ae0d9f80b94e2425f9a94282bb2dbd1cd5d01ea9bc27de69d5a40bc1a1",
+    "summary.csv": "efe4f6b128386bff5a6fa7d0898908d8ed28a7ed2e27f10b6f5f962088ab9009",
+    "temporal.csv": "5affd8c7a9dda49e0f4adc4a4e4251ea6f88dbccc5e121baa01fdd6029edd6a6"
+  }
+}

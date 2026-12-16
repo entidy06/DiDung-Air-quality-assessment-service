@@ -1,0 +1,683 @@
+{
+  "model_sha256": "f48c74cf4a647d00e1e17f5a727b75ae602d28fe4f7c301ff128ae58a6b24946",
+  "gradient_error": 3.5098368655894774e-10,
+  "train": [
+    "PUB-0908-NDT",
+    "PRESS-0908-NDT-EVENING",
+    "WEB-0909-NDT",
+    "SLOT-HCM-20250911-01-h28v07:r4433:c3170-20250911-6",
+    "PUB-0918-NDT-A",
+    "PUB-0918-NDT-B"
+  ],
+  "extra": [
+    {
+      "evidence": "NEWS-1008-NTB-H68",
+      "source": "https://vtcnews.vn/trung-tam-tp-hcm-hiem-hoi-ngap-nuoc-sau-tran-mua-lon-ar970074.html",
+      "note": "Ảnh thấy nước phủ mặt đường ngay trước hai biển hiệu ghi số 66 và 70. Miệng hẻm 68 tại dãy mặt tiền này khớp OSM way 807138067. Khung suy từ chuỗi ảnh chiều tối, tên tệp ảnh có mốc 18:45 và giờ đăng 19:18; ảnh gốc không có giờ chụp EXIF.",
+      "event": "HCM-20251008-RAIN-TIDE",
+      "day": "2025-10-08",
+      "slot": 6,
+      "road": "nguyễn thái bình",
+      "start": "2025-10-08 18:00:00+07:00",
+      "end": "2025-10-08 19:18:00+07:00",
+      "zone": "ifs:10.72056:106.69611",
+      "segment": "6a9b82feb0ea3ed98355",
+      "status": "train"
+    },
+    {
+      "evidence": "NEWS-1008-QH-HEM47",
+      "source": "https://tuoitre.vn/saigontimes/mua-to-gio-tan-tam-nguoi-dan-tphcm-chat-vat-voi-nhung-tuyen-duong-ngap-sau-1061144563.htm",
+      "note": "Ảnh cho thấy mặt đường dưới biển Quốc Hương và Hẻm 47 ngập. Đối chiếu điểm chung của hai OSM way 32580686 và 362010610. Khung dựa trên ảnh trời tối và giờ đăng, thiếu EXIF giờ chụp.",
+      "event": "HCM-20251008-RAIN-TIDE",
+      "day": "2025-10-08",
+      "slot": 6,
+      "road": "quốc hương",
+      "start": "2025-10-08 18:00:00+07:00",
+      "end": "2025-10-08 20:01:00+07:00",
+      "zone": "ifs:10.86116:106.72567",
+      "segment": "f622eb215cbcd297cbde",
+      "status": "train"
+    },
+    {
+      "evidence": "NEWS-1021-TXS-TT1",
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tran-xuan-soan-o-tphcm-lai-bien-thanh-song-185251021174635874.htm",
+      "note": "Ảnh 6 cho thấy nước phủ mặt đường dưới cầu. EXIF DateTimeOriginal ghi 21/10/2025 16:54:33, phù hợp diễn biến 15:30–17:30 trong bài. Chọn điểm dưới cầu; bài ước khoảng 400 m nhưng thiếu hai đầu đoạn ngập.",
+      "event": "HCM-20251024-25-TIDE",
+      "day": "2025-10-21",
+      "slot": 5,
+      "road": "trần xuân soạn",
+      "start": "2025-10-21 16:54:00+07:00",
+      "end": "2025-10-21 16:55:00+07:00",
+      "zone": "ifs:10.72056:106.69611",
+      "segment": "90955fc6191a183ee816",
+      "status": "train"
+    },
+    {
+      "evidence": "HOT-1022-TXS",
+      "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+      "note": "Ảnh xác định dưới chân cầu Tân Thuận. Đoạn ngập được mô tả khoảng 400 m, nguồn chưa nêu hai đầu. Chỉ chọn điểm dưới cầu.",
+      "event": "HCM-20251024-25-TIDE",
+      "day": "2025-10-22",
+      "slot": 5,
+      "road": "trần xuân soạn",
+      "start": "2025-10-22 16:45:00+07:00",
+      "end": "2025-10-22 17:15:00+07:00",
+      "zone": "ifs:10.72056:106.69611",
+      "segment": "90955fc6191a183ee816",
+      "status": "train"
+    }
+  ],
+  "holdout": [
+    "WEB-1101-LVL",
+    "WEB-1104-LELAI",
+    "IRD24-1106-PHL-295-HTP",
+    "IRD44-1106-D1-ERA",
+    "SLOT-HCM-20251108-01-h28v07:r4399:c3216-20251108-5"
+  ],
+  "results": {
+    "rain": {
+      "event_fraction": 0.5285089996538594,
+      "top10": 0.13475975112192248,
+      "cases": [
+        {
+          "rank": 11998,
+          "tied": 5445,
+          "top10": 0.0
+        },
+        {
+          "rank": 2138,
+          "tied": 23381,
+          "top10": 0.01843804798768232
+        },
+        {
+          "rank": 8417,
+          "tied": 15166,
+          "top10": 0.0
+        },
+        {
+          "rank": 8417,
+          "tied": 15166,
+          "top10": 0.0
+        },
+        {
+          "rank": 1979,
+          "tied": 5073,
+          "top10": 0.11632170313424017
+        }
+      ],
+      "improved": false
+    },
+    "original_linear": {
+      "event_fraction": 0.45070526133610245,
+      "top10": 0.0,
+      "cases": [
+        {
+          "rank": 6138,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 16518,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 14714,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 17576,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 3918,
+          "tied": 1,
+          "top10": 0.0
+        }
+      ],
+      "improved": false
+    },
+    "original_drop0": {
+      "event_fraction": 0.3708506403599861,
+      "top10": 1.0,
+      "cases": [
+        {
+          "rank": 3356,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 14456,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 12404,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 18954,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 926,
+          "tied": 1,
+          "top10": 1.0
+        }
+      ],
+      "seeds": [
+        {
+          "event_fraction": 0.3638888888888889,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3082,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14352,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 12400,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 18605,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 804,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.3970621322256836,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3961,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14694,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 15057,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 19443,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1313,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.3624177916233991,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3075,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14775,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 10998,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 18327,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 896,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        }
+      ],
+      "improved": true
+    },
+    "original_drop20": {
+      "event_fraction": 0.4125043267566632,
+      "top10": 1.0,
+      "cases": [
+        {
+          "rank": 3880,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 16752,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 13685,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 18075,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 1691,
+          "tied": 1,
+          "top10": 1.0
+        }
+      ],
+      "seeds": [
+        {
+          "event_fraction": 0.39040758047767393,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3594,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16137,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 12423,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 17159,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1465,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.43711059190031154,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 4670,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 17313,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14788,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 17874,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 2423,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.41557199723087573,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3919,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16631,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 13926,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 18893,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1587,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        }
+      ],
+      "improved": true
+    },
+    "extended_linear": {
+      "event_fraction": 0.4461015922464521,
+      "top10": 0.0,
+      "cases": [
+        {
+          "rank": 6302,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 16147,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 14617,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 17571,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 3577,
+          "tied": 1,
+          "top10": 0.0
+        }
+      ],
+      "improved": false
+    },
+    "extended_drop0": {
+      "event_fraction": 0.39489875389408097,
+      "top10": 1.0,
+      "cases": [
+        {
+          "rank": 3470,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 16166,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 12544,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 18509,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 1317,
+          "tied": 1,
+          "top10": 1.0
+        }
+      ],
+      "seeds": [
+        {
+          "event_fraction": 0.39060661128418134,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3463,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16500,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 12648,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16496,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1253,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.40253115264797507,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3689,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 15779,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14017,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 19250,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1371,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.391060920733818,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 3292,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16212,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 12007,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 18552,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1320,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        }
+      ],
+      "improved": true
+    },
+    "extended_drop20": {
+      "event_fraction": 0.4290109034267913,
+      "top10": 1.0,
+      "cases": [
+        {
+          "rank": 4827,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 16601,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 14690,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 17977,
+          "tied": 1,
+          "top10": 0.0
+        },
+        {
+          "rank": 2211,
+          "tied": 1,
+          "top10": 1.0
+        }
+      ],
+      "seeds": [
+        {
+          "event_fraction": 0.41790411907234337,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 4677,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16432,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14067,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 17298,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 1903,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.43851246105919,
+          "top10": 0.0,
+          "cases": [
+            {
+              "rank": 5608,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 16254,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 14894,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 17932,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 2946,
+              "tied": 1,
+              "top10": 0.0
+            }
+          ]
+        },
+        {
+          "event_fraction": 0.43498615437867777,
+          "top10": 1.0,
+          "cases": [
+            {
+              "rank": 4464,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 17159,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 15185,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 18437,
+              "tied": 1,
+              "top10": 0.0
+            },
+            {
+              "rank": 2052,
+              "tied": 1,
+              "top10": 1.0
+            }
+          ]
+        }
+      ],
+      "improved": true
+    }
+  }
+}

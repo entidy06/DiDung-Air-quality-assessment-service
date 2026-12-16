@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "effective": "raw",
+  "validation_choice": "raw",
+  "fallback_reasons": [
+    "không phương pháp nào đạt điều kiện validation"
+  ],
+  "decision": "12:00 Asia/Ho_Chi_Minh on D-1",
+  "refit_cutoff": "2025-10-31T12:00:00+07:00",
+  "target": "daily maximum at station on D",
+  "height_unit": "m",
+  "features": [
+    "forecast_peak_m",
+    "station_code",
+    "forecast_peak_gap_m"
+  ],
+  "station_codes": {
+    "phu_an": 0,
+    "nha_be": 1
+  },
+  "model": {
+    "strategy": "raw",
+    "correction_m": 0.0
+  },
+  "research_models": {
+    "median": {
+      "strategy": "median",
+      "station_offsets_m": {
+        "phu_an": -0.010000000000000009,
+        "nha_be": 0.0
+      }
+    },
+    "ols": {
+      "strategy": "ols",
+      "alpha": null,
+      "intercept_m": 0.004040404040404034,
+      "coefficients_m": [
+        -0.01165691447237536,
+        0.0005892498341855449,
+        -0.0119644948682791
+      ],
+      "mean": [
+        1.3669696969696972,
+        0.5050505050505051,
+        0.15888888888888889
+      ],
+      "scale": [
+        0.19464785372696572,
+        0.4999744917480639,
+        0.15162346296997659
+      ],
+      "constant_feature_warning": [],
+      "rank": 3
+    },
+    "ridge": {
+      "strategy": "ridge",
+      "alpha": 100.0,
+      "intercept_m": 0.004040404040404034,
+      "coefficients_m": [
+        -0.005489688941849839,
+        0.00018061066312351448,
+        -0.005650904178608402
+      ],
+      "mean": [
+        1.3669696969696972,
+        0.5050505050505051,
+        0.15888888888888889
+      ],
+      "scale": [
+        0.19464785372696572,
+        0.4999744917480639,
+        0.15162346296997659
+      ],
+      "constant_feature_warning": []
+    }
+  },
+  "refit_n": 99,
+  "selection_sha256": "36c034532f8b2db3b38df9211e2b21bb4bbeee7ee5e8771d8900a624703c4bbf",
+  "manifest_sha256": "4a6a16e11d558508d692f88a4c204ab08d23dad96ee92d7189b4774131b146a7"
+}

@@ -1,0 +1,404 @@
+{
+  "status": "blocked_missing_labels",
+  "inputs": {
+    "flood_evidence_v56.py": "3e1c0ebd8323582ab8f19cc1d4826dcc8516ca1414b7b323dfbf9d771d58589d",
+    "evidence_index.parquet": "2de4335114177e58406719e0f5be931f9143d737e6ca6d15d497ba88192ce6b8",
+    "manifest.json": "58dd44e17c31a38b228b07f03bf1d504da0a633a7d686789bb2e400a600f3388"
+  },
+  "archive": {
+    "DAY-HCM-20250902-01-h28v07:r4427:c3215-20250902.html": {
+      "url": "https://www.qdnd.vn/tet-doc-lap-tren-khap-moi-mien-to-quoc/tet-doc-lap-thanh-binh-tai-thanh-pho-ho-chi-minh-844390",
+      "sha256": "4cdebebb6bfa4b7cf8b775379db524b3c4f039f5d9ad8c13bdc447e0b88df08c"
+    },
+    "DAY-HCM-20251031-01-h28v07:r4431:c3212-20251031.html": {
+      "url": "https://znews.vn/ma-quy-sieu-nhan-quay-xuyen-dem-halloween-tren-pho-tay-bui-vien-post1598657.html",
+      "sha256": "21207a8827586243b0bcc8a2444f77c3a15a0ebc17234f5f0d832b708c43f47c"
+    },
+    "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html": {
+      "url": "https://thanhnien.vn/trieu-cuong-dat-dinh-o-tphcm-mot-so-tuyen-duong-o-khu-nam-lai-ngap-185251119185320274.htm",
+      "sha256": "96968849756c2c5a89ca6ccd57508d11c004b16dcb346240b36c7d53fd2311c2"
+    },
+    "DRY-1125-TXS.html": {
+      "url": "https://dantri.com.vn/thoi-su/nhieu-tuyen-duong-khu-nam-tphcm-het-ngap-trong-ngay-dong-cong-ngan-trieu-20261125213156303.htm",
+      "sha256": "a935f90ee6863864f87d63a068e4ce099fbac4475eb3ddce41d88c4e4eeca28d"
+    },
+    "DRY-1127-TXS.html": {
+      "url": "https://tuoitre.vn/mua-lon-bat-ngo-o-tphcm-nhieu-duong-ngap-duong-tran-xuan-soan-khong-bi-anh-huong-100261127203725456.htm",
+      "sha256": "ab98379949b03a44b4e260496df26b4b82fb172c6cfec34bbe579792b04363d6"
+    },
+    "DRY-1128-TXS.html": {
+      "url": "https://tuoitre.vn/mua-to-dung-thoi-diem-trieu-cuong-cao-o-tphcm-du-an-ngan-trieu-lien-phat-huy-tac-dung-100261128170153756.htm",
+      "sha256": "8fa6af95959bd90b6e72d1ebcd901941072e83fe565d837e79f32096e4aeacc9"
+    },
+    "HOT-0910-TXS.html": {
+      "url": "https://thanhnien.vn/trieu-cuong-nuot-duong-tran-xuan-soan-nguoi-dan-tphcm-bi-bom-gio-tan-tam-185250910230044306.htm",
+      "sha256": "aa88ebd751991da73c06ac55eef6613bbea063658488254c4191263bf37cffb9"
+    },
+    "HOT-1022-HTP.html": {
+      "url": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+      "sha256": "edd932e9b42afa1c1bdb6f017abdbe23f36334f324efb7e7339b4cad574e11d1"
+    },
+    "HOT-1106-HTP.html": {
+      "url": "https://baotintuc.vn/tp-ho-chi-minh-am-long-hinh-anh-csgt-ho-tro-nguoi-dan-qua-diem-ngap-post791987.html",
+      "sha256": "c17f69e8a7f14ba4fa4167718e16d6f48b839946a7c4f6664e6a735954a56f84"
+    },
+    "HOT-1106-PHL.html": {
+      "url": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+      "sha256": "87d2fc11604256c280bd260a75eb5f27c69806b33bf61fb132070bc2e3a17afe"
+    },
+    "IRD44-1106-D1-ERA.html": {
+      "url": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+      "sha256": "3a4ce2924cb62992617457c4d84745522d4f1d696069d0ce58be00e882e83666"
+    },
+    "IRD5-1024-BQ-140.html": {
+      "url": "https://znews.vn/trieu-cuong-dat-dinh-nguoi-dan-tphcm-phai-nhet-gach-vao-bon-cau-post1596681.html",
+      "sha256": "e8a818941a36b589c6c62ce08420d4d4c28dbfff509ead4d4179bf9af3d8884e"
+    },
+    "MAP-1003-NVQ-548.html": {
+      "url": "https://vietnamnet.vn/chi-sau-con-mua-duong-tphcm-lai-thanh-song-nguoi-va-xe-dua-nhau-boi-tren-pho-2448855.html",
+      "sha256": "045735c3df18816f866e9dbca0de0e3df1900cca9297582d3d9f68e151843daa"
+    },
+    "NEWS-0918-CL-THD.html": {
+      "url": "https://thanhnien.vn/nguoi-dan-tphcm-chay-lu-trong-pho-sau-mua-lon-185250918210856459.htm",
+      "sha256": "1b11fd19e6e418b83f1e70082cfe6e53ccb2df546967744182a67dcc23c15d83"
+    },
+    "NEWS-1008-LVL-FM105A.html": {
+      "url": "https://tuoitre.vn/saigontimes/mua-to-gio-tan-tam-nguoi-dan-tphcm-chat-vat-voi-nhung-tuyen-duong-ngap-sau-1061144563.htm",
+      "sha256": "3387788dc3b58c64aa5a752299864cf25162ffbe172a258cc39f2153db73a53a"
+    },
+    "NEWS-1008-NTB-H68.html": {
+      "url": "https://vtcnews.vn/trung-tam-tp-hcm-hiem-hoi-ngap-nuoc-sau-tran-mua-lon-ar970074.html",
+      "sha256": "4bc872116b76f72a7c8c39c21d95c105a2f4264cedff672712f17859f0e3a400"
+    },
+    "NEWS-1008-QH-GATE3-DT.html": {
+      "url": "https://dantri.com.vn/thoi-su/nguoi-dan-nga-nhao-tren-duong-ngap-o-khu-nha-giau-thao-dien-20251008182212571.htm",
+      "sha256": "1711ca001325ddb83fe82fd90168441f832600d5e6c5e2a6bc8fabfe2b1facd7"
+    },
+    "NEWS-1012-TNV-HEM218.html": {
+      "url": "https://tuoitre.vn/plo/mua-lon-nguoi-dan-tphcm-vat-va-vuot-duong-ngap-109875181.htm",
+      "sha256": "3d7d1c676d66ff3b82d5a20f626ab0c58df33bfbd3ca8140542381b6eff7dffd"
+    },
+    "NEWS-1021-TXS-TT1.html": {
+      "url": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tran-xuan-soan-o-tphcm-lai-bien-thanh-song-185251021174635874.htm",
+      "sha256": "b3071c4b41239081417d131ec9b007f7fe08bfd8c6f25c551f73dedb9ff9ccd7"
+    },
+    "NEWS-1022-RC-DAT-TQN.html": {
+      "url": "https://tuoitre.vn/plo/trieu-cuong-dang-cao-nguoi-dan-bi-bom-loi-ve-nha-trong-dem-109876998.htm",
+      "sha256": "4416ebaf737eb931e4abbe82865098c4e7cb6c646dde829f085c69ae55a840b2"
+    },
+    "NEWS-1023-PD-PHA.html": {
+      "url": "https://vtv.vn/ngap-sau-ngay-canh-cong-trinh-chong-ngap-o-tp-ho-chi-minh-100251024135655067.htm",
+      "sha256": "833f479d180c50598bb91a388904a31f991a5ca2b55f755f2522f812a83c0a0f"
+    },
+    "NEWS-1028-NTS-BV175.html": {
+      "url": "https://tuoitre.vn/mua-to-giua-trua-nhieu-noi-tai-tp-hcm-ngap-tu-chieu-nay-den-chieu-mai-co-noi-mua-140mm-20251028143108985.htm",
+      "sha256": "439ff0d461984de74105ca8d3a919b5ea05e9e27b94827de8bba95f08bccdea8"
+    },
+    "NEWS-1104-BV-DQD.html": {
+      "url": "https://lifestyle.zingnews.vn/pho-tay-bui-vien-ngap-sau-mua-lon-o-tphcm-post1599949.html",
+      "sha256": "0c3eed6ee1f08fb89697d4702215a1c96c2ecf2174a365b8a13a064a321d74b4"
+    },
+    "NEWS-1105-BV-DQD-S0.html": {
+      "url": "https://vtv.vn/tp-ho-chi-minh-mua-lon-bien-pho-tay-bui-vien-thanh-bien-nuoc-nhieu-du-khach-loi-mua-giua-dem-100251105034711429.htm",
+      "sha256": "89eabed1995750ccad9e610b973898a469a04d550ab456e20ad0fd13666725fa"
+    },
+    "NEWS-1105-HTP-PT-CAND.html": {
+      "url": "https://cand.vn/xa-hoi/mua-lon-va-trieu-cuong-nhan-chim-nhieu-tuyen-duong-tai-tp-ho-chi-minh-i787113/",
+      "sha256": "65246de03a0a48ab30e7c30c287cbbca80aefbfbc93f6e0d74c11f14893ab567"
+    },
+    "NEWS-1105-TXS-TT1.html": {
+      "url": "https://lifestyle.zingnews.vn/trieu-cuong-dang-cao-tai-tphcm-gio-tan-tam-xe-chet-may-la-liet-post1600127.html",
+      "sha256": "ac7d8af2974a8d9c41b6e0e7dd4e7d1d430d40a5aa063f5a4121673b982118bb"
+    },
+    "NEWS-1105-VVK-CV.html": {
+      "url": "https://tienphong.vn/trieu-cuong-dang-cao-khu-vuc-cho-lon-o-tphcm-hoa-song-post1793751.html",
+      "sha256": "257531b5b28eab8a176e6751d6df81e9a1bea195bc6c8a0a70ffd5498596ffb0"
+    },
+    "NEWS-1106-NVL-SCV.html": {
+      "url": "https://vtcnews.vn/trieu-cuong-dat-dinh-khu-nha-giau-tp-hcm-bi-bom-trong-nuoc-ar985680.html",
+      "sha256": "bfaedab224ac9eee3cff559bbc317a88d429f5e79366d8d7aa0d5817614c14fb"
+    },
+    "NEWS-1112-GA-DHQG.html": {
+      "url": "https://htv.vn/sang-12-11-mua-lon-khien-nhieu-tuyen-duong-tp-ho-chi-minh-ngap-cuc-bo-giao-thong-un-u-222251112091035014.htm",
+      "sha256": "d017a443bc86b1ae04db0661bd7083ee95f17567c27ffcf53456f69c775e24b2"
+    },
+    "NEWS-1112-HHL-VVK.html": {
+      "url": "https://thanhnien.vn/phuong-lun-nhanh-nhat-tphcm-nuoc-ngap-lenh-lang-nhieu-duong-sau-con-mua-sang-nay-185251112091516552.htm",
+      "sha256": "82e9c0916efa0c8507f5c5da7bc233f225b5de431400f75d3f385988b8cae418"
+    },
+    "NEWS-1121-HTP-PT-TN.html": {
+      "url": "https://thanhnien.vn/trieu-cuong-nhan-chim-nhieu-tuyen-duong-o-tphcm-nguoi-dan-vat-va-loi-nuoc-ve-nha-185251121141548451.htm",
+      "sha256": "a1978d77ed7940655c8051008beedc316bc0c669f8cd91eb9c7efd8383d7bb0e"
+    },
+    "P500-LEAD-0910-TT2.html": {
+      "url": "https://tuoitre.vn/trieu-cuong-dat-dinh-nguoi-dan-tp-hcm-lai-bi-bom-gio-tan-tam-20250910182800657.htm",
+      "sha256": "0ca00a2bd3fc7f1bbcc7426d11f6ce81369e66fcb7628efd063f8d306ddc0170"
+    },
+    "P500-PRESS-1108-3T2-163.html": {
+      "url": "https://tienphong.vn/mua-nhu-trut-cung-trieu-cuong-nguoi-dan-tphcm-lai-chat-vat-di-chuyen-giua-bien-nuoc-post1794584.tpo",
+      "sha256": "c0ae34ae473be64aa1a5e2397d83fc554fe1c200323765c267776a51e87f4309"
+    },
+    "P500V2-1108-THD96.html": {
+      "url": "https://tuoitre.vn/nld/bi-bom-tren-nhieu-tuyen-duong-trung-tam-tp-hcm-toi-cuoi-tuan-xe-chet-may-nuoc-tran-vao-quan-196251108192442568.htm",
+      "sha256": "02c6f0b2151dae0121baf65ec2b41ab10b4c4a16f98d6a38a1c680c6e82e1c6b"
+    },
+    "PHOTO-0910-QL50-GPS.html": {
+      "url": "https://thanhnien.vn/tphcm-co-mua-lon-trong-dem-nguoi-dan-chat-vat-vuot-song-tren-quoc-lo-50-185250910221109327.htm",
+      "sha256": "b70baf9df18adc1e76dbe862cf2285b8615af527578845c2739ca25dfc9debda"
+    },
+    "PHOTO-1024-PTH-2792.html": {
+      "url": "https://vtv.vn/tp-ho-chi-minh-trieu-cuong-lon-nhat-trong-vong-6-nam-qua-100251025083739757.htm",
+      "sha256": "9eeea7008c48cbc208e1cbbe5b939ed53b9a356b4848d5592b95c1db96672d85"
+    },
+    "PHOTO-1106-PHL-15B-EVENING.html": {
+      "url": "https://thanhnien.vn/hon-4-gio-song-cung-trieu-cuong-vuot-lich-su-tren-duong-pham-huu-lau-tphcm-185251106215624532.htm",
+      "sha256": "40c60fb2c339734bbc69342c7a3905284542a736ac9384e9efffa5e2b5972b89"
+    },
+    "PHOTO-1107-BQ-376.html": {
+      "url": "https://thanhnien.vn/trieu-cuong-ngay-711-o-tphcm-ban-dao-thanh-da-bot-am-anh-canh-ngap-nuoc-185251107200838958.htm",
+      "sha256": "f2b9a10ea751c77cfc14a39c725ba37ddffafe601cf98f5db4dc6b80d8c2a432"
+    },
+    "PRESS-0908-NDT-EVENING.html": {
+      "url": "https://tienphong.vn/duong-bien-thanh-song-sau-mua-lon-keo-dai-tai-tphcm-post1776491.tpo",
+      "sha256": "41a069d308b0a8567ca7ba17537c121ec4f588faa8cb0372c7ec332510e0e9ce"
+    },
+    "PRESS-1108-DT158.html": {
+      "url": "https://cand.vn/xa-hoi/tp-ho-chi-minh-mot-thanh-nien-nghi-bi-dien-giat-tu-vong-khi-di-qua-duong-ngap-nuoc--i787500/",
+      "sha256": "d83ad7bff02ba27c6527e03f10706b29acd7bb35b2900a7ae457de4cd946fd87"
+    },
+    "PRESS-1108-THD-NB.html": {
+      "url": "https://dantri.com.vn/thoi-su/duong-trung-tam-tphcm-ngap-sau-mua-lon-nguoi-dan-bi-bom-dat-xe-20251108193318781.htm",
+      "sha256": "61ff0775ad75fec5b7a1f11d019f8d7dd2613e9fafe8cc75c9dc900f7ec58d8c"
+    },
+    "PUB-0911-NVK.html": {
+      "url": "https://thanhnien.vn/mua-lon-chieu-toi-nay-duong-o-tphcm-ngap-nuoc-hon-2-tieng-sau-con-mua-185250911195423262.htm",
+      "sha256": "0153486ad71871949aa487ea0759a48d3c4f6589acc80d14532ab2ac63653793"
+    },
+    "PUB-0918-NDT-A.html": {
+      "url": "https://thanhnien.vn/ngap-nang-sau-mua-lon-o-tphcm-hang-dai-nguoi-ket-tren-duong-hon-1-tieng-18525091820335649.htm",
+      "sha256": "75b87b0ca502306a311bc9d490b12be569afc6e5ea0b9fafbd84984704aee258"
+    },
+    "PUB-0918-VL.html": {
+      "url": "https://znews.vn/nut-giao-vung-ven-tphcm-ngap-nang-sau-mua-lon-post1586234.html",
+      "sha256": "00010a3975b3c1b3f2ab453a70cc8cfcc121049e5ce9677342bc6fc0fa6781d9"
+    },
+    "PUB-1028-NVK.html": {
+      "url": "https://tienphong.vn/can-canh-diem-den-ngap-ung-cu-mua-la-hoa-song-o-tphcm-post1791255.tpo",
+      "sha256": "637744f1998d2281a4f2dfd73a9a5b1c30b237e4f50de86487deea53e4540955"
+    },
+    "SLOT-HCM-20250911-01-h28v07:r4433:c3170-20250911-6.html": {
+      "url": "https://tuoitre.vn/tp-hcm-mua-hon-160mm-ngay-gio-tan-tam-cay-xanh-nga-do-20250911185632734.htm",
+      "sha256": "dceb212045ffb5533e4955df16af24db3a4f913ee143b607b06ab73782b1640e"
+    },
+    "SLOT-HCM-20251023-01-h28v07:r4445:c3226-20251023-6.html": {
+      "url": "https://www.sggp.org.vn/nguoi-dan-tphcm-vat-lon-voi-trieu-cuong-cao-post819730.html",
+      "sha256": "b5057075322b91803489176823a59d8b03507b8bf1beeef419d3c054e73c0a2a"
+    },
+    "SLOT-HCM-20251024-01-h28v07:r4404:c3231-20251024-1.html": {
+      "url": "https://znews.vn/trieu-cuong-len-cao-sang-som-nguoi-dan-tphcm-loi-nuoc-di-lam-post1596491.html",
+      "sha256": "dc3e177bb07711ba6ede131ee11af6349f6087b185d23fa80ebf454d6d6049f4"
+    },
+    "SLOT-HCM-20251105-01-h28v07:r4445:c3226-20251105-5.html": {
+      "url": "https://tuoitre.vn/ngap-cuc-bo-nhieu-tuyen-duong-tp-hcm-do-trieu-cuong-dat-dinh-20251105175648916.htm",
+      "sha256": "5cff8c84fae3848bb589f8b3e011260b782e48641f72b188b74a528dedf409d5"
+    },
+    "SLOT-HCM-20251108-01-h28v07:r4399:c3216-20251108-5.html": {
+      "url": "https://tuoitre.vn/ngap-nang-trung-tam-tp-hcm-sau-mua-nguoi-di-duong-giat-dien-nghi-tu-moi-noi-ho-nha-dan-20251108180413471.htm",
+      "sha256": "46f814b9682676378fc53eb522f2c2a8d6253ce07bfd4dcce6704a5b7b51ef5e"
+    },
+    "SLOT-HCM-20251108-01-h28v07:r4432:c3213-20251108-6.html": {
+      "url": "https://dantri.com.vn/thoi-su/thanh-nien-nghi-bi-dien-giat-khi-di-qua-duong-ngap-nuoc-o-tphcm-20251108213803716.htm",
+      "sha256": "c121a0cfdaf18ecdb3411be3376ab785790c586ab60907ecec2d23cf487ba9c8"
+    },
+    "TT-1007-TXS.html": {
+      "url": "https://tuoitre.vn/trieu-cuong-dang-cao-nguoi-dan-tp-hcm-lai-loi-nuoc-gio-tan-tam-20251007185247031.htm",
+      "sha256": "bfb3f1ac2045c1bc535f61e255bf83dc30ff81b33c9e2837f3e4ef46e2075ce7"
+    },
+    "WEB-0909-NDT.html": {
+      "url": "https://thanhnien.vn/mua-lon-giua-trua-o-tphcm-duong-nguyen-duy-trinh-ngap-nuoc-keo-dai-185250909160531261.htm",
+      "sha256": "ac738d1784da5d1bc1604f3dde6b7fefcfad78a10243b958315170cc028b1d1c"
+    },
+    "WEB-1101-LVL.html": {
+      "url": "https://thanhnien.vn/tphcm-mua-lon-giua-trua-111-duong-le-van-luong-ngap-sau-185251101130358551.htm",
+      "sha256": "795a264a57b0a6902d625e097c7e3347b1271941f30ddeffcb9f7bf9f9a93b5d"
+    },
+    "WEB-1104-LELAI.html": {
+      "url": "https://thanhnien.vn/mua-lon-toi-411-nhieu-tuyen-duong-o-trung-tam-tphcm-menh-mong-nuoc-185251105002307463.htm",
+      "sha256": "68d54591d0955a2f979068ed0c53c03d846dc37420e33eb7d26ae986a7f2c464"
+    },
+    "NEWS-1021-TXS-TT1.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/10/21/edit_photo_weyfhaxela-1761047670.jpg",
+      "sha256": "8ef2ea17bea1b4c6fefaed5e7c28d188b582408109639f10ade60067cfcd92e6",
+      "article": "NEWS-1021-TXS-TT1.html",
+      "figure": 5,
+      "date_time_original": "2025:10:21 16:54:33"
+    },
+    "PHOTO-0910-QL50-GPS.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/9/10/img1831-17575162907931868748252.jpg",
+      "sha256": "04a62cb625366fb4860cac13ca35ca5841cac8cad3c5afb95da3b94441903723",
+      "article": "PHOTO-0910-QL50-GPS.html",
+      "figure": 1,
+      "date_time_original": "2025:09:10 21:24:09"
+    },
+    "TN-1104-11.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/4/edit_photo_skythhmnkl-1762276810.jpg",
+      "sha256": "554377d12407d4a8b787a94e440ea67ccb358fc0a60202c4b2a0f2139891caf6",
+      "article": "WEB-1104-LELAI.html",
+      "figure": 11,
+      "date_time_original": "2025:11:04 22:29:25"
+    },
+    "TN-1104-13.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/4/edit_photo_ltrqvcbxbc-1762276810.jpg",
+      "sha256": "49e18808d44e31c86ca9b99d291d6c4a118c4c2bff28cb0ca7e8f36613aab2ef",
+      "article": "WEB-1104-LELAI.html",
+      "figure": 13,
+      "date_time_original": "2025:11:04 22:29:28"
+    },
+    "TN-1104-4.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/4/edit_photo_smyhhpidev-1762276810.jpg",
+      "sha256": "d743af580476abd9d0364f9c9a64d9298fdc692d3bd905e897ca56c329c20ad6",
+      "article": "WEB-1104-LELAI.html",
+      "figure": 4,
+      "date_time_original": "2025:11:04 22:44:14"
+    },
+    "TN-1104-6.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/4/edit_photo_lxjxyymftu-1762276810.jpg",
+      "sha256": "17306b5674798b041458cfb3303026e55ed73dd27727be7ecd82084325531c5e",
+      "article": "WEB-1104-LELAI.html",
+      "figure": 6,
+      "date_time_original": "2025:11:04 22:22:12"
+    },
+    "TN-1104-8.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/4/edit_photo_jegpiewejm-1762276810.jpg",
+      "sha256": "9fc07b44c013c1e8e59e56a4b6546eb0ffc7eecb3a1bfd79ac68ea73bde9e03f",
+      "article": "WEB-1104-LELAI.html",
+      "figure": 8,
+      "date_time_original": "2025:11:04 22:33:01"
+    },
+    "TN-1119-0.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_zihtctsmcw-1763553004.jpg",
+      "sha256": "dd2b1729824370506605b792bdafca2502c9187e79307eb42b40ece3aedeaedd",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 0,
+      "date_time_original": "2025:11:19 16:59:54"
+    },
+    "TN-1119-1.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_krunomrcqc-1763553004.jpg",
+      "sha256": "287ff71acde217f8393ac644f0fbacd0e3af76d34b837aa3a0820c8a01ce8c9b",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 1,
+      "date_time_original": "2025:11:19 16:59:27"
+    },
+    "TN-1119-2.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_bsurhkchqh-1763553004.jpg",
+      "sha256": "cd5cc261f1e9cf7986eefe1925eb23fffecfb097c8567525ba73b92b241cf640",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 2,
+      "date_time_original": "2025:11:19 17:00:17"
+    },
+    "TN-1119-3.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_agdxoyunzb-1763553004.jpg",
+      "sha256": "9ce6e9f38fcb69ec341a103c2a0ead69c076ad3a1479fe372d8e7f037d33b0c5",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 3,
+      "date_time_original": "2025:11:19 16:52:40"
+    },
+    "TN-1119-4.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_davtxlxnec-1763553004.jpg",
+      "sha256": "5a268e21bccec891edb266cb75e43a2ed860746fbb63b22d744df05895d464a3",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 4,
+      "date_time_original": "2025:11:19 17:31:54"
+    },
+    "TN-1119-5.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_hcxvzcegry-1763553004.jpg",
+      "sha256": "82ead77cd0fc74180c8a235a986c8c8078f6787bf12727c18854bd681610d776",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 5,
+      "date_time_original": null
+    },
+    "TN-1119-6.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_hsthphztnw-1763553004.jpg",
+      "sha256": "a7556826578ff7066c7051862d5a7be990f71641118185870fde216d05802e96",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 6,
+      "date_time_original": "2025:11:19 17:33:11"
+    },
+    "TN-1119-7.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_fynaisodpd-1763553004.jpg",
+      "sha256": "b6230ef7a6688f80b999326a045eccb68ba036fa4564b095785d283cc3bf75a3",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 7,
+      "date_time_original": "2025:11:19 17:48:59"
+    },
+    "TN-1119-8.jpg": {
+      "url": "https://images2.thanhnien.vn/528068263637045248/2025/11/19/edit_photo_spmchagyrg-1763553004.jpg",
+      "sha256": "6f028e456c1b91e106a477e4849b2fdd2fe6be73c6ce602e651523097feb20e1",
+      "article": "DAY-HCM-20251119-01-h28v07:r4458:c3231-20251119.html",
+      "figure": 8,
+      "date_time_original": "2025:11:19 17:28:53"
+    },
+    "TT-1007-TXS-0.jpg": {
+      "url": "https://cdn2.tuoitre.vn/471584752817336320/2025/10/7/base64-1759848724576994458018.jpeg",
+      "sha256": "639a3d80ea1fdadab58a7e5b0f4816bdc7b6550a4571c42f872e0646ef982b08",
+      "article": "TT-1007-TXS.html",
+      "figure": 0,
+      "date_time_original": null
+    },
+    "TT-1007-TXS-1.jpg": {
+      "url": "https://cdn2.tuoitre.vn/471584752817336320/2025/10/7/base64-1759837494789809557894.jpeg",
+      "sha256": "e7f34754b4ad517791bf287658188dfe3490c02dda06d136f4bd1635cc97a364",
+      "article": "TT-1007-TXS.html",
+      "figure": 1,
+      "date_time_original": null
+    },
+    "TT-1007-TXS-2.jpg": {
+      "url": "https://cdn2.tuoitre.vn/471584752817336320/2025/10/7/base64-17598375148861682686583.jpeg",
+      "sha256": "1ae7bb595d4fe52d8d90849f796712e1b46045ba63c42f5e75698c343dd4aaf9",
+      "article": "TT-1007-TXS.html",
+      "figure": 2,
+      "date_time_original": null
+    }
+  },
+  "sha256": {
+    "labels.csv": "b23750bb51ef57bcae1ce4d558ac901d7bc8885f858762be713630768bcb2d6a",
+    "labels.parquet": "a89d4afe3d948cdae6e1bc7fa7f0e60cc4959a142e6acf8cb483f30188b2ce84",
+    "evidence.parquet": "35faa5564cbefa61342da153df576131bf4a8f3e6ea2b27b2756ac1dc28ed400",
+    "features.parquet": "c115255eef5536ed0823cc4687ac8cea8d39454ddf0944bd2062292095defd8a"
+  },
+  "origins": {
+    "V15": 255,
+    "pilot": 18,
+    "press": 4,
+    "photo": 3
+  },
+  "decisions": {
+    "not_reviewed_for_segment": 167,
+    "no_flood_confirmation": 34,
+    "accepted": 34,
+    "unresolved_extent_or_road": 32,
+    "insufficient_dry_coverage": 7,
+    "support_same_key": 3,
+    "check_level": 1,
+    "ambiguous": 1,
+    "unresolved_time_and_extent": 1
+  },
+  "labels": {
+    "wet": 34,
+    "dry": 0
+  },
+  "segments": 24,
+  "events": 13,
+  "time_basis": {
+    "reported": 17,
+    "bounded": 11,
+    "photo_exif": 6
+  },
+  "periods": {
+    "sep_oct": 19,
+    "nov_seen": 15
+  },
+  "sources": 26,
+  "prior_keys": 15,
+  "new_keys": 19
+}

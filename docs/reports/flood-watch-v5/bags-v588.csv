@@ -1,0 +1,38 @@
+bag,source,event_id,road,first,last,segments,instances,overlaps,area_day_overlap,status,bag_target
+PUB-0911-NVK,article,HCM-20250911-01,nguyễn văn khối,2025-09-11,2025-09-11,3,3,0,False,reviewed_bag,1.0
+PUB-1028-NVK,article,HCM-20251028-RAIN,nguyễn văn khối,2025-10-28,2025-10-28,3,3,0,False,reviewed_bag,1.0
+PUB-1109-NVK,article,HCM-20251109-NORTH-RAIN,nguyễn văn khối,2025-11-09,2025-11-09,4,4,0,False,reviewed_bag,1.0
+HOT-1022-HTP,article,HCM-20251024-25-TIDE,huỳnh tấn phát,2025-10-22,2025-10-22,2,2,0,False,reviewed_bag,1.0
+NEWS-1121-HTP-PT-TN,article,HCM-20251120-21-TIDE,huỳnh tấn phát,2025-11-21,2025-11-21,2,2,0,False,reviewed_bag,1.0
+NEWS-1106-NVL-SCV,article,HCM-20251106-08-TIDE,nguyễn văn linh,2025-11-06,2025-11-06,2,2,0,False,reviewed_bag,1.0
+NEWS-1112-HHL-VVK,article,HCM-20251112-RAIN,hồ học lãm,2025-11-12,2025-11-12,3,3,0,False,reviewed_bag,1.0
+P500-PRESS-1108-3T2-163,article,HCM-20251106-08-TIDE,3 tháng 2,2025-11-08,2025-11-08,2,2,0,False,reviewed_bag,1.0
+NEWS-1121-RC-BENDA,article_day,HCM-20251120-21-TIDE,rạch cùng,2025-11-21,2025-11-21,2,16,0,False,candidate_only,
+WEB-1024-NVK,article_day,HCM-20251024-NORTH-RAIN,nguyễn văn khối,2025-10-24,2025-10-24,4,32,0,False,candidate_only,
+WEB-1026-NVK,article_day,HCM-20251026-RAIN,nguyễn văn khối,2025-10-26,2025-10-26,4,32,0,False,candidate_only,
+029e2907-80ed-54ee-8de9-47f9da76ffd4,groundsource,,bình quới,2025-10-20,2025-10-25,2,96,0,False,candidate_only,
+02da95ac-25f8-53c7-9498-23389dccb64f,groundsource,,phú hiệp,2025-11-23,2025-11-23,1,8,0,False,candidate_only,
+112b59ab-686c-5b5d-94a5-aaefa1987b4a,groundsource,,nguyễn xiển,2025-09-02,2025-09-05,0,0,0,False,no_segment,
+1f6c11c3-3479-58dc-acf0-bb8d4f5c51ad,groundsource,,bùi viện,2025-11-08,2025-11-08,1,8,1,True,overlap_positive,
+29123d27-5c52-51f5-8472-1c0ae66d3a01,groundsource,,nguyễn duy trinh,2025-09-08,2025-09-09,18,288,3,True,overlap_positive,
+2b2c49e5-118b-5852-a61d-96c26ab08383,groundsource,,nguyễn duy trinh,2025-10-08,2025-10-08,18,144,0,False,candidate_only,
+2e2e67e5-6c5e-520a-9c1e-816ed4d17a11,groundsource,,cầu ba thôn 2,2025-11-06,2025-11-06,0,0,0,False,no_segment,
+3e8221ef-66e5-57a6-b6ae-f843682ed872,groundsource,,cống quỳnh,2025-11-08,2025-11-08,6,48,0,False,candidate_only,
+3f531b06-0684-5729-8a87-fd357d863428,groundsource,,rạch cùng,2025-10-09,2025-10-09,2,16,0,False,candidate_only,
+47289b90-073e-5ed3-a2cf-dd9d7c01033a,groundsource,,cống quỳnh,2025-11-04,2025-11-05,6,96,0,True,overlap_positive,
+5041af11-38fb-5d3b-8841-9d7d65135a20,groundsource,,bình quới,2025-11-06,2025-11-08,2,48,0,False,candidate_only,
+5b5deb5a-4064-57c1-9965-9bb68eccdcb4,groundsource,,vĩnh khánh,2025-11-20,2025-11-20,6,48,0,False,candidate_only,
+711c4c60-86d2-5f3c-8bfe-40827eb2d1b3,groundsource,,đề thám,2025-11-08,2025-11-08,2,16,1,True,overlap_positive,
+71a018a4-c089-57d5-ad2e-7d3cc600e793,groundsource,,rạch cùng,2025-10-21,2025-10-22,2,32,1,True,overlap_positive,
+7d18cabf-1a25-5084-8b13-d36fe2c7b4c3,groundsource,,thanh đa,2025-10-20,2025-10-25,0,0,0,False,no_segment,
+80a37f13-570c-579f-a4d9-7f0dd8b34717,groundsource,,rạch cầu suối,2025-09-18,2025-09-19,4,64,0,False,candidate_only,
+8506b136-c8de-5c65-bd0f-0343e01ff599,groundsource,,thanh đa,2025-11-05,2025-11-07,0,0,0,False,no_segment,
+989fdf81-a413-54e3-b353-3aa5db4cd768,groundsource,,phạm hữu lầu,2025-11-05,2025-11-06,14,224,0,False,candidate_only,
+a3c1281e-8653-525a-b291-3e11240d47a1,groundsource,,phạm thế hiển,2025-10-24,2025-10-24,17,136,0,True,overlap_positive,
+ae11f8c4-4f89-5edd-bc93-464b366503c1,groundsource,,vĩnh khánh,2025-11-16,2025-11-18,6,144,0,False,candidate_only,
+aed56cc7-e9cb-59f2-9082-c58332e8959d,groundsource,,nguyễn văn khối,2025-11-09,2025-11-09,3,24,0,False,overlap_bag,
+d61764e9-9c0a-5bce-890a-3deddddd030b,groundsource,,trà khúc,2025-11-17,2025-11-19,3,72,0,False,candidate_only,
+dddfd09e-a8fd-533e-9f38-b8684f3b7596,groundsource,,trần hưng đạo,2025-11-04,2025-11-05,9,144,0,False,candidate_only,
+dfff17c4-38ff-5e9f-a263-96364c1450ae,groundsource,,calmette,2025-11-08,2025-11-08,3,24,0,False,candidate_only,
+f6a5da53-7fee-5b8d-9bb6-0871473c0e04,groundsource,,rạch cùng,2025-11-19,2025-11-21,2,48,0,False,overlap_bag,
+f728e0c7-be34-5ae3-88de-e633d601cff1,groundsource,,quốc hương,2025-10-08,2025-10-08,2,16,2,True,overlap_positive,

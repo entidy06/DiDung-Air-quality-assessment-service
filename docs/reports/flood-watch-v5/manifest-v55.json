@@ -1,0 +1,102 @@
+{
+  "inputs": {
+    "cell_lookup.gpkg": "53d0a8f8da86587fdf994f26351b7d09ec017cd1b7759f9fa2ead49a38ad9e12",
+    "hcm_old_roads.overpass.json": "619bc072d057074eb3f948ba18f81a3bf3935debf64b023f1cd85a338fc95975",
+    "cell_features.parquet": "ade578b1d86e04cb7ad0884b185159b1e1149d847ae9893c4ee09058e96a7200",
+    "flood_observation_log.parquet": "bed0b116b885c56c577b9e50281fd17770841aaf810afb1862643c408a74605b",
+    "zone_priority_3h.parquet": "d083ce1bca8d96d8f6cedd3182275dc8561818733355ad639b5ec41c6d2fabc0",
+    "segments.parquet": "544aa0d64ec6fac31ab789e05729ea88f426d4b635386499d08d3be77ddb7807",
+    "model.json": "b55e2afc886bb9e8f96515f5284bc3b929c8abc0656816014b7b4edc1f2a5205",
+    "matches.json": "a8b969c3f048fa48c28023ccd798be343e22e8ba9a8bbe39eb53be688d01788e",
+    "flood_rank_v53.py": "6f674c89469429f85a219c9eee7f01bcb95eb4b2be954190c8afd1d21da1c418",
+    "flood_features_v55.py": "9dd86441ede70ee61649ed234c21273a0d83534cfab993ae67eec7204e6ed813",
+    "models.json": "f48c74cf4a647d00e1e17f5a727b75ae602d28fe4f7c301ff128ae58a6b24946",
+    "stations-v52.json": "33db854009e9474a2ea56d429210914ec4c17cef849dd413e19def9e5e142fe8",
+    "weather_feature_forecasts_hourly.parquet": "0bd7895a403382f4f8c6c5968449a8d0c2018fc931457fb555592a5887188531",
+    "station-segments.parquet": "fb53cbe338b1a8d4f5ed63b67513f712734e82ebc9f52942f315bb31f3afdc7e",
+    "tide_station_3h.parquet": "2699062d90abfb67586e3cc0951b83be4049a116017c2a229e8998c5e52f24fc"
+  },
+  "osm": "2026-06-01T08:52:28Z",
+  "segment_slots": 18695768,
+  "zones": 14,
+  "structures": {
+    "unmarked": 24158,
+    "bridge": 639,
+    "mixed": 604,
+    "possible_under_bridge": 213,
+    "other_layer": 63,
+    "tunnel": 4
+  },
+  "candidates": {
+    "phu_an": 5043,
+    "nha_be": 243
+  },
+  "counts": {
+    "road": {
+      "segment": 25681,
+      "road": 25681,
+      "zone": 25681,
+      "relative_depression_m": 25681,
+      "distance_to_named_waterway_m": 25681,
+      "elevation_mean_m": 25681,
+      "slope_mean_deg": 25681,
+      "built_up_fraction": 25681,
+      "persistent_water_fraction": 25681,
+      "water_observed_fraction": 25681,
+      "dem_valid_fraction": 25681,
+      "worldcover_valid_fraction": 25681,
+      "elevation_min_m": 25681,
+      "length_m": 25681,
+      "bridge_fraction": 25681,
+      "tunnel_fraction": 25681,
+      "above_fraction": 25681,
+      "below_fraction": 25681,
+      "other_fraction": 25681,
+      "crosses_bridge": 25681,
+      "structure": 25681,
+      "candidate": 5286,
+      "verified_station": 0
+    },
+    "weather": {
+      "zone": 11648,
+      "local_date": 11648,
+      "slot_id": 11648,
+      "run_init_utc": 11648,
+      "assumed_available_at_utc": 11648,
+      "decision_at_utc": 11648,
+      "slot_start_utc": 11648,
+      "availability_basis": 11648,
+      "forecast_runoff_sum_mm": 8064,
+      "precipitation_source_file": 11648,
+      "supplemental_source_file": 11648,
+      "forecast_rain_sum_mm": 11648,
+      "forecast_rain_max_hour_mm": 11648,
+      "forecast_wet_hours": 11648,
+      "prior_ifs_6h_mm": 11648,
+      "prior_ifs_12h_mm": 11648,
+      "prior_ifs_24h_mm": 11648,
+      "prior_ifs_72h_mm": 11648,
+      "rain_reference_days": 11648,
+      "rain_percentile": 11136
+    },
+    "station_probe": {
+      "station": 1837,
+      "zone": 1837,
+      "local_date": 1837,
+      "slot_id": 1837,
+      "extreme": 1837,
+      "at_local": 1837,
+      "level_m": 1837,
+      "issued_at_local": 1837,
+      "nominal_date": 1837,
+      "source_ref": 1837,
+      "forecast_rain_sum_mm": 1837,
+      "candidate_rain_peak_mm_m": 1837
+    }
+  },
+  "sha256": {
+    "road": "5a6947d4985f72d0a39b597b18e717f9d81d7892d98c8f7fde8b6711cf426a9d",
+    "weather": "e35cfbd65c6ff3e5243b790f3d4afb9eee265458c39edce600a6042825b0dd21",
+    "station_probe": "eff0fb8dddadd396b65f91408ff4bb4ad29d486e6e874a276b943639ed5ab136"
+  }
+}

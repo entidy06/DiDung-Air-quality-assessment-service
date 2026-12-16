@@ -1,0 +1,1223 @@
+{
+  "reviewed_at": "2026-12-13T17:32:51.093+00:00",
+  "sha256": {
+    "sites.json": "14f959e15bd480af73727f09bb0defcf43839b9d52303646190d9936cf6bf3ad",
+    "catalog.json": "424a32386381a2c55877cb373917e006d79033be37e7ba84de0e784c1f4f45bc",
+    "HCMC_water.gpkg": "d51cb71b184405199358dd0f1d514519f4ceb2d0924a3f63b662dd586b95bba6",
+    "HCMC_TVHN_20251107.pdf": "74bdc3b22439bee42a4238bc9cc4f4dfeef1620aef2cfd51c6ffada3c67cb935",
+    "segments.parquet": "544aa0d64ec6fac31ab789e05729ea88f426d4b635386499d08d3be77ddb7807",
+    "MucNuoc.xls": "2087d730556db25d134b8cc56637158ba7b7bc96626cca0f62fa61f10e58a9cf",
+    "ThuyHe_line.xls": "fdb903ea88f154fb8a89b7ec2efa4b55261cea53e42dd4b95a65f975646b813e",
+    "stations-v51.json": "07554ad21ba8ccb65aa4806333351de4ebbe6deca6df52161b67c843362db3a4",
+    "station-history-v51.json": "607053d89133f2853b147b638b0cda962a5b9f87f1080c2c79b059f2d7201403",
+    "CongDap.xls": "b98ed44447c62c049fe69d77223f18cfb0588b77120fe946faff551c5e213d16",
+    "DeBao_BoBao.xls": "95aa87802691b7b5a39db283c39d102146517836861a3f2a76ecf09b16552a73"
+  },
+  "sources": {
+    "MucNuoc.xls": "https://opendata.hochiminhcity.gov.vn/sites/default/files/MucNuoc.xls",
+    "ThuyHe_line.xls": "https://opendata.hochiminhcity.gov.vn/sites/default/files/ThuyHe_line.xls",
+    "HCMC_water.gpkg": "https://doi.org/10.23708/8Y16HU",
+    "HCMC_TVHN_20251107.pdf": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf"
+  },
+  "gazettes": {
+    "47734.pdf": {
+      "decision": "254/QĐ-UBND",
+      "date": "2025-01-17",
+      "page": 53,
+      "row": 8,
+      "url": "https://congbao.hochiminhcity.gov.vn/DKC.MFiles.CB/Gazette/DownLoadFileResult/47734",
+      "sha256": "02801aa3acce48e7df9fc9d3a520676f101499866960e2328d9814998e678e1e"
+    },
+    "993.pdf": {
+      "decision": "993/QĐ-UBND",
+      "date": "2025-03-14",
+      "page": 8,
+      "row": 43,
+      "url": "https://congbao.hochiminhcity.gov.vn/cong-bao/van-ban/quyet-dinh/so/993-qd-ubnd/ngay/14-03-2025/tai-ve/47820",
+      "sha256": "005d287e67d5372b43ef56107646c02c353dfca81ae6abb90f3155ae78b68f98"
+    }
+  },
+  "gauges": {
+    "phu_an": {
+      "name": "Phú An",
+      "lon": 106.707777778,
+      "lat": 10.7786111111,
+      "river": "Sông Sài Gòn",
+      "matched": true,
+      "nearest": [
+        "Sông Sài Gòn"
+      ],
+      "osm": [
+        "3850169"
+      ],
+      "distance_m": 0.0
+    },
+    "nha_be": {
+      "name": "Nhà Bè",
+      "lon": 106.734722222,
+      "lat": 10.6394444444,
+      "river": "Sông Đồng Điền",
+      "matched": true,
+      "nearest": [
+        "Rạch Dơi - Sông Kinh"
+      ],
+      "osm": [
+        "19997528"
+      ],
+      "distance_m": 20.3,
+      "alias": "Rạch Dơi - Sông Kinh (Sông Đồng Điền)",
+      "evidence": [
+        "47734.pdf",
+        "993.pdf"
+      ]
+    }
+  },
+  "infrastructure": {
+    "sources": {
+      "CongDap.xls": "https://opendata.hochiminhcity.gov.vn/sites/default/files/CongDap.xls",
+      "DeBao_BoBao.xls": "https://opendata.hochiminhcity.gov.vn/sites/default/files/DeBao_BoBao.xls"
+    },
+    "inventory": {
+      "CongDap": {
+        "total": 3707,
+        "area_mentions": 18,
+        "location": {
+          "unknown_crs": 2364,
+          "missing_xy": 1343
+        },
+        "local": {
+          "missing_xy": 18
+        }
+      },
+      "DeBao_BoBao": {
+        "total": 1365,
+        "area_mentions": 88,
+        "location": {
+          "description_only": 1365
+        },
+        "local": {
+          "description_only": 88
+        }
+      }
+    },
+    "control": {
+      "file": "DeBao_BoBao.xls",
+      "fid": 491,
+      "osm_id": "51254525",
+      "description": "Trên rạch kênh Tẻ, một nhánh của sông Sài Gòn. Cách cầu Tân Thuận khoảng 110m về phía Hạ lưu, cách ngã 3 kênh Tẻ - Sông Sài Gòn 100m thuộc ranh giưới ơhuwowng 18 – Q4 và Phường Tân Thuận Tây, Q7",
+      "purpose": "Kiểm soát ngập do triều",
+      "gate_state": null
+    },
+    "operation": {
+      "start": "2026-11-25",
+      "published": "2026-11-26",
+      "source": "https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tphcm-van-hanh-he-thong-ngan-trieu-sau-10-nam-cho-doi"
+    }
+  },
+  "stats": {
+    "parts": 2477,
+    "excluded": 2114,
+    "invalid": 0,
+    "edges": 331,
+    "crs": "EPSG:32648",
+    "segments": 25681,
+    "baseline": 2182,
+    "alias_only": {
+      "phu_an": 2182,
+      "nha_be": 112
+    },
+    "candidates": {
+      "phu_an": 5043,
+      "nha_be": 243
+    },
+    "excluded_segments": {
+      "shore_over_500m": 13848,
+      "no_route": 4905,
+      "multiple_stations": 1364,
+      "multiple_paths": 198,
+      "ambiguous_shore": 80
+    },
+    "sites": {
+      "unknown": 15,
+      "estimated": 4
+    }
+  },
+  "reviews": {
+    "R1": {
+      "shore_part": null,
+      "waterway": null,
+      "shore_m": null,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_geometry",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_geometry",
+        "nha_be": "no_geometry"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "R2": {
+      "shore_part": 117,
+      "waterway": "Rạch Ông Cậy",
+      "shore_m": 432.07,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {},
+      "revision": 2,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "R3": {
+      "shore_part": 2105,
+      "waterway": "Rạch Cả Cấm",
+      "shore_m": 336.51,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 4,
+            "events": 3,
+            "lag_minutes": [
+              -30.0,
+              89.0
+            ]
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 4,
+            "events": 3,
+            "lag_minutes": [
+              30.0,
+              119.0
+            ]
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "T1": {
+      "shore_part": null,
+      "waterway": null,
+      "shore_m": null,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_geometry",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_geometry",
+        "nha_be": "no_geometry"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "T2": {
+      "shore_part": 1682,
+      "waterway": "Kênh Tẻ",
+      "shore_m": 7.51,
+      "alias_only": "phu_an",
+      "candidate": "phu_an",
+      "reason": null,
+      "routes": {
+        "phu_an": {
+          "parts": [
+            1682,
+            1222
+          ],
+          "osm_ids": [
+            "51254525",
+            "3850169"
+          ],
+          "names": [
+            "Kênh Tẻ",
+            "Sông Sài Gòn"
+          ],
+          "hops": 1,
+          "shortest_count": 1,
+          "kenh_te": true
+        }
+      },
+      "revision": 1,
+      "station": "phu_an",
+      "status": "estimated",
+      "reasons": {
+        "phu_an": "spatial_candidate",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 4,
+            "events": 2,
+            "lag_minutes": [
+              -45.0,
+              25.0
+            ]
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 4,
+            "events": 2,
+            "lag_minutes": [
+              15.0,
+              75.0
+            ]
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "T3": {
+      "shore_part": 2365,
+      "waterway": "Rạch Bàng",
+      "shore_m": 368.28,
+      "alias_only": null,
+      "candidate": "phu_an",
+      "reason": null,
+      "routes": {
+        "phu_an": {
+          "parts": [
+            2365,
+            1920,
+            1682,
+            1222
+          ],
+          "osm_ids": [
+            "3850256",
+            "165829391",
+            "51254525",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Bàng",
+            "Rạch Ông Lớn",
+            "Kênh Tẻ",
+            "Sông Sài Gòn"
+          ],
+          "hops": 3,
+          "shortest_count": 1,
+          "kenh_te": true
+        }
+      },
+      "revision": 1,
+      "station": "phu_an",
+      "status": "estimated",
+      "reasons": {
+        "phu_an": "spatial_candidate",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-10": {
+      "shore_part": 1475,
+      "waterway": "Kênh Cầu Bông",
+      "shore_m": 3172.43,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-16": {
+      "shore_part": 1528,
+      "waterway": "Rạch Tra",
+      "shore_m": 1428.03,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-27": {
+      "shore_part": 94,
+      "waterway": "R.Bá Đỏ",
+      "shore_m": 524.7,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {
+        "phu_an": {
+          "parts": [
+            94,
+            1222
+          ],
+          "osm_ids": [
+            "32667127",
+            "3850169"
+          ],
+          "names": [
+            "R.Bá Đỏ",
+            "Sông Sài Gòn"
+          ],
+          "hops": 1,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_tide_evidence",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-30": {
+      "shore_part": 824,
+      "waterway": "Rạch Giồng Ông Tố",
+      "shore_m": 213.9,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-32": {
+      "shore_part": 2016,
+      "waterway": "Rạch Thủ Đức",
+      "shore_m": 776.14,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {
+        "phu_an": {
+          "parts": [
+            2016,
+            984,
+            1222
+          ],
+          "osm_ids": [
+            "306556104",
+            "3799819",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Thủ Đức",
+            "Sông Sài Gòn",
+            "Sông Sài Gòn"
+          ],
+          "hops": 2,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_tide_evidence",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-33": {
+      "shore_part": 1852,
+      "waterway": "R.Lũng",
+      "shore_m": 1062.55,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {
+        "phu_an": {
+          "parts": [
+            1852,
+            403,
+            984,
+            1222
+          ],
+          "osm_ids": [
+            "32669229",
+            "32669209",
+            "3799819",
+            "3850169"
+          ],
+          "names": [
+            "R.Lũng",
+            "Rạch Gò Dưa",
+            "Sông Sài Gòn",
+            "Sông Sài Gòn"
+          ],
+          "hops": 3,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_tide_evidence",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-35": {
+      "shore_part": 2016,
+      "waterway": "Rạch Thủ Đức",
+      "shore_m": 416.13,
+      "alias_only": null,
+      "candidate": "phu_an",
+      "reason": "no_tide_evidence",
+      "routes": {
+        "phu_an": {
+          "parts": [
+            2016,
+            984,
+            1222
+          ],
+          "osm_ids": [
+            "306556104",
+            "3799819",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Thủ Đức",
+            "Sông Sài Gòn",
+            "Sông Sài Gòn"
+          ],
+          "hops": 2,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_tide_evidence",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-39": {
+      "shore_part": 765,
+      "waterway": "Rạch Chiếc",
+      "shore_m": 686.9,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {
+        "phu_an": {
+          "parts": [
+            765,
+            984,
+            1222
+          ],
+          "osm_ids": [
+            "32659200",
+            "3799819",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Chiếc",
+            "Sông Sài Gòn",
+            "Sông Sài Gòn"
+          ],
+          "hops": 2,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_tide_evidence",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-51": {
+      "shore_part": 1817,
+      "waterway": "Rạch Tôm",
+      "shore_m": 457.68,
+      "alias_only": null,
+      "candidate": "nha_be",
+      "reason": "no_tide_evidence",
+      "routes": {
+        "nha_be": {
+          "parts": [
+            1817,
+            1994,
+            227
+          ],
+          "osm_ids": [
+            "173920117",
+            "173920122",
+            "19997528"
+          ],
+          "names": [
+            "Rạch Tôm",
+            "Rạch Bà Lào",
+            "Rạch Dơi - Sông Kinh"
+          ],
+          "hops": 2,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_tide_evidence"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-rain-71": {
+      "shore_part": 33,
+      "waterway": "Rạch Ông Búp",
+      "shore_m": 1473.25,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "no_tide_evidence",
+      "routes": {},
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "no_route",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-tide-06": {
+      "shore_part": 2365,
+      "waterway": "Rạch Bàng",
+      "shore_m": 312.74,
+      "alias_only": null,
+      "candidate": "phu_an",
+      "reason": null,
+      "routes": {
+        "phu_an": {
+          "parts": [
+            2365,
+            1920,
+            1682,
+            1222
+          ],
+          "osm_ids": [
+            "3850256",
+            "165829391",
+            "51254525",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Bàng",
+            "Rạch Ông Lớn",
+            "Kênh Tẻ",
+            "Sông Sài Gòn"
+          ],
+          "hops": 3,
+          "shortest_count": 1,
+          "kenh_te": true
+        }
+      },
+      "revision": 1,
+      "station": "phu_an",
+      "status": "estimated",
+      "reasons": {
+        "phu_an": "spatial_candidate",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-tide-09": {
+      "shore_part": 399,
+      "waterway": "Rạch Miếu",
+      "shore_m": 741.9,
+      "alias_only": null,
+      "candidate": null,
+      "reason": "shore_over_500m",
+      "routes": {
+        "phu_an": {
+          "parts": [
+            399,
+            595,
+            2135,
+            1222
+          ],
+          "osm_ids": [
+            "32661199",
+            "3850170",
+            "13482660",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Miếu",
+            "Sông Nhà Bè",
+            "Sông Đồng Nai",
+            "Sông Sài Gòn"
+          ],
+          "hops": 3,
+          "shortest_count": 1,
+          "kenh_te": false
+        },
+        "nha_be": {
+          "parts": [
+            399,
+            595,
+            227
+          ],
+          "osm_ids": [
+            "32661199",
+            "3850170",
+            "19997528"
+          ],
+          "names": [
+            "Rạch Miếu",
+            "Sông Nhà Bè",
+            "Rạch Dơi - Sông Kinh"
+          ],
+          "hops": 2,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "reasons": {
+        "phu_an": "shore_over_500m",
+        "nha_be": "shore_over_500m"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 1,
+            "events": 1,
+            "lag_minutes": [
+              -100.0,
+              -80.0
+            ]
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 1,
+            "events": 1,
+            "lag_minutes": [
+              -40.0,
+              -20.0
+            ]
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    },
+    "CSGT-tide-37": {
+      "shore_part": 837,
+      "waterway": "Rạch Ông Nhiêu",
+      "shore_m": 436.59,
+      "alias_only": null,
+      "candidate": "phu_an",
+      "reason": null,
+      "routes": {
+        "phu_an": {
+          "parts": [
+            837,
+            768,
+            2135,
+            1222
+          ],
+          "osm_ids": [
+            "3850487",
+            "3850488",
+            "13482660",
+            "3850169"
+          ],
+          "names": [
+            "Rạch Ông Nhiêu",
+            "Sông Kinh",
+            "Sông Đồng Nai",
+            "Sông Sài Gòn"
+          ],
+          "hops": 3,
+          "shortest_count": 1,
+          "kenh_te": false
+        }
+      },
+      "revision": 1,
+      "station": "phu_an",
+      "status": "estimated",
+      "reasons": {
+        "phu_an": "spatial_candidate",
+        "nha_be": "no_route"
+      },
+      "history": {
+        "phu_an": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        },
+        "nha_be": {
+          "before": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          },
+          "since": {
+            "observations": 0,
+            "events": 0,
+            "lag_minutes": null
+          }
+        }
+      }
+    }
+  }
+}

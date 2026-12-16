@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-13T16:57:20.144481+07:00",
+  "files": {
+    "test/X.parquet": "91bbcce064c9d241c35652b5d2f2c108353c150841942eae71aadd586a6db940",
+    "test/coverage.csv": "120492e25c6e5febb0b8b518e7045de1d04bb1e3f464a4b3015db981f40ecc7d",
+    "test/daily_pairs.parquet": "6204d2de7c5c9339693ed47972f0e7172eeed0f9a920f21e8dbe1974cc8df2c6",
+    "test/eda.json": "427a6a64f48859dede36b7a0c29ff68a4597c10e0948e85b27f06680a37d52f3",
+    "test/grades_by_month.csv": "98947d69833d75f067982702696f018b2acc232e1688a4765dbaa6775f708504",
+    "test/key_audit.csv": "75afed3e601dc1d4bff5b16d0c9be61e0fad3059f25572c8ed6b8566827e2ecd",
+    "test/quality.json": "02222b31549def19b6dfd52598a4269e75b8c1afb685bb6309c229d3af53b5cc",
+    "test/quality_by_month.csv": "e85351b1f7a8f38b2eef44f75d13869e51f5e5a492cbd0a4d7fdeafade967bcc",
+    "test/sources.csv": "3e62c9beb32316e7501805b3a20070d2d658d47b55b0f5c57d0281a6697bdfd6",
+    "test/splits.csv": "54c91b48bfbcd3257d371812eada6f33a1d37aadcde64c8da6119141ac7c810c",
+    "test/targets.parquet": "d73c1dbafc70b1b396cd3c9078b350f02e7cfe27e96cbb6915235ea14877b928",
+    "final/metrics.csv": "7bfb1e7b6fe8e07b7574477e55c1339e8e1de0789ee6539c1498f9c0e4d25757",
+    "final/model.json": "f10e91b418c494bd815e5c855c007c4afce6785667cf2355708975ee1c17f7c4",
+    "final/predictions.csv": "d07e41ea62d16967329443f468a46bed451dc3be48f951d7254263567c75580e",
+    "final/roundtrip.json": "20b7540f773063053d7d9a075cc94e6c18599e2a565ff57c6080e9daa8442ed1",
+    "final/weight_summary.csv": "1df3bc2958e0038849de91963469278453eb04f3f8419c3bf7cc7ebd42b7749a",
+    "final/weights.csv": "a0e28a1ba206bc75a297545e497f9fa8b202c2ef601026ad0eb60a4e3cabb7bf"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "catalogue_checks": [
+    {
+      "name": "Thanh Niên, giao Chiến Lược – Tân Hòa Đông ngày 18/09",
+      "url": "https://thanhnien.vn/nguoi-dan-tphcm-chay-lu-trong-pho-sau-mua-lon-185250918210856459.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Video khoảng 01:55 cho thấy nước phủ mặt đường cạnh biển Chiến Lược, số 297 Tân Hòa Đông và quán Oanh House đối diện. Cảnh khác trên Chiến Lược có ảnh EXIF 20:27:44 nhưng số nhà mờ, chưa gán thêm ô từ cảnh đó. Bản YouTube 12MZ3Kky94o là cùng phóng sự."
+    },
+    {
+      "name": "VTC News, ngập trung tâm ngày 08/10",
+      "url": "https://vtcnews.vn/trung-tam-tp-hcm-hiem-hoi-ngap-nuoc-sau-tran-mua-lon-ar970074.html",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh Nguyễn Thái Bình có biển số 66 và 70. Khung giờ suy từ chuỗi ảnh và giờ đăng; riêng mốc 18:50 trong chú thích áp dụng cho ảnh khác. Các ảnh Đặng Thùy Trâm chưa khớp tới một ô."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, song hành Võ Nguyên Giáp ngày 08/10",
+      "url": "https://tuoitre.vn/plo/tphcm-dang-un-u-keo-dai-tren-duong-song-hanh-vo-nguyen-giap-nguoi-dan-chat-vat-di-chuyen-trong-mua-post874531.html",
+      "status": "road_without_exact_extent",
+      "note": "Ảnh và bài ghi một số đoạn bị ngập. Mốc gần 19:00 và tên nút An Phú đi kèm ghi nhận ùn ứ, chưa định vị được phần mặt đường ngập trong ảnh."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, hẻm 218 Tô Ngọc Vân ngày 12/10",
+      "url": "https://tuoitre.vn/plo/mua-lon-nguoi-dan-tphcm-vat-va-vuot-duong-ngap-109875181.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Ảnh và video xác nhận ngập sâu trong hẻm 218. Biển Nhất Long trong ảnh trục chính khớp số 245 Tô Ngọc Vân, còn thiếu tọa độ đáng tin cậy cho quầy và đoạn đường trước mặt."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, Thới An ngày 27/10",
+      "url": "https://tuoitre.vn/plo/mua-lon-ket-hop-trieu-cuong-nguoi-dan-tp-hcm-sinh-hoat-vat-va-109877814.htm",
+      "status": "mapped_landmark_without_capture_slot",
+      "note": "Ảnh trên cao đọc được tên Trường Tiểu học Quới Xuân và thấy đường trước trường có nước. Bản tin thiếu giờ chụp và hai đầu đoạn ngập dài hơn 500 m trên Tô Ngọc Vân."
+    },
+    {
+      "name": "Tuổi Trẻ, Nguyễn Thái Sơn và Gò Vấp ngày 28/10",
+      "url": "https://tuoitre.vn/mua-to-giua-trua-nhieu-noi-tai-tp-hcm-ngap-tu-chieu-nay-den-chieu-mai-co-noi-mua-140mm-20251028143108985.htm",
+      "status": "exact_cell_slot_verified",
+      "note": "Bài ghi mặt đường Nguyễn Thái Sơn trước Bệnh viện 175 ngập sau mưa trưa và trước giờ đăng 14:45. Ảnh Nguyễn Văn Khối khác trong bài thiếu số nhà đầy đủ để ghép ô."
+    },
+    {
+      "name": "Pháp Luật TP.HCM, hầm chui Bến xe Miền Đông mới ngày 28/10",
+      "url": "https://plo.vn/ham-chui-truoc-ben-xe-mien-dong-moi-lai-ngap-sau-nhieu-lan-da-khac-phuc-post878113.html",
+      "status": "no_verified_old_city_segment",
+      "note": "Ảnh ghi nhận ngập trong hầm. VOV Giao thông xác định điểm ở cuối hầm, về hướng Đồng Nai. Tuyến cắt ranh TP.HCM cũ; phần cuối theo hướng lưu thông nằm ngoài ranh và ảnh chưa xác nhận đoạn trong ranh."
+    },
+    {
+      "name": "VOV Giao thông, cuối hầm chui Bến xe Miền Đông mới ngày 28/10",
+      "url": "https://vovgiaothong.vn/newsaudio/ham-chui-hon-70-ty-lai-ngap-xe-may-phai-quay-dau-d48053.html",
+      "status": "no_verified_old_city_segment",
+      "note": "Bài ghi gần 100 m cuối hầm bị ngập. Đối chiếu chiều lưu thông của OSM và ranh lịch sử cho thấy 100 m từ đầu ra phía đông bắc nằm ngoài TP.HCM cũ. Ảnh đính kèm thiếu tọa độ để xác nhận mặt đường ngập ở phía trong ranh."
+    },
+    {
+      "name": "Doanh nghiệp và Hội nhập, khu vực cầu vượt Cây Gõ ngày 11/09",
+      "url": "https://doanhnghiephoinhap.vn/gio-giat-manh-mua-du-doi-va-ngap-ung-cuc-bo-tai-tp-ho-chi-minh-115645.html",
+      "status": "road_without_exact_extent",
+      "note": "Mốc khoảng 17:00 áp dụng cho hiện tượng lốc ở cầu vượt. Ảnh ngập không xác định đoạn mặt đường và giờ quan sát."
+    },
+    {
+      "name": "Sài Gòn Giải Phóng, báo cáo Sở Xây dựng ngày 30/10",
+      "url": "https://www.sggp.org.vn/so-xay-dung-tphcm-neu-giai-phap-ung-pho-voi-trieu-cuong-post820852.html",
+      "status": "retrospective_without_road_slots",
+      "note": "Bài tổng hợp vị trí ngập trong đợt 20–25/10, chưa xác định ngày và giờ quan sát riêng cho từng tuyến."
+    },
+    {
+      "name": "Trung tâm Báo chí TP.HCM, họp báo ngày 30/10",
+      "url": "https://ttbc-hcm.gov.vn/thong-tin-cac-van-de-kinh-te-xa-hoi-tp-hcm-den-ngay-30-10-1019879.html",
+      "status": "official_road_inventory_without_slots",
+      "note": "Nguồn nêu các tuyến ngập chính ở TP.HCM cũ trong đợt 20–25/10. Không có bảng quan sát theo từng đoạn và khung giờ."
+    },
+    {
+      "name": "HTV, ứng trực ngày 05/11",
+      "url": "https://htv.vn/tp-ho-chi-minh-ung-truc-24-24-gio-san-sang-ung-pho-bao-so-13-va-trieu-cuong-222251105145359712.htm",
+      "status": "response_without_road_observation",
+      "note": "Tin ứng trực và ứng phó bão, thiếu địa điểm và giờ quan sát hiện trường."
+    },
+    {
+      "name": "Người Lao Động, triều chiều 06/11",
+      "url": "https://tuoitre.vn/nld/nguoi-dan-tp-hcm-chat-vat-giua-trieu-cuong-bao-cat-xe-chet-may-va-nuoc-ngap-khap-noi-19625110616353695.htm",
+      "status": "road_without_exact_extent",
+      "note": "Ảnh Cao Thị Chính xác nhận ngập buổi tối, bài ghi hơn 19:00 nước bắt đầu rút. Chưa khớp được vị trí trong một ô từ ảnh. Mốc triều trên Bình Quới, Trần Xuân Soạn và Huỳnh Tấn Phát chủ yếu ở cấp tuyến."
+    },
+    {
+      "name": "Một Thế Giới, tổng hợp đợt triều 06–08/11",
+      "url": "https://1thegioi.vn/tp-hcm-trieu-cuong-3-ngay-qua-don-song-nhieu-diem-ngap-nang-240852.html",
+      "status": "timed_road_report_without_exact_extent",
+      "note": "Nguồn ghi nước tràn lên mặt đường Tôn Dật Tiên khoảng 16:00 ngày 06/11; chưa chỉ rõ đoạn đường ngập."
+    },
+    {
+      "name": "Nhân Dân, ứng cứu chống ngập",
+      "url": "https://nhandan.vn/ung-cuu-chong-ngap-khi-trieu-cuong-dang-cao-post919466.html",
+      "status": "retrospective_without_road_slots",
+      "note": "Tổng hợp thiệt hại và phương án công trình, chưa có nhật ký mặt đường theo mốc giờ và vị trí."
+    },
+    {
+      "name": "Thanh Niên, số lần ngập Gò Vấp tính đến 13/11",
+      "url": "https://thanhnien.vn/tphcm-ron-ngap-go-vap-cu-den-nam-2027-moi-mong-het-ngap-185251113183232065.htm",
+      "status": "aggregate_counts_without_event_log",
+      "note": "Sở Xây dựng công bố số lần ngập và độ sâu trung bình trên từng tuyến từ đầu năm; bài không kèm danh sách sự kiện có giờ và vị trí."
+    },
+    {
+      "name": "Sài Gòn Đầu Tư Tài Chính, trực triều đêm 25–26/10",
+      "url": "https://dttc.sggp.org.vn/tphcm-trang-dem-ung-pho-voi-trieu-cuong-post127692.html",
+      "status": "outside_old_city",
+      "note": "Các điểm hiện trường nêu trong bài thuộc khu vực Bình Dương cũ."
+    }
+  ],
+  "observations": [
+    {
+      "id": "NEWS-0918-CL-THD",
+      "event_group_id": "HCM-20250918-RAIN",
+      "local_date": "2025-09-18",
+      "published": "2025-09-18 21:37",
+      "source_ref": "https://thanhnien.vn/nguoi-dan-tphcm-chay-lu-trong-pho-sau-mua-lon-185250918210856459.htm",
+      "place": "Giao Chiến Lược – Tân Hòa Đông, đoạn trước hẻm 297 Tân Hòa Đông",
+      "road": "Đường Chiến Lược",
+      "mode": "crossing",
+      "anchors": ["Tân Hòa Đông"],
+      "time": ["18:00", "20:59"],
+      "location_ref": "https://thanhnien.mediacdn.vn/325084952045817856/2025/9/18/ngap-hom-nay-18-9-175820465415520389495.mp4",
+      "note": "Cảnh 01:55 thấy nước phủ đường, biển Chiến Lược và số 297 trước hẻm Tân Hòa Đông. Biển Oanh House phía đối diện khớp số 258 Tân Hòa Đông theo Foody và MoMo. Giao điểm và miệng hẻm trên OSM nằm trong cùng một ô. Giờ tạo video 20:58:59 theo giờ TP.HCM và ảnh cảnh khác của cùng phóng sự có EXIF 20:27:44, phù hợp với khung buổi tối."
+    },
+    {
+      "id": "NEWS-1008-NTB-H68",
+      "event_group_id": "HCM-20251008-RAIN-TIDE",
+      "local_date": "2025-10-08",
+      "published": "2025-10-08 19:18",
+      "source_ref": "https://vtcnews.vn/trung-tam-tp-hcm-hiem-hoi-ngap-nuoc-sau-tran-mua-lon-ar970074.html",
+      "place": "Nguyễn Thái Bình tại đoạn số 66–70, sát miệng hẻm 68",
+      "road": "Nguyễn Thái Bình",
+      "mode": "crossing",
+      "anchors": ["Hẻm 68 Nguyễn Thái Bình"],
+      "ward": "Bến Thành",
+      "time": ["18:00", "19:18"],
+      "location_ref": "https://cdn-i.vtcnews.vn/upload/2025/10/08/ngap-2-18452539.jpg",
+      "note": "Ảnh thấy nước phủ mặt đường ngay trước hai biển hiệu ghi số 66 và 70. Miệng hẻm 68 tại dãy mặt tiền này khớp OSM way 807138067. Khung suy từ chuỗi ảnh chiều tối, tên tệp ảnh có mốc 18:45 và giờ đăng 19:18; ảnh gốc không có giờ chụp EXIF."
+    },
+    {
+      "id": "NEWS-1012-TNV-HEM218",
+      "event_group_id": "HCM-20251012-RAIN",
+      "local_date": "2025-10-12",
+      "published": "2025-10-12 15:56",
+      "source_ref": "https://tuoitre.vn/plo/mua-lon-nguoi-dan-tphcm-vat-va-vuot-duong-ngap-109875181.htm",
+      "place": "Phần trong hẻm 218 đường Tô Ngọc Vân",
+      "road": "Hẻm 218 Đường Tô Ngọc Vân",
+      "mode": "address_frontage",
+      "ward": "Hiệp Bình",
+      "address_lon_lat": [106.7502, 10.85744],
+      "time": ["12:00", "14:58"],
+      "location_ref": "https://cdn2.tuoitre.vn/plo/video/2025_10_12/trua_xuat_hien_con_mua_lon_nguoi_dan_tp_hcm_vat_va_vuot_ngap_8884.mp4",
+      "note": "Bài xác nhận ngập trong hẻm 218 và ghi nhận trục chính gần đó lúc 13:30. Ảnh và video thấy nước phủ đoạn trong hẻm có nhà ở hai bên. Chỉ vài mét ở miệng hẻm thuộc ô phía tây; dùng điểm tham chiếu trong phần hẻm phía đông theo way 609088271. Video có giờ tạo 14:57:38 theo giờ TP.HCM, dùng làm cận trên cho cảnh cùng đợt mưa trưa."
+    },
+    {
+      "id": "NEWS-1027-TNV-THOIAN",
+      "event_group_id": "HCM-20251027-RAIN-TIDE",
+      "local_date": "2025-10-27",
+      "published": "2025-10-27 14:26",
+      "source_ref": "https://tuoitre.vn/plo/mua-lon-ket-hop-trieu-cuong-nguoi-dan-tp-hcm-sinh-hoat-vat-va-109877814.htm",
+      "place": "Đường Tô Ngọc Vân, phường Thới An",
+      "road": "Tô Ngọc Vân",
+      "mode": "road",
+      "ward": "Thới An",
+      "note": "Bài quan sát một đoạn mặt đường ngập hơn 500 m, chưa có hai đầu đoạn và giờ quan sát. Ảnh riêng trước Trường Tiểu học Quới Xuân cũng thiếu giờ chụp."
+    },
+    {
+      "id": "NEWS-1028-NTS-BV175",
+      "event_group_id": "HCM-20251028-RAIN",
+      "local_date": "2025-10-28",
+      "published": "2025-10-28 14:45",
+      "source_ref": "https://tuoitre.vn/mua-to-giua-trua-nhieu-noi-tai-tp-hcm-ngap-tu-chieu-nay-den-chieu-mai-co-noi-mua-140mm-20251028143108985.htm",
+      "place": "Đường Nguyễn Thái Sơn trước Bệnh viện Quân y 175",
+      "road": "Nguyễn Thái Sơn",
+      "mode": "address_frontage",
+      "address_lon_lat": [106.6808424, 10.817191],
+      "time": ["12:00", "14:45"],
+      "location_ref": "https://tools.vietmap.vn/live/ban-do-3d/ho-chi-minh/benh-vien-quan-y-175",
+      "note": "Tuổi Trẻ ghi ngập đoạn trước bệnh viện trong trận mưa trưa và đăng lúc 14:45. Cổng số 4 là cổng duy nhất được Vietmap liệt kê trên Nguyễn Thái Sơn; chỉ dùng mặt đường quanh cổng làm vị trí đại diện của đoạn."
+    },
+    {
+      "id": "NEWS-1106-CTC-V11",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-06",
+      "source_ref": "https://tuoitre.vn/nld/nguoi-dan-tp-hcm-chat-vat-giua-trieu-cuong-bao-cat-xe-chet-may-va-nuoc-ngap-khap-noi-19625110616353695.htm",
+      "place": "Đường Cao Thị Chính",
+      "road": "Cao Thị Chính",
+      "mode": "road",
+      "ward": "Phú Thuận",
+      "location_ref": "https://cdn2.tuoitre.vn/nld/291774122806476800/2025/11/6/base64-1762434576025340846067.jpeg",
+      "note": "Ảnh cho thấy ngập mặt đường, bài nêu nước bắt đầu rút sau 19:00. Chưa xác định địa vật và vị trí quan sát trong một ô."
+    },
+    {
+      "id": "NEWS-1106-TDT-V11",
+      "event_group_id": "HCM-20251106-08-TIDE",
+      "local_date": "2025-11-06",
+      "source_ref": "https://1thegioi.vn/tp-hcm-trieu-cuong-3-ngay-qua-don-song-nhieu-diem-ngap-nang-240852.html",
+      "place": "Đường Tôn Dật Tiên",
+      "road": "Tôn Dật Tiên",
+      "mode": "road",
+      "time": ["15:45", "16:15"],
+      "note": "Bài ghi nước tràn lên đường khoảng 16:00. Không có hai đầu đoạn hoặc điểm mốc đến một ô."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "window": [
+    "2026-12-02",
+    "2026-12-12"
+  ],
+  "mode": "retrospective",
+  "keys": 22,
+  "forecast": 21,
+  "observed": 20,
+  "scored": 19,
+  "selected": "V2",
+  "failed_conditions": [
+    "missing_grade",
+    "nha_be"
+  ]
+}

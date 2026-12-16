@@ -1,0 +1,25 @@
+observed_ict,gate,inside_m,outside_m,difference_m,source,usage
+2026-11-25T15:00:00+07:00,Bến Nghé,-0.10,1.50,1.60,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Tân Thuận,0.10,1.55,1.45,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Phú Xuân,-0.15,1.65,1.80,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Mương Chuối,-0.15,1.75,1.90,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Cây Khô,-0.10,1.67,1.77,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Phú Định,0.01,1.40,1.39,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Cầu Kinh,0.60,1.55,0.95,cp25-table.jpg,retrospective_only
+2026-11-25T15:00:00+07:00,Bà Bướm,0.85,1.55,0.70,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Bến Nghé,-0.10,1.80,1.90,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Tân Thuận,0.10,1.90,1.80,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Phú Xuân,-0.13,1.90,2.03,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Mương Chuối,-0.05,2.00,2.05,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Cây Khô,-0.01,2.02,2.03,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Phú Định,0.00,1.75,1.75,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Cầu Kinh,0.65,1.90,1.25,cp25-table.jpg,retrospective_only
+2026-11-25T16:30:00+07:00,Bà Bướm,0.90,1.90,1.00,cp25-table.jpg,retrospective_only
+2026-11-28T16:30:00+07:00,Cây Khô,,,1.10,tn29.html,retrospective_only
+2026-11-28T16:30:00+07:00,Mương Chuối,,,1.02,tn29.html,retrospective_only
+2026-11-29T05:00:00+07:00,Phú Xuân,0.68,1.77,1.09,tn29.html,retrospective_only
+2026-11-29T05:00:00+07:00,Tân Thuận,0.80,1.85,1.05,tn29.html,retrospective_only
+2026-11-29T05:00:00+07:00,Mương Chuối,0.71,1.76,1.05,tn29.html,retrospective_only
+2026-11-29T05:00:00+07:00,Bến Nghé,,,1.00,tn29.html,retrospective_only
+2026-11-29T05:00:00+07:00,Phú Định,,,0.94,tn29.html,retrospective_only
+2026-11-29T05:00:00+07:00,Cây Khô,,,0.90,tn29.html,retrospective_only

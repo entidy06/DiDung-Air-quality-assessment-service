@@ -1,0 +1,419 @@
+{
+  "generated_at": "2026-12-13T16:07:22.307Z",
+  "modelHash": "3e72c3beb0a4643538df643ccb9d4187133564c968d45c756c6f6e86dca3261c",
+  "windows": {
+    "current": {
+      "id": "4052d1a8f7ef4a1a7ee412f6b37935ea728f3710a75b8b5e22d66729ea76c25d",
+      "decision": "2026-12-13T14:00:00.000Z",
+      "start": "2026-12-13T14:00:00.000Z",
+      "end": "2026-12-13T17:00:00.000Z",
+      "rain": {
+        "ifs:10.72056:106.69611": {
+          "threshold": {
+            "mm": 4.790000000000004,
+            "wet": 372,
+            "days": 89,
+            "q": 0.9
+          },
+          "run": "2026-12-12T06:00:00Z",
+          "slots": [
+            0
+          ],
+          "received_at": "2026-12-13T11:46:17.644Z",
+          "sha256": "ac791b4fe6ab86332df9644558433c84e5156877d78860632e427e70309c5fc5",
+          "status": "on_time",
+          "days": 90,
+          "historyHash": "2fcd9ef1ef24e6fc80867b9290b3ff916644dec7ce7862abe41bb28a53a3dc36"
+        },
+        "ifs:10.79086:106.63130": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:02.655Z",
+          "sha256": "bf56ab452bf4e7d46016709695511f172f0fc768e312e4e0fc0e24cdad2e8386",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.56638": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:02.655Z",
+          "sha256": "c3804a90a79f56804158c3fef02b991dd2b7b5a3e173df27505d466e93966337",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.72567": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:02.655Z",
+          "sha256": "a2836ef9acf70bd482485d2dfd25c59b5a143e8e42cb443d2d46c7a96b643b11",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.80531": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:02.655Z",
+          "sha256": "22bde22d6dfca71e6291ccd6787d4481a463a3e3d36eb3f06ec64d21f89fc4fa",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "bulletin": [
+        {
+          "sha256": "8fdf22a1fef29791f33de8c640a2b58f4c3754454d5a805edab5fd81f8d0795a",
+          "received_at": "2026-12-13T11:46:33.762Z",
+          "station": "phu_an",
+          "used": true
+        },
+        {
+          "sha256": "8fdf22a1fef29791f33de8c640a2b58f4c3754454d5a805edab5fd81f8d0795a",
+          "received_at": "2026-12-13T11:46:33.762Z",
+          "station": "nha_be",
+          "used": true
+        }
+      ],
+      "assessed": 3,
+      "results": [
+        [
+          "R3",
+          "unknown",
+          [
+            "NO_STATION_LINK"
+          ]
+        ],
+        [
+          "T2",
+          "unknown",
+          [
+            "NO_RAIN_LINK",
+            "NO_STATION_LINK"
+          ]
+        ],
+        [
+          "T3",
+          "unknown",
+          [
+            "NO_RAIN_LINK",
+            "NO_STATION_LINK"
+          ]
+        ]
+      ]
+    },
+    "next": {
+      "id": "0d00507b037577f41bb122a4ce4344f8176e0f946b3ddc5b9e7ba0159a0de7e9",
+      "decision": "2026-12-13T14:00:00.000Z",
+      "start": "2026-12-13T17:00:00.000Z",
+      "end": "2026-12-13T20:00:00.000Z",
+      "rain": {
+        "ifs:10.72056:106.69611": {
+          "threshold": {
+            "mm": 4.790000000000004,
+            "wet": 372,
+            "days": 89,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:03.475Z",
+          "sha256": "860159ff2774153221c371f9dbdbbdcce65afd032636025705175d83474f721d",
+          "status": "late_excluded",
+          "days": 90,
+          "historyHash": "2fcd9ef1ef24e6fc80867b9290b3ff916644dec7ce7862abe41bb28a53a3dc36"
+        },
+        "ifs:10.79086:106.63130": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:03.475Z",
+          "sha256": "31f4e237597c0071489193505d71a1a4d8a3ae1608fa61fffa7dd347882283aa",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.56638": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:03.475Z",
+          "sha256": "ccce9ce93b0e6ecc987c0c9c3da12cfbbd0a149e740ef9adb35e926e3b0de049",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.72567": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:03.475Z",
+          "sha256": "fb7a26e43ef6bd7f5ea6add2a685f423792ef80952e5f7a443df77aaebf2cfb3",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.80531": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null
+          ],
+          "received_at": "2026-12-13T16:04:03.475Z",
+          "sha256": "5acbe6c23e0ed9f294d865894b6d78b9e2792fca23d1331e2ac32c9e82f54e1b",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "bulletin": [
+        {
+          "sha256": "8fdf22a1fef29791f33de8c640a2b58f4c3754454d5a805edab5fd81f8d0795a",
+          "received_at": "2026-12-13T11:46:33.762Z",
+          "station": "phu_an",
+          "used": true
+        },
+        {
+          "sha256": "8fdf22a1fef29791f33de8c640a2b58f4c3754454d5a805edab5fd81f8d0795a",
+          "received_at": "2026-12-13T11:46:33.762Z",
+          "station": "nha_be",
+          "used": true
+        }
+      ],
+      "assessed": 3,
+      "results": [
+        [
+          "R3",
+          "unknown",
+          [
+            "MISSING_RAIN",
+            "NO_STATION_LINK"
+          ]
+        ],
+        [
+          "T2",
+          "unknown",
+          [
+            "NO_RAIN_LINK",
+            "MISSING_RAIN",
+            "NO_STATION_LINK"
+          ]
+        ],
+        [
+          "T3",
+          "unknown",
+          [
+            "NO_RAIN_LINK",
+            "MISSING_RAIN",
+            "NO_STATION_LINK"
+          ]
+        ]
+      ]
+    },
+    "tomorrow": {
+      "id": "9ba2a5756da5782d6a6889ceb5ea2b23e15d593b8f3ab81ca913283f423b4d77",
+      "decision": "2026-12-13T05:00:00.000Z",
+      "start": "2026-12-13T17:00:00.000Z",
+      "end": "2026-12-14T17:00:00.000Z",
+      "rain": {
+        "ifs:10.72056:106.69611": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "received_at": "2026-12-13T16:04:04.295Z",
+          "sha256": "932586afba957a3be0233edc90b866eae7043f2146a1d2593393242b62869f4e",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.79086:106.63130": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "received_at": "2026-12-13T16:04:04.295Z",
+          "sha256": "eaf80f1775125133c4d8af31004e414e4afb195ed172caa27305a8f46bcf6015",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.56638": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "received_at": "2026-12-13T16:04:04.295Z",
+          "sha256": "e4050b05e6eef1b35f7b73308c245c86d020d92f72d80afbef09195e123e32b7",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.72567": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "received_at": "2026-12-13T16:04:04.295Z",
+          "sha256": "20892930aa7d21c3c5740611d885b675793c788167f2f4b5ae28378444bd4311",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ifs:10.86116:106.80531": {
+          "threshold": {
+            "mm": null,
+            "wet": 0,
+            "days": 0,
+            "q": 0.9
+          },
+          "run": null,
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "received_at": "2026-12-13T16:04:04.295Z",
+          "sha256": "5ddd9fa26d36e1c6c9e4206bc9d697f526b11e88bb53cd6b5939bc0caa8d48f6",
+          "status": "late_excluded",
+          "days": 0,
+          "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "bulletin": [
+        {
+          "sha256": "8fdf22a1fef29791f33de8c640a2b58f4c3754454d5a805edab5fd81f8d0795a",
+          "received_at": "2026-12-13T11:46:33.762Z",
+          "station": "phu_an",
+          "used": false
+        },
+        {
+          "sha256": "8fdf22a1fef29791f33de8c640a2b58f4c3754454d5a805edab5fd81f8d0795a",
+          "received_at": "2026-12-13T11:46:33.762Z",
+          "station": "nha_be",
+          "used": false
+        }
+      ],
+      "assessed": 0,
+      "results": []
+    }
+  }
+}

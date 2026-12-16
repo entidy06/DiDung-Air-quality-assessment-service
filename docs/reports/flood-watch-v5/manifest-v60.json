@@ -1,0 +1,56 @@
+{
+  "scope": "out_of_period_ranking_only",
+  "model": "11_E4-8D_4_drop0_pi0.001_all",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "refit": false,
+  "primary": 5,
+  "events": 3,
+  "bounded": 2,
+  "replay": 190,
+  "shadow_rows": 51362,
+  "weak_dry": 7,
+  "negative": 0,
+  "verified_stations": 0,
+  "calibration": "blocked_missing_representative_labels",
+  "probability": null,
+  "cause": null,
+  "class_prior": null,
+  "archive_runs": 151,
+  "zone_slots": 6832,
+  "segment_slots": 12532328,
+  "missing": {
+    "forecast_rain_sum_mm": 0,
+    "forecast_rain_max_hour_mm": 0,
+    "forecast_wet_hours": 0,
+    "prior_ifs_6h_mm": 0,
+    "prior_ifs_12h_mm": 0,
+    "prior_ifs_24h_mm": 0,
+    "prior_ifs_72h_mm": 0,
+    "rain_percentile": 0,
+    "forecast_runoff_sum_mm": 4816,
+    "soil_mean": 976
+  },
+  "inputs": {
+    "didung-flood-ml/reports/flood-watch-v5/v59/manifest.json": "c9fa8c0fc411ea2b0699970762f3ca1992bc3597ea5b7842af4fc0bc52be610a",
+    "didung-flood-ml/reports/flood-watch-v5/v60/archive.json": "f7d99039ac482b8d5f76918045d99172603ec27faae753a3441f6cfa3ca171e0",
+    "didung-flood-ml/reports/flood-watch-v5/segments.parquet": "544aa0d64ec6fac31ab789e05729ea88f426d4b635386499d08d3be77ddb7807",
+    "didung-flood-ml/reports/flood-watch-v5/v57/manifest.json": "74b23a66f1aa36d47cce2e21ba9f2ff5bfee00fc0dbb3c0ffc7e9b94802c575e",
+    "docs/reports/flood-watch-v5/evidence-v60.csv": "7ef4191131e38d76544765a73d93600b6d257fc69e4e8a4bf82265c1ad340fd5",
+    "docs/reports/flood-watch-v5/sources-v60.csv": "4f23dee300ae55ef6935303fb36ac9f04549c756e9647cc46d13074b65e27568",
+    "docs/specs/2026-12-15-flood-v60.md": "efa4057757be5de93ff0611d04c5ea50e97ffad4f1d52914173724218f472dc5"
+  },
+  "code": "8a7497c2fcd4be089700168220210240e4283418f1908459b078e30c08de8bb7",
+  "sha256": {
+    "archive.json": "f7d99039ac482b8d5f76918045d99172603ec27faae753a3441f6cfa3ca171e0",
+    "weather.parquet": "964b73a311fe14cd929f33d522e94d6ce9ba180d0e3ec7f678f48c436907249d",
+    "shadow.parquet": "78d32a5cbf918068015daae3c61f28196b93065864e28002b9430624cbe23bc7",
+    "cases.csv": "5802bd578c1acafe09bcd0e403f6abb27ba1adc52f7e99dfaba4f51d0912b942",
+    "summary.csv": "46b3f64f9020837bf0ddcf57a727541fc84503103a6c19600e310a66e8100a42",
+    "explain.csv": "aa8353d394414e8bf099c84f9dbe384050bbef758e6395865f1cd60ace995261",
+    "sample.csv": "1d2e8a89c19c7210772c22e3f45f4d4ba599ec6cb74dd5dfc67ae5ed2aa724b9"
+  }
+}

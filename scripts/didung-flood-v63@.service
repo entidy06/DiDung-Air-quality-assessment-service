@@ -1,0 +1,9 @@
+[Unit]
+Description=DiDung FloodNet daily forecast and V7 local map
+
+[Service]
+Type=oneshot
+WorkingDirectory=%f
+ExecStart=/usr/bin/env "%f/didung-flood-ml/.venv/bin/python" didung-flood-ml/src/flood_map_v70.py
+TimeoutStartSec=20min
+UMask=0077

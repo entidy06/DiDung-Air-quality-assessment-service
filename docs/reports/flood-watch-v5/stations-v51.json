@@ -1,0 +1,556 @@
+{
+  "reviewed_at": "2026-12-13T17:10:19.790+00:00",
+  "sha256": {
+    "sites.json": "14f959e15bd480af73727f09bb0defcf43839b9d52303646190d9936cf6bf3ad",
+    "catalog.json": "424a32386381a2c55877cb373917e006d79033be37e7ba84de0e784c1f4f45bc",
+    "MucNuoc.xls": "2087d730556db25d134b8cc56637158ba7b7bc96626cca0f62fa61f10e58a9cf",
+    "ThuyHe_line.xls": "fdb903ea88f154fb8a89b7ec2efa4b55261cea53e42dd4b95a65f975646b813e",
+    "HCMC_water.gpkg": "d51cb71b184405199358dd0f1d514519f4ceb2d0924a3f63b662dd586b95bba6",
+    "HCMC_TVHN_20251107.pdf": "74bdc3b22439bee42a4238bc9cc4f4dfeef1620aef2cfd51c6ffada3c67cb935",
+    "segments.parquet": "544aa0d64ec6fac31ab789e05729ea88f426d4b635386499d08d3be77ddb7807",
+    "flood_observation_log.parquet": "bed0b116b885c56c577b9e50281fd17770841aaf810afb1862643c408a74605b",
+    "station_tide_extrema.parquet": "8849092c95cac68b40af559e906cb7bef8d86a8ef67d3fe67938f9da0533c026"
+  },
+  "sources": {
+    "MucNuoc.xls": "https://opendata.hochiminhcity.gov.vn/sites/default/files/MucNuoc.xls",
+    "ThuyHe_line.xls": "https://opendata.hochiminhcity.gov.vn/sites/default/files/ThuyHe_line.xls",
+    "HCMC_water.gpkg": "https://doi.org/10.23708/8Y16HU",
+    "HCMC_TVHN_20251107.pdf": "https://www.phongchonglutbaotphcm.gov.vn/phocadownload/2025/11-2025/HCMC_TVHN_20251107.pdf"
+  },
+  "gauges": {
+    "phu_an": {
+      "name": "Phú An",
+      "lon": 106.707777778,
+      "lat": 10.7786111111,
+      "river": "Sông Sài Gòn",
+      "matched": true,
+      "nearest": [
+        "Sông Sài Gòn"
+      ],
+      "osm": [
+        "3850169"
+      ],
+      "distance_m": 0.0
+    },
+    "nha_be": {
+      "name": "Nhà Bè",
+      "lon": 106.734722222,
+      "lat": 10.6394444444,
+      "river": "Sông Đồng Điền",
+      "matched": false,
+      "nearest": [
+        "Rạch Dơi - Sông Kinh"
+      ],
+      "osm": [
+        "19997528"
+      ],
+      "distance_m": 20.3
+    }
+  },
+  "stats": {
+    "parts": 2477,
+    "excluded": 2114,
+    "invalid": 0,
+    "edges": 331,
+    "crs": "EPSG:32648",
+    "segments": 25681,
+    "spatial_candidates": 2182,
+    "sites": {
+      "unknown": 18,
+      "estimated": 1
+    },
+    "events": 3,
+    "comparisons": {
+      "matched": 18
+    }
+  },
+  "reviews": {
+    "R1": {
+      "waterway": null,
+      "shore_m": null,
+      "osm_ids": [],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_geometry",
+      "nha_be": "no_geometry",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": null,
+      "sensitive": false,
+      "city_matches": []
+    },
+    "R2": {
+      "waterway": "Rạch Ông Cậy",
+      "shore_m": 432.07,
+      "osm_ids": [
+        "14097583"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 2,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 2.3775999546051025,
+        "distance_to_named_waterway_m": 523.2993515548977
+      },
+      "sensitive": false,
+      "city_matches": []
+    },
+    "R3": {
+      "waterway": "Rạch Cả Cấm",
+      "shore_m": 336.51,
+      "osm_ids": [
+        "32660158"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": -0.5927112102508545,
+        "distance_to_named_waterway_m": 360.9591606584438
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 1273,
+          "district": "Quận 7",
+          "start": "Sông Phú Xuân",
+          "end": "Rạch Tân"
+        }
+      ]
+    },
+    "T1": {
+      "waterway": null,
+      "shore_m": null,
+      "osm_ids": [],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_geometry",
+      "nha_be": "no_geometry",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": null,
+      "sensitive": true,
+      "city_matches": []
+    },
+    "T2": {
+      "waterway": "Kênh Tẻ",
+      "shore_m": 7.51,
+      "osm_ids": [
+        "51254525"
+      ],
+      "candidate": "phu_an",
+      "path": [
+        1682,
+        1222
+      ],
+      "phu_an": "spatial_candidate",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": "phu_an",
+      "status": "estimated",
+      "terrain": {
+        "relative_depression_m": -0.45905811456901663,
+        "distance_to_named_waterway_m": 56.20501753509147
+      },
+      "sensitive": true,
+      "city_matches": [
+        {
+          "fid": 1653,
+          "district": "",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "T3": {
+      "waterway": "Rạch Bàng",
+      "shore_m": 368.28,
+      "osm_ids": [
+        "3850256"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 0.3114664554595947,
+        "distance_to_named_waterway_m": 304.37040547696387
+      },
+      "sensitive": true,
+      "city_matches": [
+        {
+          "fid": 426,
+          "district": "Quận 9",
+          "start": "",
+          "end": ""
+        },
+        {
+          "fid": 1088,
+          "district": "Quận 9",
+          "start": "",
+          "end": ""
+        },
+        {
+          "fid": 1272,
+          "district": "Quận 7",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "CSGT-rain-10": {
+      "waterway": "Kênh Cầu Bông",
+      "shore_m": 3172.43,
+      "osm_ids": [
+        "32666518"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 2.7403554916381836,
+        "distance_to_named_waterway_m": 3084.543572655501
+      },
+      "sensitive": false,
+      "city_matches": []
+    },
+    "CSGT-rain-16": {
+      "waterway": "Rạch Tra",
+      "shore_m": 1428.03,
+      "osm_ids": [
+        "32666153"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 1.815608386310895,
+        "distance_to_named_waterway_m": 1753.1399208692937
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 74,
+          "district": "Xã Đông Thạnh huyện Hóc Môn",
+          "start": "Sông Sài Gòn",
+          "end": "Cầu An Hạ"
+        }
+      ]
+    },
+    "CSGT-rain-27": {
+      "waterway": "R.Bá Đỏ",
+      "shore_m": 524.7,
+      "osm_ids": [
+        "32667127"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": -0.5748443603515625,
+        "distance_to_named_waterway_m": 559.8902954780681
+      },
+      "sensitive": false,
+      "city_matches": []
+    },
+    "CSGT-rain-30": {
+      "waterway": "Rạch Giồng Ông Tố",
+      "shore_m": 213.9,
+      "osm_ids": [
+        "8784899"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": -0.9577775001525879,
+        "distance_to_named_waterway_m": 229.28789978926494
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 2098,
+          "district": "",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "CSGT-rain-32": {
+      "waterway": "Rạch Thủ Đức",
+      "shore_m": 776.14,
+      "osm_ids": [
+        "306556104"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 2.3790221214294434,
+        "distance_to_named_waterway_m": 738.5911287438742
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 2127,
+          "district": "Thủ Đức",
+          "start": "Rạch Cầu Ngang",
+          "end": "Cầu phố Nhà Trà"
+        }
+      ]
+    },
+    "CSGT-rain-33": {
+      "waterway": "R.Lũng",
+      "shore_m": 1062.55,
+      "osm_ids": [
+        "32669229"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 0.5137777328491211,
+        "distance_to_named_waterway_m": 1194.6389031741019
+      },
+      "sensitive": false,
+      "city_matches": []
+    },
+    "CSGT-rain-35": {
+      "waterway": "Rạch Thủ Đức",
+      "shore_m": 416.13,
+      "osm_ids": [
+        "306556104"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 0.3880887031555176,
+        "distance_to_named_waterway_m": 279.12340002051434
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 2127,
+          "district": "Thủ Đức",
+          "start": "Rạch Cầu Ngang",
+          "end": "Cầu phố Nhà Trà"
+        }
+      ]
+    },
+    "CSGT-rain-39": {
+      "waterway": "Rạch Chiếc",
+      "shore_m": 686.9,
+      "osm_ids": [
+        "32659200"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 1.5108442306518555,
+        "distance_to_named_waterway_m": 660.0319400018843
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 2359,
+          "district": "",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "CSGT-rain-51": {
+      "waterway": "Rạch Tôm",
+      "shore_m": 457.68,
+      "osm_ids": [
+        "173920117"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": -0.31546664237976074,
+        "distance_to_named_waterway_m": 334.925034160765
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 708,
+          "district": "Quận 9",
+          "start": "",
+          "end": ""
+        },
+        {
+          "fid": 1473,
+          "district": "Nhà Bè",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "CSGT-rain-71": {
+      "waterway": "Rạch Ông Búp",
+      "shore_m": 1473.25,
+      "osm_ids": [
+        "510513739"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 1.8872003555297852,
+        "distance_to_named_waterway_m": 1196.953068165684
+      },
+      "sensitive": false,
+      "city_matches": [
+        {
+          "fid": 1532,
+          "district": "Bình Tân",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "CSGT-tide-06": {
+      "waterway": "Rạch Bàng",
+      "shore_m": 312.74,
+      "osm_ids": [
+        "3850256"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": -1.483466625213623,
+        "distance_to_named_waterway_m": 381.50342526999
+      },
+      "sensitive": true,
+      "city_matches": [
+        {
+          "fid": 426,
+          "district": "Quận 9",
+          "start": "",
+          "end": ""
+        },
+        {
+          "fid": 1088,
+          "district": "Quận 9",
+          "start": "",
+          "end": ""
+        },
+        {
+          "fid": 1272,
+          "district": "Quận 7",
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "CSGT-tide-09": {
+      "waterway": "Rạch Miếu",
+      "shore_m": 741.9,
+      "osm_ids": [
+        "32661199"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "shore_over_500m",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": -0.7537775039672852,
+        "distance_to_named_waterway_m": 681.5055241668729
+      },
+      "sensitive": true,
+      "city_matches": [
+        {
+          "fid": 1527,
+          "district": "Quận 7",
+          "start": "Sông Nhà Bè",
+          "end": "Cuối tuyến"
+        }
+      ]
+    },
+    "CSGT-tide-37": {
+      "waterway": "Rạch Ông Nhiêu",
+      "shore_m": 436.59,
+      "osm_ids": [
+        "3850487"
+      ],
+      "candidate": null,
+      "path": [],
+      "phu_an": "no_direct_connection",
+      "nha_be": "gauge_water_conflict",
+      "revision": 1,
+      "station": null,
+      "status": "unknown",
+      "terrain": {
+        "relative_depression_m": 0.5801777839660645,
+        "distance_to_named_waterway_m": 347.4351872122637
+      },
+      "sensitive": true,
+      "city_matches": []
+    }
+  }
+}

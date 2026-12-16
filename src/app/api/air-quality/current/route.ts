@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { authenticatedClient, unauthorizedResponse } from "@/lib/api/require-user";
+import { badRequest, isLocationId } from "@/lib/api/validation";
 
 export async function GET(request: Request) {
   const supabase = await authenticatedClient();
   if (!supabase) return unauthorizedResponse();
   const { searchParams } = new URL(request.url);
   const locationId = searchParams.get("locationId");
-  if (!locationId) {
-    return NextResponse.json({ error: "Thiếu locationId" }, { status: 400 });
-  }
+  if (!locationId) return badRequest("Thiếu locationId");
+  if (!isLocationId(locationId)) return badRequest("locationId không hợp lệ");
 
   const { data, error } = await supabase
     .from("air_quality_model")

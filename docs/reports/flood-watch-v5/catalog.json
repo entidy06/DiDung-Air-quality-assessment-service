@@ -1,0 +1,3120 @@
+{
+  "source": "https://congan.hochiminhcity.gov.vn/wps/portal/Home/trang-chu/noi-dung-chi-tiet/tin-chuyen-nganh/tin%2Bhoat%2Bdong/phong%2Bcsgt%2Bcanh%2Bbao%2B122%2Bdiem%2Bngap%2Bnuoc%2Btren%2Bdia%2Bban%2Btphcm?WCM_Page.CATP_Menu_TinTucChiTiet_Related=1",
+  "osm": "2026-06-01T08:52:28Z",
+  "counts": {
+    "rain": 83,
+    "tide": 39
+  },
+  "entries": [
+    {
+      "site_id": "CSGT-rain-01",
+      "group": "rain",
+      "raw": "- Đường Lý Thường Kiệt, đoạn từ số 387 đến cổng trường Nguyễn Thái Bình.",
+      "parent": null,
+      "road": "Đường Lý Thường Kiệt",
+      "anchors": [
+        "số 387",
+        "cổng trường Nguyễn Thái Bình"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "R1",
+      "group": "rain",
+      "raw": "- Ngã tư Bảy Hiền.",
+      "parent": null,
+      "road": "Ngã tư Bảy Hiền",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "arms": [
+        "lý thường kiệt",
+        "cách mạng tháng tám",
+        "hoàng văn thụ",
+        "trường chinh"
+      ],
+      "candidate_nodes": [
+        3806810442,
+        3806810443,
+        10960824994,
+        11389684401
+      ],
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-03",
+      "group": "rain",
+      "raw": "- Đường Lê Đức Anh - Hồ Học Lãm.",
+      "parent": null,
+      "road": "Đường Lê Đức Anh",
+      "anchors": [
+        "Hồ Học Lãm"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2228483479,
+          4786206890,
+          5757710840,
+          5758103740,
+          5758103741,
+          5758103742,
+          5758103744,
+          8875279384,
+          8875279385
+        ]
+      ],
+      "status": "multiple_junctions"
+    },
+    {
+      "site_id": "CSGT-rain-04",
+      "group": "rain",
+      "raw": "- Tỉnh lộ 10, từ Tên Lửa nhỏ ra Lê Đức Anh.",
+      "parent": null,
+      "road": "Tỉnh lộ 10",
+      "anchors": [
+        "Tên Lửa nhỏ",
+        "Lê Đức Anh"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        [
+          2242379833,
+          2242379845,
+          5806302999,
+          5806303001
+        ]
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-05",
+      "group": "rain",
+      "raw": "- Đường Trần Đại Nghĩa, nhánh từ số 4 đến giáp Lê Khả Phiêu.",
+      "parent": null,
+      "road": "Đường Trần Đại Nghĩa",
+      "anchors": [
+        "số 4",
+        "giáp Lê Khả Phiêu"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5748430365
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-06",
+      "group": "rain",
+      "raw": "- Đường Trần Văn Giàu, từ số 55 đến giao lộ Vườn Thơm.",
+      "parent": null,
+      "road": "Đường Trần Văn Giàu",
+      "anchors": [
+        "số 55",
+        "Vườn Thơm"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        [
+          5038653763,
+          5752976405,
+          13383003566
+        ]
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-07",
+      "group": "rain",
+      "raw": "- Đường Vĩnh Lộc, từ Trần Văn Giàu đến Lại Hùng Cường (ngập nặng nhất từ Trần Văn Giàu đến cầu Bà Tri).",
+      "parent": null,
+      "road": "Đường Vĩnh Lộc",
+      "anchors": [
+        "Trần Văn Giàu",
+        "Lại Hùng Cường"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2500270327
+        ],
+        [
+          366417947
+        ]
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.5600302,
+            10.798223199999999
+          ],
+          [
+            106.5598988,
+            10.7980836
+          ],
+          [
+            106.55950080000001,
+            10.797590899999996
+          ],
+          [
+            106.5589641,
+            10.7969133
+          ],
+          [
+            106.5589455,
+            10.796889099999998
+          ],
+          [
+            106.5586583,
+            10.7965153
+          ],
+          [
+            106.5586266,
+            10.7964781
+          ],
+          [
+            106.55848,
+            10.7963064
+          ],
+          [
+            106.5584507,
+            10.796272100000001
+          ],
+          [
+            106.5584357,
+            10.7962546
+          ],
+          [
+            106.5582453,
+            10.7960314
+          ],
+          [
+            106.5580026,
+            10.795747099999998
+          ],
+          [
+            106.5577514,
+            10.7953983
+          ],
+          [
+            106.5576981,
+            10.7953322
+          ],
+          [
+            106.5575859,
+            10.795193199999998
+          ],
+          [
+            106.5574009,
+            10.794939699999999
+          ],
+          [
+            106.55724680000002,
+            10.794745399999998
+          ],
+          [
+            106.5570469,
+            10.7945033
+          ],
+          [
+            106.5569397,
+            10.794253800000002
+          ],
+          [
+            106.5568191,
+            10.793972999999998
+          ],
+          [
+            106.5567883,
+            10.7939012
+          ],
+          [
+            106.556723,
+            10.793749099999998
+          ],
+          [
+            106.5565144,
+            10.793263299999996
+          ],
+          [
+            106.5564805,
+            10.793184200000002
+          ],
+          [
+            106.5563437,
+            10.7928655
+          ],
+          [
+            106.556307,
+            10.792781599999998
+          ],
+          [
+            106.5560973,
+            10.792243999999998
+          ],
+          [
+            106.5558637,
+            10.7917388
+          ],
+          [
+            106.5556988,
+            10.791362199999996
+          ],
+          [
+            106.5556434,
+            10.7912501
+          ],
+          [
+            106.55555300000002,
+            10.791049099999999
+          ],
+          [
+            106.5555021,
+            10.790928299999997
+          ],
+          [
+            106.5552952,
+            10.790438599999998
+          ],
+          [
+            106.5549259,
+            10.789604299999997
+          ],
+          [
+            106.5547809,
+            10.789278199999998
+          ],
+          [
+            106.5547236,
+            10.789101599999999
+          ],
+          [
+            106.5546373,
+            10.788892399999996
+          ],
+          [
+            106.5545857,
+            10.7887386
+          ],
+          [
+            106.5545614,
+            10.788657099999998
+          ],
+          [
+            106.5545225,
+            10.788526200000002
+          ],
+          [
+            106.5544775,
+            10.788378899999998
+          ],
+          [
+            106.5544025,
+            10.7880297
+          ],
+          [
+            106.5543935,
+            10.7879693
+          ],
+          [
+            106.5543306,
+            10.7875482
+          ],
+          [
+            106.5543031,
+            10.787364199999999
+          ],
+          [
+            106.5542988,
+            10.7873354
+          ],
+          [
+            106.5542472,
+            10.786989599999998
+          ],
+          [
+            106.55423330000002,
+            10.786910699999998
+          ],
+          [
+            106.5541846,
+            10.786609899999998
+          ],
+          [
+            106.5541755,
+            10.7865525
+          ],
+          [
+            106.5541314,
+            10.7862441
+          ],
+          [
+            106.5541207,
+            10.786169200000002
+          ],
+          [
+            106.5540173,
+            10.785445899999996
+          ],
+          [
+            106.5538315,
+            10.7843386
+          ],
+          [
+            106.5536362,
+            10.783173499999998
+          ],
+          [
+            106.5535902,
+            10.7827955
+          ],
+          [
+            106.55350070000001,
+            10.7820592
+          ],
+          [
+            106.5534857,
+            10.7819359
+          ],
+          [
+            106.5534396,
+            10.781682
+          ],
+          [
+            106.5532875,
+            10.780844499999999
+          ],
+          [
+            106.55315150000001,
+            10.779949599999998
+          ],
+          [
+            106.5530774,
+            10.779515699999996
+          ],
+          [
+            106.55304620000001,
+            10.7793366
+          ],
+          [
+            106.5530168,
+            10.779180999999998
+          ],
+          [
+            106.5529258,
+            10.778643299999999
+          ],
+          [
+            106.552802,
+            10.7778781
+          ],
+          [
+            106.5527053,
+            10.777168200000002
+          ],
+          [
+            106.5526834,
+            10.7770255
+          ],
+          [
+            106.5526734,
+            10.776943499999998
+          ],
+          [
+            106.5526603,
+            10.7768791
+          ],
+          [
+            106.5526256,
+            10.776652699999998
+          ],
+          [
+            106.5525429,
+            10.7761133
+          ],
+          [
+            106.5525288,
+            10.776021499999999
+          ],
+          [
+            106.5523938,
+            10.7751927
+          ],
+          [
+            106.55234980000002,
+            10.774922699999998
+          ],
+          [
+            106.55228710000002,
+            10.7745076
+          ],
+          [
+            106.5521447,
+            10.773633499999999
+          ],
+          [
+            106.5521045,
+            10.773388700000002
+          ],
+          [
+            106.5520821,
+            10.773252299999996
+          ],
+          [
+            106.55205000000001,
+            10.773033400000001
+          ],
+          [
+            106.5519737,
+            10.772528900000001
+          ],
+          [
+            106.5519385,
+            10.772283699999997
+          ],
+          [
+            106.5518867,
+            10.7719271
+          ],
+          [
+            106.5518651,
+            10.771777899999998
+          ],
+          [
+            106.5518594,
+            10.771758900000002
+          ],
+          [
+            106.5518307,
+            10.7715864
+          ],
+          [
+            106.5517178,
+            10.770777300000002
+          ],
+          [
+            106.5517144,
+            10.770735799999997
+          ],
+          [
+            106.5517071,
+            10.7706805
+          ]
+        ]
+      },
+      "status": "multiple_zones",
+      "cells": [
+        "h28v07:r4430:c3144",
+        "h28v07:r4429:c3144",
+        "h28v07:r4428:c3144",
+        "h28v07:r4428:c3145",
+        "h28v07:r4427:c3145",
+        "h28v07:r4426:c3145",
+        "h28v07:r4425:c3145",
+        "h28v07:r4424:c3145",
+        "h28v07:r4423:c3145",
+        "h28v07:r4422:c3146",
+        "h28v07:r4421:c3146",
+        "h28v07:r4420:c3146",
+        "h28v07:r4422:c3145",
+        "h28v07:r4419:c3146",
+        "h28v07:r4419:c3147",
+        "h28v07:r4418:c3147",
+        "h28v07:r4417:c3147",
+        "h28v07:r4417:c3148",
+        "h28v07:r4416:c3148"
+      ],
+      "zone_id": null,
+      "terrain": {
+        "relative_depression_m": -0.406053423588691,
+        "distance_to_named_waterway_m": 556.0603693918785
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-08",
+      "group": "rain",
+      "raw": "- Đường Võ Văn Vân, đoạn từ số 700 đến 730 (khu vực giao lộ đường Trục Tổ 7).",
+      "parent": null,
+      "road": "Đường Võ Văn Vân",
+      "anchors": [
+        "số 700",
+        "730"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-09",
+      "group": "rain",
+      "raw": "+ Từ giao lộ Võ Thị Hồi đến giao lộ Nguyễn Thị Sóc.",
+      "parent": "Đường Lê Quang Đạo",
+      "road": "Đường Lê Quang Đạo",
+      "anchors": [
+        "Võ Thị Hồi",
+        "Nguyễn Thị Sóc"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5755254604
+        ],
+        [
+          366376600,
+          2092411204,
+          5755254541,
+          5755254614
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-10",
+      "group": "rain",
+      "raw": "+ Giao lộ Lê Quang Đạo - Trần Văn Mười.",
+      "parent": "Đường Lê Quang Đạo",
+      "road": "Lê Quang Đạo",
+      "anchors": [
+        "Trần Văn Mười"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5740180435,
+          5740180436,
+          5755254579
+        ]
+      ],
+      "anchor_node": 5740180436,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5913288,
+          10.8777391
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4378:c3163"
+      ],
+      "zone_id": "ifs:10.86116:106.56638",
+      "terrain": {
+        "relative_depression_m": 2.7403554916381836,
+        "distance_to_named_waterway_m": 3084.543572655501
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-11",
+      "group": "rain",
+      "raw": "- Đường Trần Văn Mười, từ Lê Quang Đạo đến Xuân Thới 2.",
+      "parent": null,
+      "road": "Đường Trần Văn Mười",
+      "anchors": [
+        "Lê Quang Đạo",
+        "Xuân Thới 2"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5740180435,
+          5740180436,
+          5755254579
+        ],
+        [
+          366468912
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-12",
+      "group": "rain",
+      "raw": "- Đường Nguyễn Thị Thử, từ Võ Thị Hồi đến Xuân Thới Sơn 5.",
+      "parent": null,
+      "road": "Đường Nguyễn Thị Thử",
+      "anchors": [
+        "Võ Thị Hồi",
+        "Xuân Thới Sơn 5"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          737199243
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-13",
+      "group": "rain",
+      "raw": "- Đường song hành Quốc lộ 22, từ Đỗ Mười đến Bà Triệu.",
+      "parent": null,
+      "road": "Đường song hành Quốc lộ 22",
+      "anchors": [
+        "Đỗ Mười",
+        "Bà Triệu"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2091954901,
+          4069486218,
+          8141356742
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-14",
+      "group": "rain",
+      "raw": "- Đường Nguyễn Ảnh Thủ, từ Lê Quang Đạo đến Đồng Tâm.",
+      "parent": null,
+      "road": "Đường Nguyễn Ảnh Thủ",
+      "anchors": [
+        "Lê Quang Đạo",
+        "Đồng Tâm"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366423594,
+          3376112279,
+          5755254548,
+          5755254626
+        ],
+        [
+          366429045
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-15",
+      "group": "rain",
+      "raw": "- Đường Bà Triệu, từ giao lộ Quang Trung đến giao lộ Song hành.",
+      "parent": null,
+      "road": "Đường Bà Triệu",
+      "anchors": [
+        "Quang Trung",
+        "Song hành"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366398556
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-16",
+      "group": "rain",
+      "raw": "- Đường Trưng Nữ Vương, từ giao lộ Quang Trung đến giao lộ Đỗ Văn Dậy.",
+      "parent": null,
+      "road": "Đường Trưng Nữ Vương",
+      "anchors": [
+        "Quang Trung",
+        "Đỗ Văn Dậy"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366368737
+        ],
+        [
+          366437427
+        ]
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.5965152,
+            10.888373799999998
+          ],
+          [
+            106.5965303,
+            10.888674200000002
+          ],
+          [
+            106.59656310000001,
+            10.889126799999998
+          ],
+          [
+            106.59658920000001,
+            10.8895776
+          ],
+          [
+            106.5965866,
+            10.889759
+          ],
+          [
+            106.5965956,
+            10.890034
+          ],
+          [
+            106.5966167,
+            10.8906788
+          ],
+          [
+            106.5966178,
+            10.8909555
+          ],
+          [
+            106.5966308,
+            10.8911164
+          ],
+          [
+            106.5966489,
+            10.8912434
+          ],
+          [
+            106.596667,
+            10.8913644
+          ],
+          [
+            106.5967038,
+            10.8914734
+          ],
+          [
+            106.5967639,
+            10.8916273
+          ],
+          [
+            106.5968186,
+            10.8917581
+          ],
+          [
+            106.5969212,
+            10.8920034
+          ],
+          [
+            106.5971597,
+            10.892597799999999
+          ],
+          [
+            106.597279,
+            10.8928923
+          ],
+          [
+            106.5974062,
+            10.8931881
+          ],
+          [
+            106.5977553,
+            10.893962700000001
+          ],
+          [
+            106.5977748,
+            10.894006
+          ]
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4373:c3166",
+        "h28v07:r4372:c3166",
+        "h28v07:r4371:c3166",
+        "h28v07:r4370:c3166"
+      ],
+      "zone_id": "ifs:10.86116:106.56638",
+      "terrain": {
+        "relative_depression_m": 1.815608386310895,
+        "distance_to_named_waterway_m": 1753.1399208692937
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-17",
+      "group": "rain",
+      "raw": "+ Trước số 2539/3A (phường An Phú Đông).",
+      "parent": "Đường Đỗ Mười",
+      "road": "Đường Đỗ Mười",
+      "anchors": [],
+      "area": "phường An Phú Đông",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-18",
+      "group": "rain",
+      "raw": "+ Trước số 139 (phường Tam Bình).",
+      "parent": "Đường Đỗ Mười",
+      "road": "Đường Đỗ Mười",
+      "anchors": [],
+      "area": "phường Tam Bình",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-19",
+      "group": "rain",
+      "raw": "+ Hai bên cầu Bình Phước, trước số 2 (phường Hiệp Bình).",
+      "parent": "Đường Đỗ Mười",
+      "road": "Đường Đỗ Mười",
+      "anchors": [],
+      "area": "phường Hiệp Bình",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-20",
+      "group": "rain",
+      "raw": "+ Trước chợ đầu mối nông sản Thủ Đức, đoạn số 113 (phường Hiệp Bình).",
+      "parent": "Đường Đỗ Mười",
+      "road": "Đường Đỗ Mười",
+      "anchors": [],
+      "area": "phường Hiệp Bình",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-21",
+      "group": "rain",
+      "raw": "+ Giao lộ Đỗ Mười - đường 17.",
+      "parent": "Đường Đỗ Mười",
+      "road": "Đỗ Mười",
+      "anchors": [
+        "đường 17"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-22",
+      "group": "rain",
+      "raw": "- Hầm chui cầu Bến Cát (phường Thới An).",
+      "parent": null,
+      "road": "Hầm chui cầu Bến Cát",
+      "anchors": [],
+      "area": "phường Thới An",
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-23",
+      "group": "rain",
+      "raw": "- Vòng xoay Bình Phước.",
+      "parent": null,
+      "road": "Vòng xoay Bình Phước",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-24",
+      "group": "rain",
+      "raw": "- Hai bên ngã tư Bình Phước (dưới cầu vượt).",
+      "parent": null,
+      "road": "Hai bên ngã tư Bình Phước",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-25",
+      "group": "rain",
+      "raw": "+ Đoạn từ Cầu Trắng đến điểm quay đầu (làn hỗn hợp).",
+      "parent": "Đường Võ Nguyên Giáp",
+      "road": "Đường Võ Nguyên Giáp",
+      "anchors": [
+        "Cầu Trắng",
+        "điểm quay đầu"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-26",
+      "group": "rain",
+      "raw": "+ Đoạn từ điểm quay đầu về cầu Rạch Chiếc.",
+      "parent": "Đường Võ Nguyên Giáp",
+      "road": "Đường Võ Nguyên Giáp",
+      "anchors": [
+        "điểm quay đầu",
+        "cầu Rạch Chiếc"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-27",
+      "group": "rain",
+      "raw": "+ Giao Võ Trường Toản với song hành Võ Nguyên Giáp.",
+      "parent": "Đường Võ Nguyên Giáp",
+      "road": "Võ Trường Toản",
+      "anchors": [
+        "song hành Võ Nguyên Giáp"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          7593976753
+        ]
+      ],
+      "anchor_node": 7593976753,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7481577,
+          10.8031937
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4414:c3239"
+      ],
+      "zone_id": "ifs:10.86116:106.72567",
+      "terrain": {
+        "relative_depression_m": -0.5748443603515625,
+        "distance_to_named_waterway_m": 559.8902954780681
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-28",
+      "group": "rain",
+      "raw": "+ Chân cầu Rạch Chiếc, hướng ra ga Metro Rạch Chiếc (phường An Khánh).",
+      "parent": "Đường Võ Nguyên Giáp",
+      "road": "Đường Võ Nguyên Giáp",
+      "anchors": [],
+      "area": "phường An Khánh",
+      "direction": "hướng ra ga Metro Rạch Chiếc (phường An Khánh",
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "R2",
+      "group": "rain",
+      "raw": "+ Giao lộ Tố Hữu - Mai Chí Thọ.",
+      "parent": "Đường Mai Chí Thọ",
+      "road": "Tố Hữu",
+      "anchors": [
+        "Mai Chí Thọ"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2965462039,
+          2965462040,
+          2965462041,
+          4508052527
+        ]
+      ],
+      "anchor_node": 2965462039,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7168279,
+          10.7713659
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4429:c3224"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": 2.3775999546051025,
+        "distance_to_named_waterway_m": 523.2993515548977
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-30",
+      "group": "rain",
+      "raw": "+ Giao lộ Mai Chí Thọ - Lương Định Của.",
+      "parent": "Đường Mai Chí Thọ",
+      "road": "Mai Chí Thọ",
+      "anchors": [
+        "Lương Định Của"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          745747049,
+          2275303182
+        ]
+      ],
+      "anchor_node": 745747049,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7515421,
+          10.7923671
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4419:c3240"
+      ],
+      "zone_id": "ifs:10.86116:106.72567",
+      "terrain": {
+        "relative_depression_m": -0.9577775001525879,
+        "distance_to_named_waterway_m": 229.28789978926494
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-31",
+      "group": "rain",
+      "raw": "+ Hướng từ Cầu vượt A đến giao lộ Lương Định Của.",
+      "parent": "Đường Mai Chí Thọ",
+      "road": "Đường Mai Chí Thọ",
+      "anchors": [
+        "Cầu vượt A",
+        "Lương Định Của"
+      ],
+      "area": null,
+      "direction": "Hướng từ Cầu vượt A đến giao lộ Lương Định Của",
+      "shared_nodes": [
+        [],
+        [
+          745747049,
+          2275303182
+        ]
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-32",
+      "group": "rain",
+      "raw": "+ Giao Phạm Văn Đồng.",
+      "parent": "Đường Tô Ngọc Vân",
+      "road": "Đường Tô Ngọc Vân",
+      "anchors": [
+        "Phạm Văn Đồng"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          3349899913,
+          3349899914,
+          9297896271,
+          9297896272
+        ]
+      ],
+      "anchor_node": 9297896271,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.751291,
+          10.8535093
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4390:c3240"
+      ],
+      "zone_id": "ifs:10.86116:106.72567",
+      "terrain": {
+        "relative_depression_m": 2.3790221214294434,
+        "distance_to_named_waterway_m": 738.5911287438742
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-33",
+      "group": "rain",
+      "raw": "+ Giao Linh Đông.",
+      "parent": "Đường Tô Ngọc Vân",
+      "road": "Đường Tô Ngọc Vân",
+      "anchors": [
+        "Linh Đông"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366383433
+        ]
+      ],
+      "anchor_node": 366383433,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7500166,
+          10.8567854
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4388:c3240"
+      ],
+      "zone_id": "ifs:10.86116:106.72567",
+      "terrain": {
+        "relative_depression_m": 0.5137777328491211,
+        "distance_to_named_waterway_m": 1194.6389031741019
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-34",
+      "group": "rain",
+      "raw": "+ Giao đường 35 (phường Linh Tây).",
+      "parent": "Đường Tô Ngọc Vân",
+      "road": "Đường Tô Ngọc Vân",
+      "anchors": [
+        "đường 35"
+      ],
+      "area": "phường Linh Tây",
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-35",
+      "group": "rain",
+      "raw": "- Đường Phạm Văn Đồng - Linh Đông.",
+      "parent": null,
+      "road": "Đường Phạm Văn Đồng",
+      "anchors": [
+        "Linh Đông"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5750623147,
+          6669721265
+        ]
+      ],
+      "anchor_node": 6669721265,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7438175,
+          10.8414337
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4396:c3237"
+      ],
+      "zone_id": "ifs:10.86116:106.72567",
+      "terrain": {
+        "relative_depression_m": 0.3880887031555176,
+        "distance_to_named_waterway_m": 279.12340002051434
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-36",
+      "group": "rain",
+      "raw": "- Số 69 Trịnh Thị Dối (xã Đông Thạnh).",
+      "parent": null,
+      "road": "Số 69 Trịnh Thị Dối",
+      "anchors": [],
+      "area": "xã Đông Thạnh",
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-37",
+      "group": "rain",
+      "raw": "- Đường Võ Chí Công - đường số 5.",
+      "parent": null,
+      "road": "Đường Võ Chí Công",
+      "anchors": [
+        "đường số 5"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-38",
+      "group": "rain",
+      "raw": "- Giao lộ Thảo Điền - Quốc Hương.",
+      "parent": null,
+      "road": "Thảo Điền",
+      "anchors": [
+        "Quốc Hương"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-39",
+      "group": "rain",
+      "raw": "- Đường Đỗ Xuân Hợp - Tây Hòa.",
+      "parent": null,
+      "road": "Đường Đỗ Xuân Hợp",
+      "anchors": [
+        "Tây Hòa"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5740227944
+        ]
+      ],
+      "anchor_node": 5740227944,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7692227,
+          10.8244355
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4404:c3249"
+      ],
+      "zone_id": "ifs:10.86116:106.80531",
+      "terrain": {
+        "relative_depression_m": 1.5108442306518555,
+        "distance_to_named_waterway_m": 660.0319400018843
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-40",
+      "group": "rain",
+      "raw": "- Đường số 2 (phường Thủ Đức).",
+      "parent": null,
+      "road": "Đường số 2",
+      "anchors": [],
+      "area": "phường Thủ Đức",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-41",
+      "group": "rain",
+      "raw": "- Đường Tạ Quang Bửu, từ Võ Liêm Sơn đến Cao Lỗ.",
+      "parent": null,
+      "road": "Đường Tạ Quang Bửu",
+      "anchors": [
+        "Võ Liêm Sơn",
+        "Cao Lỗ"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          1757002987,
+          11829964324
+        ],
+        [
+          1756985835
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-42",
+      "group": "rain",
+      "raw": "- Chợ Thủ Đức.",
+      "parent": null,
+      "road": "Chợ Thủ Đức",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-43",
+      "group": "rain",
+      "raw": "- Đường Lý Tế Xuyên.",
+      "parent": null,
+      "road": "Đường Lý Tế Xuyên",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-44",
+      "group": "rain",
+      "raw": "- Cổng KCN Sóng Thần.",
+      "parent": null,
+      "road": "Cổng KCN Sóng Thần",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-45",
+      "group": "rain",
+      "raw": "- Đường ĐT743A - Mỹ Phước Tân Vạn.",
+      "parent": null,
+      "road": "Đường ĐT743A",
+      "anchors": [
+        "Mỹ Phước Tân Vạn"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-46",
+      "group": "rain",
+      "raw": "- Đường Lê Văn Việt, từ giao lộ Đình Phong Phú đến giao lộ Lã Xuân Oai.",
+      "parent": null,
+      "road": "Đường Lê Văn Việt",
+      "anchors": [
+        "Đình Phong Phú",
+        "Lã Xuân Oai"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          5811572062
+        ],
+        [
+          3110290720,
+          6783754850
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-47",
+      "group": "rain",
+      "raw": "- Đường Nguyễn Xiển, từ số 581 (khu Vinhomes Grand Park) đến cầu Gò Công.",
+      "parent": null,
+      "road": "Đường Nguyễn Xiển",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-48",
+      "group": "rain",
+      "raw": "- Quốc lộ 50, đoạn từ Nguyễn Văn Linh về cầu Chánh Hưng.",
+      "parent": null,
+      "road": "Quốc lộ 50",
+      "anchors": [
+        "Nguyễn Văn Linh",
+        "cầu Chánh Hưng"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366413935,
+          366441458,
+          2209481076,
+          2210752469
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-49",
+      "group": "rain",
+      "raw": "- Đường Văn Tiến Dũng.",
+      "parent": null,
+      "road": "Đường Văn Tiến Dũng",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-50",
+      "group": "rain",
+      "raw": "- Đường Nguyễn Văn Tạo, từ cầu Kênh Lộ đến cầu Rạch Chim (xã Hiệp Phước).",
+      "parent": null,
+      "road": "Đường Nguyễn Văn Tạo",
+      "anchors": [
+        "cầu Kênh Lộ",
+        "cầu Rạch Chim"
+      ],
+      "area": "xã Hiệp Phước",
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-51",
+      "group": "rain",
+      "raw": "- Giao lộ Nguyễn Bình - Lê Văn Lương (xã Hiệp Phước).",
+      "parent": null,
+      "road": "Nguyễn Bình",
+      "anchors": [
+        "Lê Văn Lương"
+      ],
+      "area": "xã Hiệp Phước",
+      "direction": null,
+      "shared_nodes": [
+        [
+          366387687
+        ]
+      ],
+      "anchor_node": 366387687,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7000797,
+          10.6810642
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4473:c3216"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -0.31546664237976074,
+        "distance_to_named_waterway_m": 334.925034160765
+      },
+      "history": []
+    },
+    {
+      "site_id": "R3",
+      "group": "rain",
+      "raw": "- Đường Huỳnh Tấn Phát - Phú Thuận.",
+      "parent": null,
+      "road": "Đường Huỳnh Tấn Phát",
+      "anchors": [
+        "Phú Thuận"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          1768341197,
+          2304474790,
+          2345118592,
+          5788866001
+        ]
+      ],
+      "anchor_node": 1768341197,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7319535,
+          10.7307983
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4449:c3231"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -0.5927112102508545,
+        "distance_to_named_waterway_m": 360.9591606584438
+      },
+      "history": [
+        {
+          "id": "HOT-1022-HTP",
+          "date": "2025-10-22",
+          "slot": 5,
+          "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+          "published": null
+        },
+        {
+          "id": "HOT-1106-HTP",
+          "date": "2025-11-06",
+          "slot": 5,
+          "source": "https://baotintuc.vn/tp-ho-chi-minh-am-long-hinh-anh-csgt-ho-tro-nguoi-dan-qua-diem-ngap-post791987.html",
+          "published": null
+        },
+        {
+          "id": "NEWS-1105-HTP-PT-CAND",
+          "date": "2025-11-05",
+          "slot": 5,
+          "source": "https://cand.vn/xa-hoi/mua-lon-va-trieu-cuong-nhan-chim-nhieu-tuyen-duong-tai-tp-ho-chi-minh-i787113/",
+          "published": "2025-11-05 18:24"
+        },
+        {
+          "id": "NEWS-1121-HTP-PT-TN",
+          "date": "2025-11-21",
+          "slot": 5,
+          "source": "https://thanhnien.vn/trieu-cuong-nhan-chim-nhieu-tuyen-duong-o-tphcm-nguoi-dan-vat-va-loi-nuoc-ve-nha-185251121141548451.htm",
+          "published": "2025-11-21 20:14"
+        }
+      ]
+    },
+    {
+      "site_id": "CSGT-rain-53",
+      "group": "rain",
+      "raw": "+ Đoạn trước công trình sửa chữa cầu Ông Lớn, hướng từ Phạm Hùng đi Nguyễn Hữu Thọ (cả làn SF và SM).",
+      "parent": "Đường Nguyễn Văn Linh",
+      "road": "Đường Nguyễn Văn Linh",
+      "anchors": [],
+      "area": null,
+      "direction": "hướng từ Phạm Hùng đi Nguyễn Hữu Thọ (cả làn SF và SM",
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-54",
+      "group": "rain",
+      "raw": "+ Làn SF, từ giao lộ Phạm Văn Nghị đến cầu Cả Cấm.",
+      "parent": "Đường Nguyễn Văn Linh",
+      "road": "Đường Nguyễn Văn Linh",
+      "anchors": [
+        "Phạm Văn Nghị",
+        "cầu Cả Cấm"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366378712,
+          735998172,
+          2210761094,
+          2210787216,
+          4131935832,
+          4131935833
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-55",
+      "group": "rain",
+      "raw": "- Đường D1, từ giao lộ D1 - D6 đến điểm nối vào Nguyễn Văn Linh (gồm cầu chui RMIT).",
+      "parent": null,
+      "road": "Đường D1",
+      "anchors": [
+        "D1 - D6",
+        "điểm nối vào Nguyễn Văn Linh"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-56",
+      "group": "rain",
+      "raw": "- Đường D6, từ Nguyễn Hữu Thọ đến giao lộ D1 - D6.",
+      "parent": null,
+      "road": "Đường D6",
+      "anchors": [
+        "Nguyễn Hữu Thọ",
+        "D1 - D6"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2479665112,
+          2479665560,
+          2937100258,
+          2937100259
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-57",
+      "group": "rain",
+      "raw": "- Đường Hoàng Trọng Mậu, từ giao lộ D6 đến cầu D1 Him Lam.",
+      "parent": null,
+      "road": "Đường Hoàng Trọng Mậu",
+      "anchors": [
+        "D6",
+        "cầu D1 Him Lam"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2937100254,
+          6435398705
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-58",
+      "group": "rain",
+      "raw": "- Đường Đặng Thùy Trâm (phường Bình Lợi Trung).",
+      "parent": null,
+      "road": "Đường Đặng Thùy Trâm",
+      "anchors": [],
+      "area": "phường Bình Lợi Trung",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-59",
+      "group": "rain",
+      "raw": "- Đường Ung Văn Khiêm, từ Nguyễn Gia Trí đến Điện Biên Phủ.",
+      "parent": null,
+      "road": "Đường Ung Văn Khiêm",
+      "anchors": [
+        "Nguyễn Gia Trí",
+        "Điện Biên Phủ"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366376129
+        ],
+        [
+          728690586,
+          728705748,
+          1497313031
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-60",
+      "group": "rain",
+      "raw": "- Đường Nguyễn Văn Khối, từ Lê Văn Thọ đến trước Ủy ban nhân dân phường Thông Tây Hội.",
+      "parent": null,
+      "road": "Đường Nguyễn Văn Khối",
+      "anchors": [
+        "Lê Văn Thọ",
+        "trước Ủy ban nhân dân phường Thông Tây Hội"
+      ],
+      "area": "phường Thông Tây Hội",
+      "direction": null,
+      "shared_nodes": [
+        [
+          366432007
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-61",
+      "group": "rain",
+      "raw": "+ Đoạn từ hẻm 2695 đến giao lộ Lê Bôi.",
+      "parent": "Đường Phạm Thế Hiển",
+      "road": "Đường Phạm Thế Hiển",
+      "anchors": [
+        "hẻm 2695",
+        "Lê Bôi"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        [
+          366413534
+        ]
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-62",
+      "group": "rain",
+      "raw": "+ Chân cầu Bà Tàng, trước số 2377.",
+      "parent": "Đường Phạm Thế Hiển",
+      "road": "Đường Phạm Thế Hiển",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-63",
+      "group": "rain",
+      "raw": "+ Số 534 (xã Tân An Hội).",
+      "parent": "Đường Phan Văn Khải",
+      "road": "Đường Phan Văn Khải",
+      "anchors": [],
+      "area": "xã Tân An Hội",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-64",
+      "group": "rain",
+      "raw": "+ Số 437 (xã Tân An Hội).",
+      "parent": "Đường Phan Văn Khải",
+      "road": "Đường Phan Văn Khải",
+      "anchors": [],
+      "area": "xã Tân An Hội",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-65",
+      "group": "rain",
+      "raw": "+ Số 124 (xã Củ Chi).",
+      "parent": "Đường Phan Văn Khải",
+      "road": "Đường Phan Văn Khải",
+      "anchors": [],
+      "area": "xã Củ Chi",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-66",
+      "group": "rain",
+      "raw": "+ Hướng từ ngã 3 trường tiểu học An Tây đến chợ An Tây.",
+      "parent": "Đường ĐT744",
+      "road": "Đường ĐT744",
+      "anchors": [
+        "ngã 3 trường tiểu học An Tây",
+        "chợ An Tây"
+      ],
+      "area": null,
+      "direction": "Hướng từ ngã 3 trường tiểu học An Tây đến chợ An Tây",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-67",
+      "group": "rain",
+      "raw": "+ Hướng từ ngã 3 Rạch Bắp đến đầu chợ Bưng Còng.",
+      "parent": "Đường ĐT744",
+      "road": "Đường ĐT744",
+      "anchors": [
+        "ngã 3 Rạch Bắp",
+        "đầu chợ Bưng Còng"
+      ],
+      "area": null,
+      "direction": "Hướng từ ngã 3 Rạch Bắp đến đầu chợ Bưng Còng",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-68",
+      "group": "rain",
+      "raw": "- Đường Bùi Thanh Khiết, từ giao lộ Nguyễn Hữu Trí đến giao lộ Bình Thuận - Chợ Đệm (xã Tân Nhựt).",
+      "parent": null,
+      "road": "Đường Bùi Thanh Khiết",
+      "anchors": [
+        "Nguyễn Hữu Trí",
+        "Bình Thuận - Chợ Đệm"
+      ],
+      "area": "xã Tân Nhựt",
+      "direction": null,
+      "shared_nodes": [
+        [
+          366450035,
+          5767087883
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-69",
+      "group": "rain",
+      "raw": "- Đường Trịnh Quang Nghị, từ Nguyễn Văn Linh đến cầu Ba Tơ.",
+      "parent": null,
+      "road": "Đường Trịnh Quang Nghị",
+      "anchors": [
+        "Nguyễn Văn Linh",
+        "cầu Ba Tơ"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          1614510692,
+          2212349317,
+          2214115331,
+          6786353034
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-70",
+      "group": "rain",
+      "raw": "- Đường Mã Lò, từ Mã Lò đến Hương lộ 2.",
+      "parent": null,
+      "road": "Đường Mã Lò",
+      "anchors": [
+        "Mã Lò",
+        "Hương lộ 2"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366370213,
+          366370783,
+          366372692,
+          366380299,
+          366385389,
+          366390346,
+          366399219,
+          366403924,
+          366409863,
+          366413504,
+          366422654,
+          366425080,
+          366426687,
+          366430896,
+          366432057,
+          366438029,
+          366440626,
+          366449019,
+          366450603,
+          366452057,
+          366464357,
+          366466468,
+          366473928,
+          366476460,
+          3072456483,
+          4550470968,
+          4582296874,
+          4952170141,
+          4952170174,
+          4952170694,
+          4983154720,
+          4983154886,
+          4992051357,
+          5006654156,
+          5009735608,
+          5009735615,
+          5009735617,
+          5009736448,
+          5009736450,
+          5009736453,
+          5009736522,
+          5009736524,
+          5011011879,
+          5011071504,
+          5011072676,
+          5021688598,
+          5021688608,
+          5021688614,
+          5021688616,
+          5755051713,
+          5755051716,
+          5755051719,
+          5755057121,
+          5755057130,
+          5755057147,
+          5755057217,
+          5755057321,
+          5755652477,
+          5755652478,
+          5757457886,
+          5757475364,
+          5757475384,
+          5757475390,
+          5757475391,
+          5757475399,
+          5757816898,
+          5757816904,
+          5762760944,
+          5762760966,
+          5762760988,
+          5764898169,
+          5764898182,
+          5764898208,
+          5764898217,
+          5764929744,
+          5767081343,
+          5767081567,
+          5767623219,
+          5767623248,
+          5767677855,
+          5767677867,
+          5769510067,
+          5769510080,
+          5769581823,
+          5769622351,
+          5769630726,
+          5769838505,
+          5785454771,
+          5785735214,
+          5785773664,
+          5798150050,
+          6712222433,
+          6735752561,
+          6735752564,
+          6735777925,
+          6735777926,
+          6736043194,
+          6736043195,
+          6737284113,
+          6737284114,
+          6737284115,
+          6737284116,
+          6737284117,
+          6737284118,
+          6737284119,
+          6737284120,
+          6740301575,
+          8360586285,
+          10296899628,
+          11263901288,
+          11758359262,
+          11758401290,
+          11775271685,
+          12552549428,
+          12552549429,
+          12552549432,
+          13046986478
+        ],
+        [
+          366372692
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-rain-71",
+      "group": "rain",
+      "raw": "- Đường Bình Trị Đông - Chiến Lược.",
+      "parent": null,
+      "road": "Đường Bình Trị Đông",
+      "anchors": [
+        "Chiến Lược"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366424466
+        ]
+      ],
+      "anchor_node": 366424466,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6100033,
+          10.7614068
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4434:c3172"
+      ],
+      "zone_id": "ifs:10.79086:106.63130",
+      "terrain": {
+        "relative_depression_m": 1.8872003555297852,
+        "distance_to_named_waterway_m": 1196.953068165684
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-rain-72",
+      "group": "rain",
+      "raw": "+ Km43+300 đến Km43+800 (phường Phú Mỹ, hướng từ Đồng Nai về P. Phú Mỹ).",
+      "parent": "Quốc lộ 51",
+      "road": "Quốc lộ 51",
+      "anchors": [],
+      "area": "phường Phú Mỹ",
+      "direction": "hướng từ Đồng Nai về P",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-73",
+      "group": "rain",
+      "raw": "+ Km44+300 đến Km44+600 (phường Phú Mỹ, hướng từ Đồng Nai về phường Phú Mỹ).",
+      "parent": "Quốc lộ 51",
+      "road": "Quốc lộ 51",
+      "anchors": [],
+      "area": "phường Phú Mỹ",
+      "direction": "hướng từ Đồng Nai về phường Phú Mỹ",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-74",
+      "group": "rain",
+      "raw": "+ Km49+100 đến Km49+700 (phường Tân Phước, hướng đi Đồng Nai).",
+      "parent": "Quốc lộ 51",
+      "road": "Quốc lộ 51",
+      "anchors": [],
+      "area": "phường Tân Phước",
+      "direction": "hướng đi Đồng Nai",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-75",
+      "group": "rain",
+      "raw": "+ Km52+300 đến Km52+800 (ngã tư Hội Bài, phường Tân Hải, hướng đi Đồng Nai).",
+      "parent": "Quốc lộ 51",
+      "road": "Quốc lộ 51",
+      "anchors": [],
+      "area": "phường Tân Hải",
+      "direction": "hướng đi Đồng Nai",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-76",
+      "group": "rain",
+      "raw": "+ Km68+900 đến Km69+400 (phường Phước Thắng, hướng từ Vũng Tàu đi Bà Rịa).",
+      "parent": "Quốc lộ 51",
+      "road": "Quốc lộ 51",
+      "anchors": [],
+      "area": "phường Phước Thắng",
+      "direction": "hướng từ Vũng Tàu đi Bà Rịa",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-77",
+      "group": "rain",
+      "raw": "+ Km73+500 (ngã tư Èo Ông Từ, phường Phước Thắng, hướng từ Bà Rịa đi Vũng Tàu).",
+      "parent": "Quốc lộ 51",
+      "road": "Quốc lộ 51",
+      "anchors": [],
+      "area": "phường Phước Thắng",
+      "direction": "hướng từ Bà Rịa đi Vũng Tàu",
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-rain-78",
+      "group": "rain",
+      "raw": "- Đường Lê Hồng Phong nối dài.",
+      "parent": null,
+      "road": "Đường Lê Hồng Phong nối dài",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-79",
+      "group": "rain",
+      "raw": "- Đường 30/4, đoạn từ cảng Dầu khí đến chợ Thắng Nhất.",
+      "parent": null,
+      "road": "Đường 30/4",
+      "anchors": [
+        "cảng Dầu khí",
+        "chợ Thắng Nhất"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-rain-80",
+      "group": "rain",
+      "raw": "- Đường 2/9.",
+      "parent": null,
+      "road": "Đường 2/9",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-rain-81",
+      "group": "rain",
+      "raw": "- Đường Nguyễn An Ninh.",
+      "parent": null,
+      "road": "Đường Nguyễn An Ninh",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-82",
+      "group": "rain",
+      "raw": "- Đường Trương Công Định.",
+      "parent": null,
+      "road": "Đường Trương Công Định",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-rain-83",
+      "group": "rain",
+      "raw": "- Đường Nguyễn Tất Thành (xã Long Hải).",
+      "parent": null,
+      "road": "Đường Nguyễn Tất Thành",
+      "anchors": [],
+      "area": "xã Long Hải",
+      "direction": null,
+      "status": "outside_old_city"
+    },
+    {
+      "site_id": "CSGT-tide-01",
+      "group": "tide",
+      "raw": "+ Đoạn song hành, hướng từ Hưng Nhơn về Dương Đình Cúc.",
+      "parent": "Đường Lê Khả Phiêu",
+      "road": "Đường Lê Khả Phiêu",
+      "anchors": [],
+      "area": null,
+      "direction": "hướng từ Hưng Nhơn về Dương Đình Cúc",
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-02",
+      "group": "tide",
+      "raw": "+ Giao Hoàng Đạo Thúy, hướng từ Nguyễn Văn Linh đi cầu Bình Điền.",
+      "parent": "Đường Lê Khả Phiêu",
+      "road": "Đường Lê Khả Phiêu",
+      "anchors": [
+        "Hoàng Đạo Thúy"
+      ],
+      "area": null,
+      "direction": "hướng từ Nguyễn Văn Linh đi cầu Bình Điền",
+      "shared_nodes": [
+        [
+          2212444895
+        ]
+      ],
+      "anchor_node": 2212444895,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5968448,
+          10.6967772
+        ]
+      },
+      "status": "candidate",
+      "cells": [
+        "h28v07:r4465:c3166"
+      ],
+      "zone_id": "ifs:10.72056:106.53710",
+      "terrain": {
+        "relative_depression_m": -0.3833775520324707,
+        "distance_to_named_waterway_m": 257.75271031364633
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-tide-03",
+      "group": "tide",
+      "raw": "- Đường Bến Nghé, số 4 (phường Tân Thuận).",
+      "parent": null,
+      "road": "Đường Bến Nghé",
+      "anchors": [],
+      "area": "phường Tân Thuận",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "T2",
+      "group": "tide",
+      "raw": "- Đường Trần Xuân Soạn, từ Huỳnh Tấn Phát đến Lâm Văn Bền.",
+      "parent": null,
+      "road": "Đường Trần Xuân Soạn",
+      "anchors": [
+        "Huỳnh Tấn Phát",
+        "Lâm Văn Bền"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          1767857978
+        ],
+        [
+          366466532
+        ]
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            106.7158332,
+            10.7518694
+          ],
+          [
+            106.7159145,
+            10.7518675
+          ],
+          [
+            106.7164047,
+            10.7518631
+          ],
+          [
+            106.7169184,
+            10.751871
+          ],
+          [
+            106.7170129,
+            10.7518712
+          ],
+          [
+            106.7171332,
+            10.7518786
+          ],
+          [
+            106.7172499,
+            10.7518918
+          ],
+          [
+            106.7173607,
+            10.7519141
+          ],
+          [
+            106.7174712,
+            10.7519418
+          ],
+          [
+            106.717578,
+            10.7519735
+          ],
+          [
+            106.7176651,
+            10.7520031
+          ],
+          [
+            106.717711,
+            10.752023
+          ],
+          [
+            106.7177729,
+            10.7520499
+          ],
+          [
+            106.7179057,
+            10.7521197
+          ],
+          [
+            106.718013,
+            10.7521816
+          ],
+          [
+            106.7180835,
+            10.7522226
+          ],
+          [
+            106.7181379,
+            10.7522541
+          ],
+          [
+            106.7181791,
+            10.7522769
+          ],
+          [
+            106.7182154,
+            10.7522977
+          ],
+          [
+            106.7184028,
+            10.752398
+          ],
+          [
+            106.7186718,
+            10.7525638
+          ],
+          [
+            106.71905,
+            10.7527875
+          ],
+          [
+            106.7193474,
+            10.7529814
+          ],
+          [
+            106.7195904,
+            10.75316
+          ],
+          [
+            106.7196341,
+            10.7532018
+          ],
+          [
+            106.7196599,
+            10.7532265
+          ],
+          [
+            106.7197189,
+            10.753291
+          ],
+          [
+            106.7197658,
+            10.7533503
+          ],
+          [
+            106.7203638,
+            10.7541008
+          ],
+          [
+            106.7204068,
+            10.7541556
+          ],
+          [
+            106.7204651,
+            10.7542575
+          ],
+          [
+            106.7206363,
+            10.7545566
+          ],
+          [
+            106.7206983,
+            10.7546657
+          ],
+          [
+            106.7207729,
+            10.7548051
+          ],
+          [
+            106.7208779,
+            10.7549852
+          ],
+          [
+            106.7209861,
+            10.7552454
+          ],
+          [
+            106.7210507,
+            10.7553865
+          ],
+          [
+            106.7211726,
+            10.7556517
+          ],
+          [
+            106.7212772,
+            10.7558794
+          ]
+        ]
+      },
+      "status": "reviewed",
+      "anchor_node": 366408843,
+      "cells": [
+        "h28v07:r4439:c3223",
+        "h28v07:r4439:c3224",
+        "h28v07:r4438:c3224",
+        "h28v07:r4438:c3225",
+        "h28v07:r4437:c3225",
+        "h28v07:r4437:c3226"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -0.45905811456901663,
+        "distance_to_named_waterway_m": 56.20501753509147
+      },
+      "history": [
+        {
+          "id": "HOT-1022-TXS",
+          "date": "2025-10-22",
+          "slot": 5,
+          "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tphcm-ngap-sau-nguoi-dan-bi-bom-ve-nha-18525102218323764.htm",
+          "published": null
+        },
+        {
+          "id": "NEWS-1021-TXS-TT1",
+          "date": "2025-10-21",
+          "slot": 5,
+          "source": "https://thanhnien.vn/trieu-cuong-dang-cao-duong-tran-xuan-soan-o-tphcm-lai-bien-thanh-song-185251021174635874.htm",
+          "published": "2025-10-21 19:29"
+        },
+        {
+          "id": "NEWS-1105-TXS-TT1",
+          "date": "2025-11-05",
+          "slot": 5,
+          "source": "https://lifestyle.zingnews.vn/trieu-cuong-dang-cao-tai-tphcm-gio-tan-tam-xe-chet-may-la-liet-post1600127.html",
+          "published": "2025-11-05 21:31"
+        },
+        {
+          "id": "PUB-1106-TXS",
+          "date": "2025-11-06",
+          "slot": 5,
+          "source": "https://thanhnien.vn/canh-khu-nam-tphcm-ngap-sau-trieu-cuong-vuot-lich-su-nhin-tu-tren-cao-185251106175213532.htm",
+          "published": null
+        }
+      ]
+    },
+    {
+      "site_id": "T3",
+      "group": "tide",
+      "raw": "+ Giao lộ Nguyễn Thị Thập - Tân Mỹ.",
+      "parent": "Đường Nguyễn Thị Thập",
+      "road": "Nguyễn Thị Thập",
+      "anchors": [
+        "Tân Mỹ"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2304554792,
+          2345127334,
+          6759586065,
+          6759586066
+        ]
+      ],
+      "anchor_node": 2304554792,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7183624,
+          10.7381708
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4445:c3224"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": 0.3114664554595947,
+        "distance_to_named_waterway_m": 304.37040547696387
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-tide-06",
+      "group": "tide",
+      "raw": "+ Giao lộ Nguyễn Thị Thập - Lê Văn Lương.",
+      "parent": "Đường Nguyễn Thị Thập",
+      "road": "Nguyễn Thị Thập",
+      "anchors": [
+        "Lê Văn Lương"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2304882869,
+          2304882873
+        ]
+      ],
+      "anchor_node": 2304882873,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7035591,
+          10.7398574
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4444:c3217"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -1.483466625213623,
+        "distance_to_named_waterway_m": 381.50342526999
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-tide-07",
+      "group": "tide",
+      "raw": "+ Đoạn qua xã Nhà Bè.",
+      "parent": "Đường Lê Văn Lương",
+      "road": "Đường Lê Văn Lương",
+      "anchors": [],
+      "area": "xã Nhà Bè",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-08",
+      "group": "tide",
+      "raw": "+ Khoảng 250m trước công trình cầu Rạch Tôm, hướng từ Thành phố Hồ Chí Minh đi Tây Ninh.",
+      "parent": "Đường Lê Văn Lương",
+      "road": "Đường Lê Văn Lương",
+      "anchors": [],
+      "area": null,
+      "direction": "hướng từ Thành phố Hồ Chí Minh đi Tây Ninh",
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-09",
+      "group": "tide",
+      "raw": "+ Giao Phạm Hữu Lầu.",
+      "parent": "Đường Huỳnh Tấn Phát",
+      "road": "Đường Huỳnh Tấn Phát",
+      "anchors": [
+        "Phạm Hữu Lầu"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          6622948515
+        ]
+      ],
+      "anchor_node": 6622948515,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7375904,
+          10.7051983
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4461:c3234"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -0.7537775039672852,
+        "distance_to_named_waterway_m": 681.5055241668729
+      },
+      "history": [
+        {
+          "id": "HOT-1106-PHL",
+          "date": "2025-11-06",
+          "slot": 5,
+          "source": "https://znews.vn/trieu-cuong-vuot-dinh-lich-su-tphcm-chim-trong-bien-nuoc-post1600675.html",
+          "published": null
+        }
+      ]
+    },
+    {
+      "site_id": "CSGT-tide-10",
+      "group": "tide",
+      "raw": "+ Giao Hoàng Quốc Việt.",
+      "parent": "Đường Huỳnh Tấn Phát",
+      "road": "Đường Huỳnh Tấn Phát",
+      "anchors": [
+        "Hoàng Quốc Việt"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          10709291220,
+          10709291221
+        ]
+      ],
+      "anchor_node": 10709291221,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7370134,
+          10.714297
+        ]
+      },
+      "status": "candidate",
+      "cells": [
+        "h28v07:r4457:c3233"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -0.31431102752685547,
+        "distance_to_named_waterway_m": 515.2430583880683
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-tide-11",
+      "group": "tide",
+      "raw": "+ Giao Hoàng Quốc Việt, hướng từ Phạm Hữu Lầu về Nguyễn Lương Bằng.",
+      "parent": "Đường Nguyễn Lương Bằng",
+      "road": "Đường Nguyễn Lương Bằng",
+      "anchors": [
+        "Hoàng Quốc Việt"
+      ],
+      "area": null,
+      "direction": "hướng từ Phạm Hữu Lầu về Nguyễn Lương Bằng",
+      "shared_nodes": [
+        [
+          1628403164,
+          7791472586,
+          12395375951
+        ]
+      ],
+      "anchor_node": 12395375951,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7314075,
+          10.7131075
+        ]
+      },
+      "status": "candidate",
+      "cells": [
+        "h28v07:r4457:c3231"
+      ],
+      "zone_id": "ifs:10.72056:106.69611",
+      "terrain": {
+        "relative_depression_m": -1.0215108394622803,
+        "distance_to_named_waterway_m": 165.6776693539539
+      },
+      "history": []
+    },
+    {
+      "site_id": "CSGT-tide-12",
+      "group": "tide",
+      "raw": "+ Giao Phạm Hữu Lầu.",
+      "parent": "Đường Nguyễn Lương Bằng",
+      "road": "Đường Nguyễn Lương Bằng",
+      "anchors": [
+        "Phạm Hữu Lầu"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-tide-13",
+      "group": "tide",
+      "raw": "- Đường Phạm Hữu Lầu, từ giao lộ Huỳnh Tấn Phát đến cầu Phước Long.",
+      "parent": null,
+      "road": "Đường Phạm Hữu Lầu",
+      "anchors": [
+        "Huỳnh Tấn Phát",
+        "cầu Phước Long"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          6622948515
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-tide-14",
+      "group": "tide",
+      "raw": "- Đường Nguyễn Hữu Thọ, từ giao lộ Phạm Hữu Lầu đến cầu Rạch Dĩa 2 (hướng từ xã Nhà Bè vào trung tâm).",
+      "parent": null,
+      "road": "Đường Nguyễn Hữu Thọ",
+      "anchors": [
+        "Phạm Hữu Lầu",
+        "cầu Rạch Dĩa 2"
+      ],
+      "area": "xã Nhà Bè vào trung tâm",
+      "direction": "hướng từ xã Nhà Bè vào trung tâm",
+      "shared_nodes": [
+        [
+          366404080,
+          714567126,
+          5811530880
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-tide-15",
+      "group": "tide",
+      "raw": "- Đường Nguyễn Bình, từ giao lộ Huỳnh Tấn Phát đến cầu Mương Chuối.",
+      "parent": null,
+      "road": "Đường Nguyễn Bình",
+      "anchors": [
+        "Huỳnh Tấn Phát",
+        "cầu Mương Chuối"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366420500,
+          6970640676,
+          12603332632,
+          12603332633
+        ],
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-tide-16",
+      "group": "tide",
+      "raw": "- Đường Lê Thị Tám (xã Hiệp Phước).",
+      "parent": null,
+      "road": "Đường Lê Thị Tám",
+      "anchors": [],
+      "area": "xã Hiệp Phước",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-17",
+      "group": "tide",
+      "raw": "- Đường Nguyễn Văn Quỳ, hai bên hông cầu Phú Mỹ.",
+      "parent": null,
+      "road": "Đường Nguyễn Văn Quỳ",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-18",
+      "group": "tide",
+      "raw": "- Đường Gò Công.",
+      "parent": null,
+      "road": "Đường Gò Công",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-19",
+      "group": "tide",
+      "raw": "- Đường Phan Phú Tiên.",
+      "parent": null,
+      "road": "Đường Phan Phú Tiên",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-20",
+      "group": "tide",
+      "raw": "- Đường Võ Văn Kiệt, từ Phạm Phú Thứ đến Bình Tiên.",
+      "parent": null,
+      "road": "Đường Võ Văn Kiệt",
+      "anchors": [
+        "Phạm Phú Thứ",
+        "Bình Tiên"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2358076632,
+          4613947554,
+          6736652014
+        ],
+        [
+          5764926113,
+          11824610436
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-tide-21",
+      "group": "tide",
+      "raw": "- Đường Phạm Phú Thứ, từ Võ Văn Kiệt đến Phạm Văn Chí.",
+      "parent": null,
+      "road": "Đường Phạm Phú Thứ",
+      "anchors": [
+        "Võ Văn Kiệt",
+        "Phạm Văn Chí"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2358076632,
+          4613947554,
+          6736652014
+        ],
+        [
+          5764989562
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-tide-22",
+      "group": "tide",
+      "raw": "- Đường Song Hành Lớn (phường Bình Phú).",
+      "parent": null,
+      "road": "Đường Song Hành Lớn",
+      "anchors": [],
+      "area": "phường Bình Phú",
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-tide-23",
+      "group": "tide",
+      "raw": "- Giao lộ Trần Văn Kiểu - đường 32.",
+      "parent": null,
+      "road": "Trần Văn Kiểu",
+      "anchors": [
+        "đường 32"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        []
+      ],
+      "status": "missing_anchor"
+    },
+    {
+      "site_id": "CSGT-tide-24",
+      "group": "tide",
+      "raw": "- Chân cầu Lò Gốm.",
+      "parent": null,
+      "road": "Chân cầu Lò Gốm",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-tide-25",
+      "group": "tide",
+      "raw": "- Đường Mai Xuân Thưởng.",
+      "parent": null,
+      "road": "Đường Mai Xuân Thưởng",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-26",
+      "group": "tide",
+      "raw": "- Đường Cao Đạt.",
+      "parent": null,
+      "road": "Đường Cao Đạt",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-27",
+      "group": "tide",
+      "raw": "- Đường An Bình.",
+      "parent": null,
+      "road": "Đường An Bình",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-28",
+      "group": "tide",
+      "raw": "- Đường Nguyễn Biểu.",
+      "parent": null,
+      "road": "Đường Nguyễn Biểu",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-29",
+      "group": "tide",
+      "raw": "- Đường Trần Hưng Đạo, từ Nguyễn Biểu đến Nguyễn Tri Phương.",
+      "parent": null,
+      "road": "Đường Trần Hưng Đạo",
+      "anchors": [
+        "Nguyễn Biểu",
+        "Nguyễn Tri Phương"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          2364075322,
+          6760578322
+        ],
+        [
+          2949132114,
+          3084006710,
+          4631143725,
+          6757735276,
+          12912127582
+        ]
+      ],
+      "status": "multiple_endpoints"
+    },
+    {
+      "site_id": "CSGT-tide-30",
+      "group": "tide",
+      "raw": "- Đường Phạm Thế Hiển.",
+      "parent": null,
+      "road": "Đường Phạm Thế Hiển",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-31",
+      "group": "tide",
+      "raw": "- Đường Dương Bá Trạc.",
+      "parent": null,
+      "road": "Đường Dương Bá Trạc",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-32",
+      "group": "tide",
+      "raw": "- Chân cầu Rạch Chiếc, hướng từ Võ Nguyên Giáp đi RMK (làn xe máy).",
+      "parent": null,
+      "road": "Chân cầu Rạch Chiếc",
+      "anchors": [],
+      "area": null,
+      "direction": "hướng từ Võ Nguyên Giáp đi RMK (làn xe máy",
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-tide-33",
+      "group": "tide",
+      "raw": "- Đường Mai Chí Thọ, trước chung cư New City.",
+      "parent": null,
+      "road": "Đường Mai Chí Thọ",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-34",
+      "group": "tide",
+      "raw": "- Đường R12, dưới chân cầu Ba Son.",
+      "parent": null,
+      "road": "Đường R12",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-35",
+      "group": "tide",
+      "raw": "- Đường Nguyễn Văn Hưởng.",
+      "parent": null,
+      "road": "Đường Nguyễn Văn Hưởng",
+      "anchors": [],
+      "area": null,
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-36",
+      "group": "tide",
+      "raw": "- Đường Nguyễn Duy Trinh, cây xăng Kim Long 813 (phường Long Trường).",
+      "parent": null,
+      "road": "Đường Nguyễn Duy Trinh",
+      "anchors": [],
+      "area": "phường Long Trường",
+      "direction": null,
+      "status": "missing_extent"
+    },
+    {
+      "site_id": "CSGT-tide-37",
+      "group": "tide",
+      "raw": "- Giao lộ Liên Phường - Bưng Ông Thoàn.",
+      "parent": null,
+      "road": "Liên Phường",
+      "anchors": [
+        "Bưng Ông Thoàn"
+      ],
+      "area": null,
+      "direction": null,
+      "shared_nodes": [
+        [
+          366473487
+        ]
+      ],
+      "anchor_node": 366473487,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7997531,
+          10.8047219
+        ]
+      },
+      "status": "reviewed",
+      "cells": [
+        "h28v07:r4413:c3263"
+      ],
+      "zone_id": "ifs:10.86116:106.80531",
+      "terrain": {
+        "relative_depression_m": 0.5801777839660645,
+        "distance_to_named_waterway_m": 347.4351872122637
+      },
+      "history": []
+    },
+    {
+      "site_id": "T1",
+      "group": "tide",
+      "raw": "- Bờ kè Lô F, cư xá Thanh Đa (phường Bình Quới).",
+      "parent": null,
+      "road": "Bờ kè Lô F",
+      "anchors": [],
+      "area": "phường Bình Quới",
+      "direction": null,
+      "status": "verify_landmark"
+    },
+    {
+      "site_id": "CSGT-tide-39",
+      "group": "tide",
+      "raw": "- Đường Hà Huy Giáp (phường An Phú Đông).",
+      "parent": null,
+      "road": "Đường Hà Huy Giáp",
+      "anchors": [],
+      "area": "phường An Phú Đông",
+      "direction": null,
+      "status": "missing_extent"
+    }
+  ]
+}

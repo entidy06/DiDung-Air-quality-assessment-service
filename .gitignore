@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/test-results/
+/test-results-pa4/
 
 # next.js
 /.next/
