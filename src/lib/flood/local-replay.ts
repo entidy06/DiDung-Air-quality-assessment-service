@@ -1,6 +1,6 @@
 import snapshot from "../../../docs/reports/flood-watch-v4/local-2026-12-13.json";
 import catalog from "../../../docs/reports/flood-watch-v4/sites.json";
-import { assess, period, SLOT, midnight } from "./assessment";
+import { assess, period, SLOT, midnight, rainSummary } from "./assessment";
 import type { Forecast, Site, WindowName } from "./assessment";
 import { collection } from "./collection";
 
@@ -12,7 +12,7 @@ export function localReplay(window: WindowName) {
   const source = p.daily ? snapshot.daily : snapshot.short;
   const rain = {
     ...source,
-    slots: p.daily ? source.slots : [source.slots[(p.start - midnight(p.start)) / SLOT]],
+    slots: p.daily ? source.slots : [source.slots[(p.start - midnight(p.start)) / SLOT] ?? null],
   };
   const forecasts = snapshot.forecasts as Forecast[];
   const sites = catalog as Site[];
@@ -26,7 +26,7 @@ export function localReplay(window: WindowName) {
   return {
     map: collection(window, p, sites, rows, "ready", "local-20261213", [], "illustration"),
     estimates: p.daily ? snapshot.estimates : [],
-    rainMax: Math.max(...rain.slots),
+    rainMax: rainSummary(rain.slots).max,
     threshold: rain.threshold.mm,
   };
 }

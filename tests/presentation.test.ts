@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { authPathForRole } from "@/lib/auth-navigation";
 import { airPresentation, isOld, timeText } from "@/lib/api/presentation";
+import { assess, period, type Rain, type Site } from "@/lib/flood/assessment";
+import { localCutoff, localReplay } from "@/lib/flood/local-replay";
+import snapshot from "../docs/reports/flood-watch-v4/local-2026-12-13.json";
+import catalog from "../docs/reports/flood-watch-v4/sites.json";
 import { T0 } from "./fixtures/supabase";
 
 afterEach(() => vi.useRealTimers());
@@ -18,6 +22,27 @@ describe("DiDung presentation and navigation", () => {
 
   it("TC-01-03 missing AQI displays the explicit missing state", () => {
     expect(airPresentation(null)).toEqual({ value: "—", level: "missing", label: "Chưa có dữ liệu" });
+  });
+
+  it.each([
+    { window: "current", slots: Array(8).fill(null), expected: null },
+    { window: "next", slots: [], expected: null },
+    { window: "tomorrow", slots: [], expected: null },
+    { window: "tomorrow", slots: [null, null], expected: null },
+    { window: "tomorrow", slots: [-1, NaN, Infinity], expected: null },
+    { window: "tomorrow", slots: [null, 0], expected: 0 },
+    { window: "tomorrow", slots: [null, 1, 3], expected: 3 },
+  ] as const)("replay $window rain maximum for $slots is $expected", ({ window, slots, expected }) => {
+    const p = period(localCutoff, window);
+    const source: Rain = p.daily ? snapshot.daily : snapshot.short;
+    const original = source.slots;
+    try {
+      source.slots = [...slots];
+      expect(localReplay(window).rainMax).toBe(expected);
+      expect(assess(catalog[0] as Site, p, source, [], null).rain_max_3h_mm).toBe(expected);
+    } finally {
+      source.slots = original;
+    }
   });
 
   it.each([

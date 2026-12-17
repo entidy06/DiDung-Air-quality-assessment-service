@@ -307,7 +307,8 @@ export function useFloodMap() {
   }, [now]);
   const replayMetrics = local && [
     { label: windowName === "tomorrow" ? "Mưa vùng cao nhất / 3 giờ" : "Mưa vùng trong 3 giờ",
-      value: number(local.rainMax, 1) + " mm", detail: "Ngưỡng " + number(local.threshold, 1) + " mm" },
+      value: local.rainMax === null ? labels.MISSING_RAIN : number(local.rainMax, 1) + " mm",
+      detail: "Ngưỡng " + number(local.threshold, 1) + " mm" },
     ...local.estimates.map((s) => ({ label: (s.station === "phu_an" ? "Phú An" : "Nhà Bè") + " · V2",
       value: number(s.ridge, 3) + " m", detail: "Bản tin " + number(s.high, 3) + " m" })),
   ];

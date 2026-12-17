@@ -111,6 +111,10 @@ export type Advisory = {
   site_ids: string[];
 };
 export type Rain = { slots: (number | null)[]; threshold: ReturnType<typeof threshold>; run: string | null };
+export function rainSummary(slots: Rain["slots"]) {
+  const valid = slots.filter((v): v is number => v !== null && Number.isFinite(v) && v >= 0);
+  return { valid, max: valid.length ? Math.max(...valid) : null };
+}
 export function stationSignal(f: Forecast, p: Period, model: Ridge | null) {
   const { peaks, incomplete, limits } = f.data;
   const day = dateICT(p.start);
@@ -182,7 +186,7 @@ export function assess(
   const reasons: string[] = [];
   const known = located(site) && Date.parse(site.reviewed_at!) <= p.decision;
   const mm = rain.threshold.mm;
-  const valid = rain.slots.filter((v): v is number => v !== null && Number.isFinite(v) && v >= 0);
+  const { valid, max } = rainSummary(rain.slots);
   const windows = rain.slots.flatMap((v, i) =>
     mm !== null && v !== null && Number.isFinite(v) && v >= mm
       ? [clock(p.start + i * SLOT) + "–" + clock(p.start + (i + 1) * SLOT)]
@@ -243,7 +247,7 @@ export function assess(
     zone_id: site.zone_id,
     rain_run: rain.run,
     rain_3h_mm: p.daily ? null : (valid[0] ?? null),
-    rain_max_3h_mm: valid.length ? Math.max(...valid) : null,
+    rain_max_3h_mm: max,
     rain_windows: windows,
     rain_slots: rain.slots,
     p90_mm: mm,
