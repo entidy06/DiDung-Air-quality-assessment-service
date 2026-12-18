@@ -7,6 +7,12 @@ export function badRequest(error: string) {
   return NextResponse.json({ error }, { status: 400 });
 }
 
+// PA4 TC-T-04: 401 cho mục không thuộc phiên hiện tại. Không phân biệt "của người khác"
+// với "không tồn tại" để không lộ ID nào đang có thật.
+export function notOwned() {
+  return NextResponse.json({ error: "Mục này không thuộc tài khoản của bạn hoặc không còn tồn tại." }, { status: 401 });
+}
+
 export function isLocationId(value: unknown): value is string {
   return typeof value === "string" && UUID.test(value);
 }

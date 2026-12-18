@@ -197,9 +197,9 @@ describe("Account API workflows", () => {
     db.tables.alert_thresholds = [{ ...threshold(), id }];
     await signIn("B");
     const attempt = await editThreshold(request(path, "PATCH", { threshold_value: 125 }), routeId(id));
-    expect(attempt.status).toBe(404);
+    expect(attempt.status).toBe(401);
     expect(await attempt.json()).toEqual({ error: expect.any(String) });
-    expect((await deleteThreshold(request(path, "DELETE"), routeId(id))).status).toBe(204);
+    expect((await deleteThreshold(request(path, "DELETE"), routeId(id))).status).toBe(401);
     await signIn("A");
     expect(await (await thresholds()).json()).toEqual([expect.objectContaining({ id, threshold_value: 100 })]);
     db.failures.set("PATCH alert_thresholds", 500);

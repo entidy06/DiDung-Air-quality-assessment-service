@@ -205,8 +205,8 @@ describe("UC-05 saved locations", () => {
     await signIn(users.B);
     await expectLocations(L3);
     for (const response of [await edit(aliceSaved.id, L2), await remove(aliceSaved.id)]) {
-      expect(response.status).toBe(404);
-      expect(await response.json()).toEqual({ error: "Không tìm thấy khu vực đã lưu." });
+      expect(response.status).toBe(401);
+      expect(await response.json()).toEqual({ error: "Mục này không thuộc tài khoản của bạn hoặc không còn tồn tại." });
     }
     boundary.user.mockResolvedValue(client(SUPABASE_KEY));
     const guestResponses = [await getSavedLocations(), await add(L2), await edit(aliceSaved.id, L2), await remove(aliceSaved.id)];

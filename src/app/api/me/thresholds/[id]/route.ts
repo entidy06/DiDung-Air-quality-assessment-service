@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { badRequest, isRowId, isThresholdValue, readJsonObject } from "@/lib/api/validation";
+import { badRequest, isRowId, isThresholdValue, notOwned, readJsonObject } from "@/lib/api/validation";
 
 export async function PATCH(
   request: Request,
@@ -40,7 +40,7 @@ export async function PATCH(
       .eq("user_id", user.id)
       .maybeSingle();
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    if (!threshold) return NextResponse.json({ error: "Không tìm thấy ngưỡng này" }, { status: 404 });
+    if (!threshold) return notOwned();
     if (threshold.metric !== "pm25") return badRequest("threshold_value không hợp lệ");
   }
 
@@ -58,7 +58,7 @@ export async function PATCH(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
   if (!data) {
-    return NextResponse.json({ error: "Không tìm thấy ngưỡng này" }, { status: 404 });
+    return notOwned();
   }
   return NextResponse.json(data);
 }
@@ -75,14 +75,17 @@ export async function DELETE(
   }
   if (!isRowId(id)) return badRequest("ID ngưỡng không hợp lệ");
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("alert_thresholds")
     .delete()
     .eq("id", id)
-    .eq("user_id", user.id);
+    .eq("user_id", user.id)
+    .select("id")
+    .maybeSingle();
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+  if (!data) return notOwned();
   return new NextResponse(null, { status: 204 });
 }
