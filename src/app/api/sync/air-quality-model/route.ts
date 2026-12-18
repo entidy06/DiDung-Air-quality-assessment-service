@@ -93,11 +93,14 @@ export async function POST(request: Request) {
       if (upsertError) throw upsertError;
 
       if (snapshot.run) {
-        const generatedAt = new Date(snapshot.run.initialised * 1_000).toISOString();
+        const issuedMs = snapshot.run.initialised * 1_000;
+        const generatedAt = new Date(issuedMs).toISOString();
         const dataEndMs = snapshot.run.dataEnd * 1_000;
         const forecastRows = rows.flatMap(row => {
           const validMs = Date.parse(row.valid_at);
-          if (validMs <= nowMs || validMs > dataEndMs) return [];
+          // D-07: a delayed download can already be past the first forecast hours.
+          if (validMs <= issuedMs || validMs > dataEndMs) return [];
+          if (validMs <= nowMs && validMs > issuedMs + 6 * 3_600_000) return [];
           return [{
             location_id: row.location_id,
             generated_at: generatedAt,

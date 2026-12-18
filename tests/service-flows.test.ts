@@ -101,19 +101,24 @@ describe("Read APIs for the environmental dashboard", () => {
     ]);
   });
 
-  it("TC-03-02 returns only the requested location and inclusive history range in time order", async () => {
+  it.each([24, 48, 168])("TC-T-08 / TC-03-02 isolates the location and includes both ends of %i hours", async hours => {
+    const from = new Date(Date.parse(T0) - hours * 3_600_000).toISOString();
     db.tables.air_quality_model = [
-      reading(L1, 110, 0), reading(L1, 89, 2), reading(L1, 90, 24),
-      reading(L1, 88, 24 + 1 / 3600), reading(L2, 99, 1), reading(L1, 97, -1 / 3600),
+      reading(L1, 110, 0), reading(L1, 89, 2), reading(L1, 90, hours),
+      reading(L1, 88, hours + 1 / 3600), reading(L2, 99, 1), reading(L1, 97, -1 / 3600),
     ];
-    const query = new URLSearchParams({ locationId: L1, from: "2026-12-02T03:00:00.000Z", to: T0 });
+    const query = new URLSearchParams({ locationId: L1, from, to: T0 });
     const response = await history(request("/api/air-quality/history?" + query));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ data_type: "modeled", items: [
-      { us_aqi: 90, pm2_5: 18.4, valid_at: "2026-12-02T03:00:00.000Z" },
+      { us_aqi: 90, pm2_5: 18.4, valid_at: from },
       { us_aqi: 89, pm2_5: 18.4, valid_at: "2026-12-03T01:00:00.000Z" },
       { us_aqi: 110, pm2_5: 18.4, valid_at: T0 },
     ] });
+    for (const to of [reading(L1, 0, hours + 1).valid_at, reading(L1, 0, -1).valid_at]) {
+      query.set("to", to);
+      expect((await history(request("/api/air-quality/history?" + query))).status).toBe(400);
+    }
   });
 
   it("TC-10-02 distinguishes missing current data from an empty history series", async () => {

@@ -32,13 +32,21 @@ export function useWeather() {
   return { ...current, advice, adviceTime: timeText(advice.data?.valid_at), adviceStale: isOld(advice.data?.valid_at) };
 }
 export function useAirTrend() {
-  const { id } = useSelectedLocation();
-  const [period, setPeriod] = useState<"history" | "forecast">("forecast");
-  const [metric, setMetric] = useState<Metric>("aqi");
-  const resource = useApiResource<Series>(id ? `/api/air-quality/${period}?locationId=${encodeURIComponent(id)}` : null);
+  const { id, location } = useSelectedLocation();
+  const [range, setRange] = useState<{ hours: number; from: string; to: string } | null>(null);
+  const [metric, setMetric] = useState<Metric>("pm25");
+  const period = range ? "history" : "forecast";
+  function showHistory(hours = 24) {
+    const end = Date.now();
+    setRange({ hours, from: new Date(end - hours * 3_600_000).toISOString(), to: new Date(end).toISOString() });
+  }
+  const query = new URLSearchParams(range ? { from: range.from, to: range.to } : { anchor: "issue_time", hours: "6" });
+  if (id) query.set("locationId", id);
+  const resource = useApiResource<Series>(id ? `/api/air-quality/${period}?${query}` : null);
   return {
-    ...resource, period, setPeriod, metric, setMetric,
-    chart: chartPresentation(resource.data?.items ?? [], period, metric, resource.data?.fetched_at, resource.data?.issue_time),
+    ...resource, period, showHistory, showForecast: () => setRange(null), hours: range?.hours, metric, setMetric,
+    locationName: location?.name,
+    chart: chartPresentation(resource.data?.items ?? [], range, metric, resource.data?.issue_time),
   };
 }
 export function useMapSnapshot() {

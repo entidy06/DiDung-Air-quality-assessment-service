@@ -1,7 +1,10 @@
 import { createServer } from "node:http";
-import { APP_URL, SUPABASE_URL, createSupabaseFixture } from "./supabase.ts";
+import { APP_URL, SUPABASE_URL, createSupabaseFixture, L1, L2, reading } from "./supabase.ts";
 
-const fixture = createSupabaseFixture(new Date().toISOString());
+const now = new Date().toISOString();
+const fixture = createSupabaseFixture(now);
+fixture.tables.air_quality_model.push(reading(L1, 33, 6, 10, now), reading(L2, 61, 6, 18, now),
+  reading(L2, 91, 25, 24, now), reading(L2, 75, 120, 21, now));
 createServer(async (incoming, outgoing) => {
   const cors = {
     "access-control-allow-origin": APP_URL,

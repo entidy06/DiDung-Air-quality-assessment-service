@@ -83,6 +83,41 @@ it("TC-02-01 API covers the required PM2.5 forecast hours 1–6 with additional 
   expect(items).not.toContainEqual(expect.objectContaining({ valid_at: T0 }));
 });
 
+it.each(["stable", "yesterday", "changed", "missing"])("TC-T-05 reads only the verified CAMS run (%s metadata)", async mode => {
+  const issued = mode === "yesterday" ? "2026-12-02T12:00:00.000Z" : "2026-12-03T01:00:00.000Z";
+  const start = Date.parse(issued) / 1000;
+  const times = [0, 1, 2, 3, 4, 5, 6, 7, 12].map(h => new Date((start + h * 3600) * 1000).toISOString().slice(0, 16));
+  let reads = 0;
+  provider(url => {
+    if (url.pathname.endsWith("meta.json")) {
+      if (mode === "missing") return Response.json({});
+      return Response.json({ last_run_initialisation_time: start + (mode === "changed" ? reads++ : 0),
+        last_run_availability_time: start + 900, data_end_time: start + 86400 });
+    }
+    expect(url.searchParams.get("past_days")).toBe(mode === "yesterday" ? "1" : null);
+    return Response.json({ hourly_units: { pm2_5: "µg/m³" }, hourly: {
+      time: times, pm2_5: [15, 18, 19, 20, 22, 24, 26, 30, 40], us_aqi: times.map(() => 63), european_aqi: times.map(() => 30),
+    } });
+  });
+  await sync(request("/api/sync/air-quality-model", "POST"));
+  const read = async () => (await forecast(request(`/api/air-quality/forecast?locationId=${L1}&anchor=issue_time&hours=6`))).json();
+  if (mode === "missing" || mode === "changed") {
+    expect(fixture.tables.forecasts).toHaveLength(0);
+    expect((await read()).issue_time).toBeNull();
+    return;
+  }
+  expect(fixture.tables.forecasts).toHaveLength(mode === "yesterday" ? 6 : 8);
+  const older = { ...fixture.tables.forecasts[0], generated_at: new Date((start - 43200) * 1000).toISOString(), predicted_pm25: 99 };
+  fixture.tables.forecasts.push({ ...older, target_time: new Date((start + 5400) * 1000).toISOString() }, { ...older, location_id: L2, generated_at: T0 });
+  for (const now of [T0, issued]) {
+    vi.setSystemTime(new Date(now));
+    const data = await read();
+    expect(data.issue_time).toBe(issued);
+    expect(data.fetched_at).not.toBe(issued);
+    expect(data.items.map((row: { pm2_5: number }) => row.pm2_5)).toEqual([18, 19, 20, 22, 24, 26]);
+  }
+});
+
 it("TC-03-03 API returns history from the last 24 hours for the selected location", async () => {
   const newest = reading(L1, 62, 1);
   const boundary = reading(L1, 57, 24);

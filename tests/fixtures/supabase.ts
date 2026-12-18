@@ -83,8 +83,8 @@ function authError(status: number, code: string, msg: string) {
 
 // PostgreSQL compares instants. Keep all six digits when the API sends microseconds.
 function comparable(key: string, value: string) {
-  if (key !== "valid_at") return value;
-  return value.replace(/\.(\d{1,6})Z$/, (_, fraction: string) => "." + fraction.padEnd(6, "0") + "Z");
+  if (!["valid_at", "target_time", "generated_at"].includes(key)) return value;
+  return value.replace(/(?:\.(\d{1,6}))?Z$/, (_, fraction = "") => "." + fraction.padEnd(6, "0") + "Z");
 }
 
 function matches(row: Row, key: string, query: string) {
