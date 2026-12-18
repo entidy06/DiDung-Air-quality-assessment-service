@@ -63,7 +63,7 @@ Khi triển khai, CI hiện có nằm ở [ci.yml](../../../.github/workflows/ci
 
 | Mục | Tình trạng và cách xử lý trong kế hoạch |
 | --- | --- |
-| **UC-07, AC-F06-07, TC-07-04** | E1 chốt `401` khi thiếu phiên hợp lệ. E2 hiện trả `404` cả khi ID không tồn tại lẫn khi tài khoản B gửi yêu cầu với thông báo A sở hữu. Đây là kỳ vọng đề xuất cho E2 vì PA2 AC-F06-07 vẫn ghi `401/403`. Xác nhận mã E2 trước khi đưa assertion đó vào gate. Yêu cầu không tiết lộ và không ghi thay dữ liệu được kiểm độc lập. [Route đánh dấu đã đọc](../../../src/app/api/me/notifications/%5Bid%5D/read/route.ts) · [RFC 9110 §15.5](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5) |
+| **UC-07, AC-F06-07, TC-07-04** | E1 chốt `401` khi thiếu phiên hợp lệ. E2 trả `401` kèm mã `ITEM_UNAVAILABLE` cả khi ID không tồn tại lẫn khi tài khoản B gửi yêu cầu với thông báo A sở hữu, theo TC-T-04 của PA4. Yêu cầu không tiết lộ và không ghi thay dữ liệu được kiểm độc lập. [Route đánh dấu đã đọc](../../../src/app/api/me/notifications/%5Bid%5D/read/route.ts) · [RFC 9110 §15.5](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5) |
 | **UC-09/10, TC-09-04 và TC-10-05** | Thẻ AQI hiện tại giữ nhãn Open-Meteo/CAMS vì đây là nguồn của luồng dữ liệu. Khi thiếu thời điểm hiệu lực, UI phải báo thiếu và không dùng thời điểm lấy dữ liệu thay thế. Chốt theo từng view việc giữ số với cảnh báo hay ẩn khi thiếu metadata. Với dự báo PM2.5 của UC-02 áp dụng ngay D-07 cho issue time. |
 | **NFR-01/03, TC-NFR-03/04** | Mốc P95 ≤2 giây với 50 người dùng mô phỏng và 4/5 người hoàn thành trong 60 giây là đề xuất PA2. Xác nhận mốc khi dùng làm tiêu chí nghiệm thu. |
 
