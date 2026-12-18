@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ITEM_UNAVAILABLE } from "./client";
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const ZONED_TIMESTAMP = /^(\d{4}-\d{2}-\d{2})T((?:[01]\d|2[0-3]):[0-5]\d)(?::([0-5]\d)(?:\.(\d{1,6}))?)?(Z|[+-]\d{2}:[0-5]\d)$/;
@@ -8,9 +9,12 @@ export function badRequest(error: string) {
 }
 
 // PA4 TC-T-04: 401 cho mục không thuộc phiên hiện tại. Không phân biệt "của người khác"
-// với "không tồn tại" để không lộ ID nào đang có thật.
+// với "không tồn tại" để không lộ ID nào đang có thật. Mã lỗi giúp client tách khỏi 401 do hết phiên.
 export function notOwned() {
-  return NextResponse.json({ error: "Mục này không thuộc tài khoản của bạn hoặc không còn tồn tại." }, { status: 401 });
+  return NextResponse.json({
+    error: "Mục này không còn tồn tại hoặc không thuộc tài khoản của bạn.",
+    code: ITEM_UNAVAILABLE,
+  }, { status: 401 });
 }
 
 export function isLocationId(value: unknown): value is string {
