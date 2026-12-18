@@ -236,22 +236,22 @@ describe("Account API workflows", () => {
   });
 
   it("TC-07-04 withholds notice content from B and keeps A's unread state", async () => {
-    db.tables.notifications = [notice("N1")];
+    db.tables.notifications = [notice("301")];
     await signIn("B");
-    const errors = [];
-    for (const id of ["N1", "N0"]) {
+    const bodies = [];
+    for (const id of ["301", "399"]) {
       const response = await readNotice(request(`/api/me/notifications/${id}/read`, "PATCH"), routeId(id));
-      expect(response.ok).toBe(false);
+      expect(response.status).toBe(401);
       const body = await response.json();
-      expect(body).toEqual({ error: expect.any(String) });
-      expect(body.error).not.toContain("Private fixture N1");
-      errors.push(body.error);
+      expect(body).toEqual({ error: expect.any(String), code: "ITEM_UNAVAILABLE" });
+      expect(body.error).not.toContain("fixture 301");
+      bodies.push(body);
     }
-    expect(errors[0]).toBe(errors[1]);
+    expect(bodies[0]).toEqual(bodies[1]);
     await signIn("A");
     const result = await (await notifications(request("/api/me/notifications"))).json();
     expect(result.unread_count).toBe(1);
-    expect(result.items).toEqual([expect.objectContaining({ id: "N1", is_read: false })]);
+    expect(result.items).toEqual([expect.objectContaining({ id: "301", is_read: false })]);
   });
 
   it.each(["missing", "invalid"] as const)("TC-04-07 / TC-07-03 rejects %s account sessions without a database request", async session => {

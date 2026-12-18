@@ -6,6 +6,7 @@ import { GET as snapshot } from "@/app/api/map/snapshot/route";
 import { POST as evaluate } from "@/app/api/jobs/evaluate-alerts/route";
 import { GET as getSavedLocations, POST as addSavedLocation } from "@/app/api/me/locations/route";
 import { PATCH as editSavedLocation, DELETE as deleteSavedLocation } from "@/app/api/me/locations/[id]/route";
+import { POST as addThreshold } from "@/app/api/me/thresholds/route";
 import { POST as sync } from "@/app/api/sync/air-quality-model/route";
 import { isOld } from "@/lib/api/presentation";
 import {
@@ -190,7 +191,12 @@ describe("UC-05 saved locations", () => {
         expect(response.status).toBe(400);
         expect(await response.json()).toEqual({ error: "Khu vực được chọn không được hỗ trợ." });
       }
+      const threshold = await addThreshold(request("/api/me/thresholds", "POST",
+        { location_id: locationId, metric: "aqi", threshold_value: 100 }));
+      expect(threshold.status).toBe(400);
+      expect(await threshold.json()).toEqual({ error: "Khu vực được chọn không được hỗ trợ." });
     }
+    expect(fixture.tables.alert_thresholds).toEqual([]);
     for (const response of [await add(L1), await edit(aliceSecond.id, L1)]) {
       expect(response.status).toBe(409);
       expect(await response.json()).toEqual({ error: "Bạn đã lưu khu vực này." });
