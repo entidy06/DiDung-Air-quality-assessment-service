@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { rejectInactiveLocation } from "@/lib/api/saved-locations";
 import { badRequest, isLocationId, isThresholdValue, readJsonObject } from "@/lib/api/validation";
 
 export async function GET() {
@@ -34,6 +35,9 @@ export async function POST(request: Request) {
   if (!isLocationId(location_id) || !isThresholdValue(metric, threshold_value)) {
     return badRequest("Thiếu hoặc sai location_id / metric (pm25|aqi) / threshold_value");
   }
+
+  const unsupported = await rejectInactiveLocation(supabase, location_id);
+  if (unsupported) return unsupported;
 
   const { data, error } = await supabase
     .from("alert_thresholds")

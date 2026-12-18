@@ -198,6 +198,7 @@ describe("API-09 · Hợp đồng đầu vào", () => {
     { metric: "aqi", threshold_value: 100 },
     { metric: "pm25", threshold_value: 25.1 },
   ])("tạo ngưỡng hợp lệ ($metric)", async payload => {
+    respond.mockReturnValueOnce(Response.json([{ id: locationId }]));
     respond.mockReturnValueOnce(Response.json({ id: 1, ...payload }));
     const response = await addThreshold(request("/", "POST", JSON.stringify({ location_id: locationId, ...payload })));
     expect(response.status).toBe(201);
