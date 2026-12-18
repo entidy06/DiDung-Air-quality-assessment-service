@@ -60,7 +60,14 @@ export async function POST(request: Request) {
         return [];
       }
 
+      // PA4 TC-T-02: PM2.5 null không được ghi đè số đã có. Gộp một dòng log cho mỗi khu vực.
+      const missing = hourly.pm2_5.filter(value => value === null).length;
+      if (missing > 0) {
+        rejections.push({ location_id: locationId, rejection_reason: `pm2_5 thiếu giá trị (null) tại ${missing} mốc` });
+      }
+
       return hourly.time.flatMap((time, idx) => {
+        if (hourly.pm2_5[idx] === null) return [];
         const validAt = typeof time === "string" ? toUtcIso(time) : "";
         const parsed = new Date(validAt);
         if (!Number.isFinite(parsed.getTime()) || parsed.toISOString() !== `${time}:00.000Z`) {

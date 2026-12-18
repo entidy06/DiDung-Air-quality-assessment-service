@@ -1,3 +1,6 @@
+/** 401 cho một mục không khả dụng trong khi phiên vẫn hợp lệ (PA4 TC-T-04). */
+export const ITEM_UNAVAILABLE = "ITEM_UNAVAILABLE";
+
 export class ApiError extends Error {
   constructor(public readonly status: number, message: string) { super(message); }
 }
@@ -16,10 +19,12 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     throw new ApiError(response.status, "Máy chủ trả phản hồi không hợp lệ. Hãy thử lại.");
   }
   if (!response.ok) {
-    const message = response.status === 401 ? "Đăng nhập để sử dụng tính năng này."
+    const body = data && typeof data === "object" ? data as { error?: unknown; code?: unknown } : {};
+    const showsServerText = response.status === 400 || (response.status === 401 && body.code === ITEM_UNAVAILABLE);
+    const message = showsServerText && typeof body.error === "string" ? body.error
+      : response.status === 401 ? "Đăng nhập để sử dụng tính năng này."
       : response.status === 404 ? "Chưa có dữ liệu."
-      : response.status === 400 && data && typeof data === "object" && "error" in data && typeof data.error === "string"
-        ? data.error : "Không xử lý được yêu cầu. Hãy thử lại.";
+      : "Không xử lý được yêu cầu. Hãy thử lại.";
     throw new ApiError(response.status, message);
   }
   return data as T;

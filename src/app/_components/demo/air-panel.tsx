@@ -21,7 +21,7 @@ export function AirPanel() {
         </span>
       </div>
     </div>
-    <div className="aqi-scale" aria-label="Bốn mức phân loại của ứng dụng: tốt, trung bình, nhạy cảm, xấu">
+    <div className="aqi-scale" role="img" aria-label="Bốn mức phân loại của ứng dụng: tốt, trung bình, nhạy cảm, xấu">
       <span>
       </span>
       <span>

@@ -7,7 +7,7 @@ Mã T theo cấu trúc tasks của Spec Kit. Nhãn `[P]` đánh dấu đầu vi�
 ## Giai đoạn 1 · Duyệt và chuẩn bị
 
 - [x] T001 Duyệt phạm vi, kịch bản và cách chia CI/staging trong `spec.md`, `plan.md`, `test-cases.md`.
-- [ ] T002 Chốt các kỳ vọng đang chờ trong `plan.md`, ưu tiên mã HTTP cho TC-07-04 và cách biểu diễn metadata thiếu trong TC-09-04/TC-10-05.
+- [ ] T002 Chốt các kỳ vọng đang chờ trong `plan.md`, gồm cách biểu diễn metadata thiếu trong TC-09-04/TC-10-05.
 - [x] T003 Đối chiếu bản code được kiểm trong PA4 trước khi mở gate, ghi rõ ca sẵn sàng và ca thiếu tiền đề.
 - [x] T004 Dựng fixture chung cho DB/provider/Auth, clock và tập users/locations. Tạo nhóm Unit/API/Web có thể chạy theo TC ID. Cập nhật dependency và CI theo kế hoạch đã duyệt.
 
@@ -49,7 +49,7 @@ T001 và T003 cần hoàn tất trước T004. T002 áp dụng cho assertion có
 | [Đồng bộ và evaluator](../../../tests/service-flows.test.ts#L282) | TC-08-01/02/05/06, TC-11-01/02/03/05/06 |
 | [Browser smoke Chromium](../../../tests/use-case-flows.e2e.ts) | TC-01-01/02/04, TC-02-03, TC-03-04, TC-04-01…06, TC-06-01, TC-09-01, TC-10-01/02/03/05, TC-15-01…04, TC-NFR-02 |
 
-- TC-07-04 kiểm dữ liệu của A vẫn nguyên và B chỉ nhận lỗi chung. Assertion mã HTTP E2 vẫn theo mục cần chốt trong `plan.md`.
+- TC-07-04 kiểm dữ liệu của A vẫn nguyên và B chỉ nhận lỗi chung. Mã E2 là 401 kèm `ITEM_UNAVAILABLE` như trong `plan.md`.
 - TC-10-05 kiểm thời điểm thiếu và không hiển thị thời điểm lấy dữ liệu thay thế. Quyết định chi tiết về nguồn thiếu và việc giữ hoặc ẩn giá trị còn ở T002.
 - TC-11-02 chạy các biến thể tuổi dữ liệu, dữ liệu tương lai/rỗng và null. Biến thể rejected phụ thuộc xác thực ở ingestion. TC-11-04 được kiểm theo UTC+7 trên bản hiện tại trong PA4.
 - Các kết quả OAuth và tài khoản trong CI dùng dịch vụ giả lập. Các luồng xác minh email với provider, RLS, Mapbox thật và cron vẫn ở nhóm tích hợp.
