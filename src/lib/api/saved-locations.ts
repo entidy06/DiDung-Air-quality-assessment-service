@@ -25,11 +25,15 @@ export async function readActiveLocationId(request: Request, supabase: Awaited<R
   }
 
   const locationId = input.location_id.toLowerCase();
+  const response = await rejectInactiveLocation(supabase, locationId);
+  return response ? { response } : { locationId };
+}
+
+export async function rejectInactiveLocation(supabase: Awaited<ReturnType<typeof createClient>>, locationId: string) {
   const { data, error } = await supabase.from("locations").select("id")
     .eq("id", locationId).eq("is_active", true).maybeSingle();
-  if (error) return { response: savedLocationWriteError(error) };
-  if (!data) return { response: unsupportedLocation() };
-  return { locationId };
+  if (error) return savedLocationWriteError(error);
+  return data ? null : unsupportedLocation();
 }
 
 function unsupportedLocation() {

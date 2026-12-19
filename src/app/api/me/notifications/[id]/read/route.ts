@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { badRequest, isRowId } from "@/lib/api/validation";
+import { badRequest, isRowId, notOwned } from "@/lib/api/validation";
 
 export async function PATCH(
   request: Request,
@@ -26,7 +26,7 @@ export async function PATCH(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
   if (!data) {
-    return NextResponse.json({ error: "Không tìm thấy thông báo này" }, { status: 404 });
+    return notOwned();
   }
   return NextResponse.json(data);
 }

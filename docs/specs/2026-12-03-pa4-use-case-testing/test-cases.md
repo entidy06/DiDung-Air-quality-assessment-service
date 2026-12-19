@@ -354,8 +354,8 @@ Must · FR-07 · SCR-06 theo D-09
 | **Test Case** | TC-05-03 — Từ chối khu vực không hỗ trợ và bản ghi trùng |
 | **Related Use Case** | UC-05 |
 | **Context** | A đã lưu L1 và L2. |
-| **Input Data** | Mỗi lượt độc lập dùng L4 bất hoạt, ID không tồn tại, thêm L1 lần nữa hoặc sửa L2 thành L1. |
-| **Expected Output** | UI có lỗi phù hợp. Danh sách của A vẫn gồm đúng L1 và L2. Không có hàng trùng hoặc hàng thuộc khu vực bất hoạt. |
+| **Input Data** | Mỗi lượt độc lập dùng L4 bất hoạt, ID không tồn tại, thêm L1 lần nữa hoặc sửa L2 thành L1. Tạo ngưỡng cho L4 và cho ID không tồn tại. |
+| **Expected Output** | UI có lỗi phù hợp. Danh sách của A vẫn gồm đúng L1 và L2. Không có hàng trùng hoặc hàng thuộc khu vực bất hoạt. Không có ngưỡng nào được tạo. |
 | **Test Steps** | 1. Gửi từng thao tác.<br>2. Kiểm phản hồi.<br>3. Đọc lại dữ liệu. |
 
 ### TC-05-04 · Cô lập khu vực đã lưu giữa hai tài khoản
@@ -369,7 +369,7 @@ Must · FR-07 · SCR-06 theo D-09
 | **Related Use Case** | UC-05 |
 | **Context** | A có bản ghi S1 cho L1. B có phiên riêng, A, B được seed bằng danh tính thử nghiệm. |
 | **Input Data** | B đọc danh sách của mình và thử sửa/xóa S1. Một lượt khác gọi danh sách khi thiếu phiên. |
-| **Expected Output** | B chỉ thấy dữ liệu của B. S1 của A vẫn giữ nguyên. Phản hồi thử sửa/xóa không chứa nội dung của A. Khách bị từ chối 401. |
+| **Expected Output** | B chỉ thấy dữ liệu của B. S1 của A vẫn giữ nguyên. Phản hồi thử sửa/xóa là 401 với mã `ITEM_UNAVAILABLE`, không chứa nội dung của A. Khách bị từ chối 401. |
 | **Test Steps** | 1. Chạy bằng danh tính thông thường của B và khách.<br>2. Mở lại danh sách A.<br>3. So trạng thái trước/sau. |
 
 ### TC-05-05 · Lỗi lưu không làm lệch danh sách
@@ -457,7 +457,7 @@ Must · FR-07, hỗ trợ FR-08 · SCR-06
 | **Related Use Case** | UC-06 |
 | **Context** | TA1 thuộc A. B dùng phiên thông thường. A có lượt thử riêng với lỗi lưu giả lập. |
 | **Input Data** | B thử sửa/xóa TA1. A thử lưu thay đổi khi adapter báo lỗi. |
-| **Expected Output** | Thao tác từ B không lộ dữ liệu và TA1 không đổi, kể cả nếu DELETE trả 204. Lượt A hiện lỗi và giá trị đã lưu không đổi. |
+| **Expected Output** | Sửa/xóa từ B trả 401, không lộ dữ liệu và TA1 không đổi. Lượt A hiện lỗi và giá trị đã lưu không đổi. |
 | **Test Steps** | 1. Gửi yêu cầu từ B.<br>2. Đọc lại bằng A.<br>3. Gây lỗi lưu cho A.<br>4. Kiểm UI và bản ghi. |
 
 ## UC-07 · Xem thông báo trong ứng dụng
@@ -509,16 +509,16 @@ Must · FR-09 · SCR-07 theo D-09
 ### TC-07-04 · B không thể thay đổi thông báo của A
 
 **Truy vết** E2 · AC-F06-07, BR-06, NFR-08  
-**Thực hiện** CI API + Tích hợp Cloud · Duyệt mã HTTP
+**Thực hiện** CI API + Tích hợp Cloud
 
 | Field | Specification |
 | --- | --- |
 | **Test Case** | TC-07-04 — B không thể thay đổi thông báo của A |
 | **Related Use Case** | UC-07 |
-| **Context** | N1 chưa đọc của A. B đã đăng nhập. ID N0 không có trong fixture. |
-| **Input Data** | B gửi PATCH đánh dấu đã đọc cho N1 và N0. |
-| **Expected Output** | API baseline trả giống nhau 404 cho N1/N0. Oracle này là đề xuất cho AC-F06-07. N1, số chưa đọc của A và nội dung riêng không đổi/không bị lộ. |
-| **Test Steps** | 1. So response hai lượt của B.<br>2. Gọi GET bằng A để kiểm N1 và unread_count.<br>3. Ghi nhận mã thực tế theo quyết định đã duyệt. |
+| **Context** | Thông báo 301 chưa đọc của A. B đã đăng nhập. ID 399 hợp lệ nhưng không có trong fixture. |
+| **Input Data** | B gửi PATCH đánh dấu đã đọc cho 301 và 399. |
+| **Expected Output** | Cả hai trả cùng 401, mã `ITEM_UNAVAILABLE` và cùng nội dung, theo TC-T-04 của PA4. Thông báo 301, số chưa đọc của A và nội dung riêng không đổi/không bị lộ. |
+| **Test Steps** | 1. So response hai lượt của B.<br>2. Gọi GET bằng A để kiểm 301 và unread_count. |
 
 ### TC-07-05 · Tương tác SCR-07 và lỗi tải/cập nhật
 
@@ -577,7 +577,7 @@ Must · FR-01, FR-02 · Sync API
 | **Related Use Case** | UC-08 |
 | **Context** | Có dòng hợp lệ cũ, và tầng xác thực theo PA3 đã sẵn sàng. |
 | **Input Data** | Lượt tách biệt có timestamp lỗi, đơn vị sai, số bị sai kiểu, trường bắt buộc vắng hoặc một giá trị đo null. |
-| **Expected Output** | Dòng lỗi bị từ chối/đánh dấu theo chính sách, có lý do kiểm tra được và không tạo measurement valid từ dòng đó. Null không biến thành 0. Dòng trước đó không bị ghi đè bằng dữ liệu sai. |
+| **Expected Output** | Dòng lỗi bị từ chối/đánh dấu theo chính sách, có lý do kiểm tra được và không tạo measurement valid từ dòng đó. Null không biến thành 0. Dòng trước đó không bị ghi đè bằng dữ liệu sai. Nếu PM2.5 null, cả dòng của giờ đó bị bỏ qua kể cả khi US AQI có số, để không ghép PM2.5 cũ với AQI mới. Trường hợp US AQI hợp lệ chờ BA xác nhận. |
 | **Test Steps** | 1. Đưa từng payload qua sync.<br>2. Đối chiếu bản ghi, cờ/nhật ký từ chối và trường bị lỗi. |
 
 ### TC-08-04 · Đánh dấu mốc cũ theo quy tắc độ mới

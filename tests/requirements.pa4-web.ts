@@ -8,24 +8,67 @@ test.use({ reducedMotion: "reduce" });
 test("TC-02-02 SCR-03 offers a PM2.5/US AQI metric switch", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
-  const trend = page.getByRole("region", { name: "AQI theo giờ" });
-  await expect(trend.getByText(/PM2\.5/)).toBeVisible({ timeout: 2_500 });
-  await expect(trend.getByText(/US AQI/).first()).toBeVisible({ timeout: 2_500 });
+  const trend = page.getByRole("region", { name: /theo giờ$/ });
+  await expect(trend.getByRole("button", { name: "PM2.5", pressed: true })).toBeVisible();
+  await trend.getByRole("button", { name: "US AQI" }).click();
+  await expect(trend.getByRole("heading")).toHaveText("US AQI theo giờ");
 });
 
-test("TC-03-03 SCR-04 displays the history returned for the selected location", async ({ page }) => {
+test("TC-UI-06/12 · TC-03-03 history follows the selected area and window", async ({ page }, info) => {
+  const withMap = process.env.FLOOD_E2E === "off";
+  if (withMap) {
+    await page.route("https://api.mapbox.com/styles/v1/**", route => route.fulfill({
+      json: { version: 8, sources: {}, layers: [{ id: "base", type: "background" }] },
+    }));
+    await page.route("**/api/map/snapshot", async route => {
+      const data = await (await route.fetch()).json();
+      const area = data.items.find((item: { location_id: string }) => item.location_id === L2);
+      area.us_aqi = 72;
+      area.valid_at = new Date(Date.now() - 1_800_000).toISOString();
+      await route.fulfill({ json: data });
+    });
+  }
   await login(page);
   await waitForDashboard(page);
-  await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
-  const trend = page.getByRole("region", { name: "AQI theo giờ" });
-  const response = page.waitForResponse(result => {
-    const url = new URL(result.url());
-    return url.pathname === "/api/air-quality/history" && url.searchParams.get("locationId") === L1;
-  });
-  await trend.getByRole("button", { name: "Lịch sử" }).click();
-  expect((await response).ok()).toBe(true);
-  await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
-  await expect(trend).toContainText("UTC+7");
+  const field = page.getByLabel("Khu vực đang xem");
+  await chooseLocation(field, L1);
+  const map = page.getByRole("region", { name: "Bản đồ khu vực" });
+  if (withMap) {
+    await map.locator(".mapboxgl-marker").nth(1).click();
+    const popup = map.locator(".mapboxgl-popup").filter({ hasText: "Thủ Đức" });
+    await expect(popup).toContainText(/US AQI 72.*UTC\+7/);
+    await popup.getByRole("button", { name: "Chọn khu vực" }).click();
+  } else {
+    await expect(map).toContainText("Chưa cấu hình token Mapbox");
+    await chooseLocation(field, L2);
+  }
+  const trend = page.getByRole("region", { name: /theo giờ$/ });
+  await trend.getByRole("button", { name: "US AQI" }).click();
+  const queries = [];
+  for (const [button, hours] of [["Lịch sử", 24], ["48 giờ", 48], ["7 ngày", 168]] as const) {
+    const response = page.waitForResponse("**/api/air-quality/history?*");
+    await trend.getByRole("button", { name: button }).click();
+    const res = await response;
+    expect(res.ok()).toBe(true);
+    const params = Object.fromEntries(new URL(res.url()).searchParams);
+    queries.push(params);
+    expect(params.locationId).toBe(L2);
+    expect(Date.parse(params.to) - Date.parse(params.from)).toBe(hours * 3_600_000);
+    await expect(field).toHaveValue("Thủ Đức");
+    await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
+    await expect(trend).toContainText("Open-Meteo / CAMS · Thủ Đức");
+    await expect(trend).toContainText("UTC+7");
+    await expect(trend.locator("desc")).toContainText(": 61");
+    await expect(trend.locator("desc")).not.toContainText(": 33");
+    expect((await trend.locator("desc").textContent())?.includes(": 91")).toBe(hours >= 48);
+    await trend.screenshot({ path: info.outputPath(`DID-130-${hours}h.png`) });
+  }
+  await info.attach("history-queries", { body: JSON.stringify(queries), contentType: "application/json" });
+  await chooseLocation(field, L1);
+  await expect(trend).toContainText("Open-Meteo / CAMS · Bến Nghé");
+  await expect(trend.locator("desc")).toContainText(": 33");
+  await expect(trend.locator("desc")).not.toContainText(": 61");
+  await expect(trend.getByRole("button", { name: "7 ngày", pressed: true })).toBeVisible();
 });
 
 test("TC-06-04 rejects invalid threshold values on the web and saves valid ones", async ({ page }) => {
@@ -186,23 +229,58 @@ test("TC-09-02 preserves model and timezone labels in history and map", async ({
   await login(page);
   await waitForDashboard(page);
   await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
-  const trend = page.getByRole("region", { name: "AQI theo giờ" });
+  const trend = page.getByRole("region", { name: "PM2.5 theo giờ" });
   await trend.getByRole("button", { name: "Lịch sử" }).click();
   await expect(trend).toContainText("UTC+7");
   await expect(trend.getByText(/Dữ liệu mô hình/)).toBeVisible();
   await expect(page.getByRole("region", { name: "Bản đồ khu vực" })).toContainText("Open-Meteo / CAMS");
 });
 
-test("TC-09-03 displays the upstream Open-Meteo run time, separate from fetch time", async ({ page }) => {
+test("TC-UI-07 / TC-09-03 first view uses PM2.5 hours +1 to +6 of the verified run", async ({ page }, info) => {
+  const issue = "2026-12-03T01:00:00Z";
+  const items = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 12].map((h, i) => ({
+    valid_at: new Date(Date.parse(issue) + h * 3_600_000).toISOString(), us_aqi: 71, pm2_5: [13, 14, 18, 19, 20, 22, 24, 26, 31, 36][i],
+  }));
+  await page.route("**/api/air-quality/forecast?*", route => {
+    const query = new URL(route.request().url()).searchParams;
+    expect(query.get("anchor")).toBe("issue_time");
+    expect(query.get("hours")).toBe("6");
+    return route.fulfill({ json: { data_type: "modeled", issue_time: issue, fetched_at: "2026-12-03T02:45:00Z", items } });
+  });
+  await login(page);
+  await waitForDashboard(page);
+  const trend = page.getByRole("region", { name: /theo giờ$/ });
+  await expect(trend.getByRole("button", { name: "Dự báo", pressed: true })).toBeVisible();
+  await expect(trend.getByRole("img", { name: "Xu hướng PM2.5" })).toBeVisible();
+  await expect(trend).toContainText("Phát hành lúc 08:00 03/12/2026 · UTC+7");
+  await expect(trend).toContainText("PM2.5 (µg/m³) · Open-Meteo / CAMS");
+  await expect(trend.locator("svg text")).toHaveText(["09:00", "10:00", "11:00", "12:00", "13:00", "14:00"]);
+  await expect(trend.locator("circle title")).toHaveText([18, 19, 20, 22, 24, 26].map(v => new RegExp(`: ${v} µg/m³$`)));
+  await trend.screenshot({ path: info.outputPath("DID-133-default.png") });
+  await trend.getByRole("button", { name: "US AQI" }).click();
+  await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
+  await expect(trend.locator("circle")).toHaveCount(6);
+});
+
+test("TC-UI-08 / TC-09-03 missing release and missing hours never create readings", async ({ page }, info) => {
+  let issue: string | null = null;
   await page.route("**/api/air-quality/forecast?*", route => route.fulfill({ json: {
-    data_type: "modeled", issue_time: "2026-12-03T01:00:00Z", fetched_at: "2026-12-03T02:45:00Z",
-    items: [{ valid_at: "2026-12-03T04:00:00Z", us_aqi: 71, pm2_5: 19 }],
+    issue_time: issue, fetched_at: "2026-12-03T02:45:00Z", items: [
+      { valid_at: "2026-12-03T02:00:00Z", pm2_5: 0 }, { valid_at: "2026-12-03T04:00:00Z", pm2_5: 19 },
+    ],
   } }));
   await login(page);
   await waitForDashboard(page);
-  const trend = page.getByRole("region", { name: "AQI theo giờ" });
-  await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
-  await expect(trend.getByText(/phát hành.*08:00/i)).toBeVisible({ timeout: 2_500 });
+  const trend = page.getByRole("region", { name: "PM2.5 theo giờ" });
+  await expect(trend).toContainText("Thời điểm phát hành không khả dụng.");
+  await expect(trend.getByRole("img")).toHaveCount(0);
+  await expect(trend).not.toContainText("09:45");
+  await trend.screenshot({ path: info.outputPath("DID-133-unknown.png") });
+  issue = "2026-12-03T01:00:00Z";
+  await page.reload();
+  await expect(trend.locator("circle")).toHaveCount(2);
+  await expect(trend.locator("svg text")).toHaveCount(6);
+  await expect(trend.locator("path").last()).toHaveAttribute("d", /^M[^L]+M[^L]+$/);
 });
 
 test("TC-09-04 missing valid time stays unknown on the Open-Meteo dashboard", async ({ page }) => {

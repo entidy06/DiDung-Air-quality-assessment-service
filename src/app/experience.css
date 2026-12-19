@@ -134,7 +134,8 @@
 .exp-weather-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .exp-weather-stats>div{padding:15px}
 .exp-weather-stats b{font-size:27px}
-.exp-trend-card{min-height:330px}
+.exp-trend-card{min-height:330px;font-family:system-ui,sans-serif}
+.exp-trend-card h2{letter-spacing:normal;line-height:1.5}
 .exp-segmented{display:inline-flex;gap:4px;padding:4px;border-radius:15px;box-shadow:var(--neu-inset)}
 .exp-trend-controls{display:flex;flex-wrap:wrap;gap:12px}
 .exp-issue-time{margin-top:6px}
@@ -142,7 +143,7 @@
 .exp-notifications-summary{font-size:14px;margin:0 0 12px}
 .exp-notice-badge{display:inline-block;padding:3px 8px;border-radius:10px;background:var(--butter);color:var(--brown);font-size:12px;font-weight:700;white-space:nowrap}
 .exp-segmented button{border:0;border-radius:11px;padding:7px 14px;background:transparent}
-.exp-segmented button[aria-pressed="true"]{background:var(--olive);color:var(--neu-light)}
+.exp-segmented button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
 .exp-live-chart{width:100%;max-height:220px;margin-top:16px}
 .exp-advice{padding:18px;border-radius:15px;background:var(--butter)}
 .exp-advice h3{font-size:19px;margin:0 0 10px}

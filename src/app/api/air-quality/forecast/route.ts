@@ -3,8 +3,7 @@ import { authenticatedClient, unauthorizedResponse } from "@/lib/api/require-use
 import { CAMS_FORECAST_MODEL } from "@/lib/open-meteo";
 import { badRequest, cappedPositiveInteger, isLocationId } from "@/lib/api/validation";
 
-// Phục vụ biểu đồ xu hướng (hướng C) — đọc chuỗi giờ tương lai từ air_quality_model
-// kết hợp issue_time đã xác minh (generated_at) trong bảng forecasts (PA3 D-07).
+// D-07: only the issue-relative chart may include elapsed hours from a verified run.
 export async function GET(request: Request) {
   const supabase = await authenticatedClient();
   if (!supabase) return unauthorizedResponse();
@@ -15,9 +14,24 @@ export async function GET(request: Request) {
   const hours = cappedPositiveInteger(searchParams.get("hours"), 24, 72);
   if (hours === null) return badRequest("hours phải là số nguyên dương");
 
-  const now = new Date();
-  const nowIso = now.toISOString();
-  const to = new Date(now.getTime() + hours * 60 * 60 * 1000).toISOString();
+  const anchor = searchParams.get("anchor");
+  if (anchor !== null && anchor !== "issue_time") return badRequest("anchor không hợp lệ");
+  const now = new Date().toISOString();
+  let issued: string | null = null;
+  if (anchor === "issue_time") {
+    const { data, error } = await supabase.from("forecasts")
+      .select("generated_at").eq("location_id", locationId).eq("model_name", CAMS_FORECAST_MODEL)
+      .lte("generated_at", now).order("generated_at", { ascending: false }).limit(1);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    issued = data?.[0]?.generated_at ?? null;
+  }
+  const from = issued ?? now;
+  const to = new Date(Date.parse(from) + hours * 3_600_000).toISOString();
+  const forecasts = supabase.from("forecasts")
+    .select("target_time, predicted_pm25, predicted_aqi, generated_at")
+    .eq("location_id", locationId).eq("model_name", CAMS_FORECAST_MODEL)
+    .gt("target_time", from).lte("target_time", to);
+  if (issued) forecasts.eq("generated_at", issued);
 
   const [
     { data: aqData, error: aqError },
@@ -27,17 +41,10 @@ export async function GET(request: Request) {
       .from("air_quality_model")
       .select("valid_at, pm2_5, european_aqi, us_aqi, fetched_at")
       .eq("location_id", locationId)
-      .gt("valid_at", nowIso)
+      .gt("valid_at", from)
       .lte("valid_at", to)
       .order("valid_at", { ascending: true }),
-    supabase
-      .from("forecasts")
-      .select("target_time, predicted_pm25, predicted_aqi, generated_at")
-      .eq("location_id", locationId)
-      .eq("model_name", CAMS_FORECAST_MODEL)
-      .gt("target_time", nowIso)
-      .lte("target_time", to)
-      .order("target_time", { ascending: true }),
+    forecasts.order("target_time", { ascending: true }),
   ]);
 
   if (aqError) {
@@ -52,13 +59,12 @@ export async function GET(request: Request) {
     null,
   );
 
-  if (forecastData && forecastData.length > 0) {
-    const issueTime = forecastData.reduce<string>(
-      (latest, row) => (row.generated_at > latest ? row.generated_at : latest),
-      forecastData[0].generated_at,
-    );
+  const issueTime = anchor === "issue_time" ? issued : (forecastData ?? []).reduce<string | null>(
+    (latest, row) => (!latest || row.generated_at > latest ? row.generated_at : latest), null,
+  );
+  if (issueTime) {
     const aqByTime = new Map((aqData ?? []).map(row => [row.valid_at, row.european_aqi]));
-    const items = forecastData
+    const items = (forecastData ?? [])
       .filter(row => row.generated_at === issueTime)
       .map(row => ({
         valid_at: row.target_time,

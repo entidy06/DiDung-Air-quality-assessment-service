@@ -233,7 +233,7 @@ test("TC-02-03 / TC-10-02 empty forecast and history show no curve", async ({ pa
   await waitForDashboard(page);
   await chooseLocation(page.getByLabel("Khu vực đang xem"), L3);
   await expect(page.getByRole("region", { name: "Chất lượng không khí" })).toContainText("Chưa có dữ liệu cho khu vực này.");
-  const chart = page.getByRole("region", { name: "AQI theo giờ" });
+  const chart = page.getByRole("region", { name: "PM2.5 theo giờ" });
   for (const { label, endpoint } of [{ label: "Lịch sử", endpoint: "history" }, { label: "Dự báo", endpoint: "forecast" }]) {
     const loaded = page.waitForResponse(response => {
       const url = new URL(response.url());
@@ -241,7 +241,7 @@ test("TC-02-03 / TC-10-02 empty forecast and history show no curve", async ({ pa
     });
     await chart.getByRole("button", { name: label }).click();
     expect((await loaded).status()).toBe(200);
-    await expect(chart).toContainText("Chưa có mốc AQI trong khoảng thời gian này.");
+    await expect(chart).toContainText("Chưa có mốc PM2.5 trong khoảng thời gian này.");
     await expect(chart.getByRole("img")).toHaveCount(0);
   }
 });
@@ -249,12 +249,13 @@ test("TC-02-03 / TC-10-02 empty forecast and history show no curve", async ({ pa
 test("TC-02-03 forecast with only null values does not render a curve", async ({ page }) => {
   await page.route("**/api/air-quality/forecast?*", route => route.fulfill({ json: {
     data_type: "modeled",
+    issue_time: "2026-12-03T01:00:00Z",
     items: [{ valid_at: "2026-12-03T04:00:00.000Z", us_aqi: null, pm2_5: null }],
   } }));
   await login(page);
   await waitForDashboard(page);
-  const chart = page.getByRole("region", { name: "AQI theo giờ" });
-  await expect(chart).toContainText("Chưa có mốc AQI trong khoảng thời gian này.");
+  const chart = page.getByRole("region", { name: "PM2.5 theo giờ" });
+  await expect(chart).toContainText("Chưa có mốc PM2.5 trong khoảng thời gian này.");
   await expect(chart.getByRole("img")).toHaveCount(0);
 });
 
@@ -271,7 +272,7 @@ for (const { status, message } of [
     await login(page);
     await waitForDashboard(page);
     const air = page.getByRole("region", { name: "Chất lượng không khí" });
-    const chart = page.getByRole("region", { name: "AQI theo giờ" });
+    const chart = page.getByRole("region", { name: "PM2.5 theo giờ" });
     const map = page.getByRole("region", { name: "Bản đồ khu vực" });
     await expect(air.getByRole("alert")).toContainText(message);
     await expect(air.getByText("US AQI · ước tính mô hình")).toHaveCount(0);
@@ -406,9 +407,9 @@ test("TC-03-04 map without a token leaves the supplied history available", async
   await waitForDashboard(page);
   const map = page.getByRole("region", { name: "Bản đồ khu vực" });
   await expect(map.getByText(/Chưa cấu hình token Mapbox/)).toBeVisible();
-  const chart = page.getByRole("region", { name: "AQI theo giờ" });
+  const chart = page.getByRole("region", { name: "PM2.5 theo giờ" });
   await chart.getByRole("button", { name: "Lịch sử" }).click();
-  await expect(chart.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
+  await expect(chart.getByRole("img", { name: /Xu hướng PM2.5/ })).toBeVisible();
   await expect(chart.getByText(/Dữ liệu mô hình/)).toBeVisible();
 });
 

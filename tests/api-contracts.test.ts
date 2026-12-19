@@ -198,6 +198,7 @@ describe("API-09 · Hợp đồng đầu vào", () => {
     { metric: "aqi", threshold_value: 100 },
     { metric: "pm25", threshold_value: 25.1 },
   ])("tạo ngưỡng hợp lệ ($metric)", async payload => {
+    respond.mockReturnValueOnce(Response.json([{ id: locationId }]));
     respond.mockReturnValueOnce(Response.json({ id: 1, ...payload }));
     const response = await addThreshold(request("/", "POST", JSON.stringify({ location_id: locationId, ...payload })));
     expect(response.status).toBe(201);
@@ -315,6 +316,7 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
       if (url.pathname === metadataPath) return Response.json(camsMetadata);
       if (url.pathname === "/v1/air-quality") return Response.json(airReading);
       if (url.pathname === "/rest/v1/air_quality_model") return new Response(null, { status: 201 });
+      if (url.pathname === "/rest/v1/forecasts") return new Response(null, { status: 201 });
       if (url.pathname === "/rest/v1/data_sync_log") return dbError("QA log rejected");
       throw new Error("Request không có fixture");
     });
@@ -323,6 +325,9 @@ describe("JOB-08 · Đồng bộ, log và số kết quả", () => {
     expect(await response.json()).toEqual({ ok: true, records_synced: 1 });
     expect(calls.filter(call => call.url.pathname === metadataPath)).toHaveLength(2);
     expect(dbCalls("air_quality_model")).toHaveLength(1);
+    expect(dbCalls("forecasts")[0].body).toMatchObject([{
+      generated_at: "2026-11-30T12:00:00.000Z", target_time: "2026-11-30T18:00:00Z",
+    }]);
     expect(dbCalls("air_quality_model")[0].body).toEqual([{
       ...reading, valid_at: "2026-11-30T18:00:00Z", european_aqi: 50, source: "open-meteo",
     }]);

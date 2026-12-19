@@ -101,7 +101,7 @@ async function fetchBatched<T extends { time: string[] }>(
   hourlyParams: string,
   locations: LocationCoord[],
   forecastDays: number,
-  { deadline = AbortSignal.timeout(BATCH_DEADLINE_MS), domain }: { deadline?: AbortSignal; domain?: string } = {},
+  { deadline = AbortSignal.timeout(BATCH_DEADLINE_MS), domain, yesterday }: { deadline?: AbortSignal; domain?: string; yesterday?: boolean } = {},
 ): Promise<{ locationId: string; hourly: T; hourlyUnits?: Record<string, unknown> }[]> {
   const out: { locationId: string; hourly: T; hourlyUnits?: Record<string, unknown> }[] = [];
 
@@ -109,7 +109,7 @@ async function fetchBatched<T extends { time: string[] }>(
     const lat = batch.map((l) => l.latitude).join(",");
     const lon = batch.map((l) => l.longitude).join(",");
     const url = `${baseUrl}?latitude=${lat}&longitude=${lon}&hourly=${hourlyParams}&forecast_days=${forecastDays}` +
-      (domain ? `&domains=${domain}` : "");
+      (domain ? `&domains=${domain}` : "") + (yesterday ? "&past_days=1" : "");
 
     const data = await fetchJson(url, deadline);
     const items = (Array.isArray(data) ? data : [data]) as ({
@@ -151,13 +151,14 @@ export function fetchAirQualityForLocations(
   locations: LocationCoord[],
   forecastDays = 2,
   deadline?: AbortSignal,
+  yesterday = false,
 ): Promise<AirQualityResult[]> {
   return fetchBatched<AirQualityHourly>(
     AIR_QUALITY_URL,
     "pm2_5,european_aqi,us_aqi",
     locations,
     forecastDays,
-    { deadline, domain: "cams_global" },
+    { deadline, domain: "cams_global", yesterday },
   );
 }
 
@@ -194,7 +195,10 @@ export async function fetchAirQualitySnapshot(locations: LocationCoord[]): Promi
   const fetchCycle = async (): Promise<AirQualitySnapshot> => {
     const before = await fetchModelRun(deadline);
     const started = Date.now();
-    const results = await fetchAirQualityForLocations(locations, 2, deadline);
+    // Open-Meteo starts at midnight UTC; the latest CAMS run may still be yesterday's.
+    const midnight = Math.floor(started / 86_400_000) * 86_400;
+    const yesterday = !!before && before.initialised + 3600 < midnight;
+    const results = await fetchAirQualityForLocations(locations, 2, deadline, yesterday);
     const after = await fetchModelRun(deadline);
     if (!before || !after) return { results, run: null, metadataError: "metadata_unavailable" };
     if (before.initialised !== after.initialised || before.available !== after.available ||

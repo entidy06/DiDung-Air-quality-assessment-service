@@ -50,14 +50,29 @@ function WeatherCard() {
 function TrendCard() {
   const vm = useAirTrend();
   const id = useId();
-  const emptyText = vm.metric === "aqi" ? "Chưa có mốc AQI trong khoảng thời gian này." : "Chưa có mốc PM2.5 trong khoảng thời gian này.";
-  return <section className="exp-card exp-raised exp-trend-card" aria-labelledby="exp-trend-title"><h2 id="exp-trend-title">AQI theo giờ</h2>
+  const { chart } = vm;
+  const forecast = vm.period === "forecast";
+  const color = forecast ? "var(--orange)" : "var(--olive)";
+  return <section className="exp-card exp-raised exp-trend-card" aria-labelledby="exp-trend-title"><h2 id="exp-trend-title">{chart.metricLabel} theo giờ</h2>
     <div className="exp-trend-controls">
-      <div className="exp-segmented" role="group" aria-label="Khoảng thời gian"><button type="button" aria-pressed={vm.period === "history"} onClick={() => vm.setPeriod("history")}>Lịch sử</button><button type="button" aria-pressed={vm.period === "forecast"} onClick={() => vm.setPeriod("forecast")}>Dự báo</button></div>
+      <div className="exp-segmented" role="group" aria-label="Khoảng thời gian"><button type="button" aria-pressed={!forecast} onClick={() => vm.showHistory(vm.hours)}>Lịch sử</button><button type="button" aria-pressed={forecast} onClick={vm.showForecast}>Dự báo</button></div>
       <div className="exp-segmented" role="group" aria-label="Chỉ số"><button type="button" aria-pressed={vm.metric === "aqi"} onClick={() => vm.setMetric("aqi")}>US AQI</button><button type="button" aria-pressed={vm.metric === "pm25"} onClick={() => vm.setMetric("pm25")}>PM2.5</button></div>
+      {!forecast && <div className="exp-segmented" role="group" aria-label="Khoảng lịch sử">
+        {[24, 48, 168].map(hours => <button type="button" key={hours} aria-pressed={vm.hours === hours} onClick={() => vm.showHistory(hours)}>{hours === 168 ? "7 ngày" : `${hours} giờ`}</button>)}
+      </div>}
     </div>
-    <Status status={vm.status} error={vm.error} empty={emptyText} reload={vm.reload} />
-    {vm.status === "ready" && (vm.chart.count ? <><svg className="exp-live-chart" viewBox="0 0 600 230" role="img" aria-labelledby={`${id}-title ${id}-desc`}><title id={`${id}-title`}>Xu hướng {vm.chart.metricLabel}</title><desc id={`${id}-desc`}>{vm.chart.description}</desc><path d="M45 35H580M45 100H580M45 165H580" fill="none" stroke="var(--sage)" /><path d={vm.chart.path} fill="none" stroke={vm.period === "forecast" ? "var(--orange)" : "var(--olive)"} strokeWidth="4" strokeDasharray={vm.chart.dash} strokeLinecap="round" />{vm.chart.labels.map((label, index) => <text key={index} x={label.x} y="215" textAnchor="middle" fill="var(--brown)" fontSize="12">{label.text}</text>)}</svg><p className="exp-data-label">{vm.chart.caption}</p>{vm.chart.issueTimeText && <p className="exp-data-label exp-issue-time">{vm.chart.issueTimeText}</p>}</> : <p className="exp-status">{emptyText}</p>)}
+    <Status status={vm.status} error={vm.error} empty={chart.emptyText} reload={vm.reload} />
+    {vm.status === "ready" && (chart.points.length ? <>
+      <svg className="exp-live-chart" viewBox="0 0 600 230" role="img" aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`}>
+        <title id={`${id}-title`}>Xu hướng {chart.metricLabel}</title><desc id={`${id}-desc`}>{chart.description}</desc>
+        <path d="M45 35H580M45 100H580M45 165H580" fill="none" stroke="var(--sage)" />
+        <path d={chart.path} fill="none" stroke={color} strokeWidth="4" strokeDasharray={forecast ? "8 7" : "none"} strokeLinecap="round" />
+        {chart.points.map(point => <circle key={point.x} cx={point.x} cy={point.y} r={forecast ? 5 : 2} fill={color}><title>{point.label}</title></circle>)}
+        {chart.labels.map(label => <text key={label.x} x={label.x} y="215" textAnchor="middle" fill="var(--brown)" fontSize="12">{label.text}</text>)}
+      </svg>
+      <p className="exp-data-label">{chart.caption} · {vm.locationName}<br />Dữ liệu mô hình, không phải số đo tại địa chỉ.</p>
+      <p className="exp-data-label exp-issue-time">{chart.timeLabel}</p>
+    </> : <p className="exp-status" role="status">{chart.emptyText}</p>)}
   </section>;
 }
 

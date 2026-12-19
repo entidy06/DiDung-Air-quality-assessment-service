@@ -60,7 +60,14 @@ export async function POST(request: Request) {
         return [];
       }
 
+      // PA4 TC-T-02: PM2.5 null không được ghi đè số đã có. Gộp một dòng log cho mỗi khu vực.
+      const missing = hourly.pm2_5.filter(value => value === null).length;
+      if (missing > 0) {
+        rejections.push({ location_id: locationId, rejection_reason: `pm2_5 thiếu giá trị (null) tại ${missing} mốc` });
+      }
+
       return hourly.time.flatMap((time, idx) => {
+        if (hourly.pm2_5[idx] === null) return [];
         const validAt = typeof time === "string" ? toUtcIso(time) : "";
         const parsed = new Date(validAt);
         if (!Number.isFinite(parsed.getTime()) || parsed.toISOString() !== `${time}:00.000Z`) {
@@ -93,11 +100,14 @@ export async function POST(request: Request) {
       if (upsertError) throw upsertError;
 
       if (snapshot.run) {
-        const generatedAt = new Date(snapshot.run.initialised * 1_000).toISOString();
+        const issuedMs = snapshot.run.initialised * 1_000;
+        const generatedAt = new Date(issuedMs).toISOString();
         const dataEndMs = snapshot.run.dataEnd * 1_000;
         const forecastRows = rows.flatMap(row => {
           const validMs = Date.parse(row.valid_at);
-          if (validMs <= nowMs || validMs > dataEndMs) return [];
+          // D-07: a delayed download can already be past the first forecast hours.
+          if (validMs <= issuedMs || validMs > dataEndMs) return [];
+          if (validMs <= nowMs && validMs > issuedMs + 6 * 3_600_000) return [];
           return [{
             location_id: row.location_id,
             generated_at: generatedAt,

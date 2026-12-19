@@ -101,19 +101,24 @@ describe("Read APIs for the environmental dashboard", () => {
     ]);
   });
 
-  it("TC-03-02 returns only the requested location and inclusive history range in time order", async () => {
+  it.each([24, 48, 168])("TC-T-08 / TC-03-02 isolates the location and includes both ends of %i hours", async hours => {
+    const from = new Date(Date.parse(T0) - hours * 3_600_000).toISOString();
     db.tables.air_quality_model = [
-      reading(L1, 110, 0), reading(L1, 89, 2), reading(L1, 90, 24),
-      reading(L1, 88, 24 + 1 / 3600), reading(L2, 99, 1), reading(L1, 97, -1 / 3600),
+      reading(L1, 110, 0), reading(L1, 89, 2), reading(L1, 90, hours),
+      reading(L1, 88, hours + 1 / 3600), reading(L2, 99, 1), reading(L1, 97, -1 / 3600),
     ];
-    const query = new URLSearchParams({ locationId: L1, from: "2026-12-02T03:00:00.000Z", to: T0 });
+    const query = new URLSearchParams({ locationId: L1, from, to: T0 });
     const response = await history(request("/api/air-quality/history?" + query));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ data_type: "modeled", items: [
-      { us_aqi: 90, pm2_5: 18.4, valid_at: "2026-12-02T03:00:00.000Z" },
+      { us_aqi: 90, pm2_5: 18.4, valid_at: from },
       { us_aqi: 89, pm2_5: 18.4, valid_at: "2026-12-03T01:00:00.000Z" },
       { us_aqi: 110, pm2_5: 18.4, valid_at: T0 },
     ] });
+    for (const to of [reading(L1, 0, hours + 1).valid_at, reading(L1, 0, -1).valid_at]) {
+      query.set("to", to);
+      expect((await history(request("/api/air-quality/history?" + query))).status).toBe(400);
+    }
   });
 
   it("TC-10-02 distinguishes missing current data from an empty history series", async () => {
@@ -192,9 +197,9 @@ describe("Account API workflows", () => {
     db.tables.alert_thresholds = [{ ...threshold(), id }];
     await signIn("B");
     const attempt = await editThreshold(request(path, "PATCH", { threshold_value: 125 }), routeId(id));
-    expect(attempt.status).toBe(404);
-    expect(await attempt.json()).toEqual({ error: expect.any(String) });
-    expect((await deleteThreshold(request(path, "DELETE"), routeId(id))).status).toBe(204);
+    expect(attempt.status).toBe(401);
+    expect(await attempt.json()).toEqual({ error: expect.any(String), code: "ITEM_UNAVAILABLE" });
+    expect((await deleteThreshold(request(path, "DELETE"), routeId(id))).status).toBe(401);
     await signIn("A");
     expect(await (await thresholds()).json()).toEqual([expect.objectContaining({ id, threshold_value: 100 })]);
     db.failures.set("PATCH alert_thresholds", 500);
@@ -231,22 +236,22 @@ describe("Account API workflows", () => {
   });
 
   it("TC-07-04 withholds notice content from B and keeps A's unread state", async () => {
-    db.tables.notifications = [notice("N1")];
+    db.tables.notifications = [notice("301")];
     await signIn("B");
-    const errors = [];
-    for (const id of ["N1", "N0"]) {
+    const bodies = [];
+    for (const id of ["301", "399"]) {
       const response = await readNotice(request(`/api/me/notifications/${id}/read`, "PATCH"), routeId(id));
-      expect(response.ok).toBe(false);
+      expect(response.status).toBe(401);
       const body = await response.json();
-      expect(body).toEqual({ error: expect.any(String) });
-      expect(body.error).not.toContain("Private fixture N1");
-      errors.push(body.error);
+      expect(body).toEqual({ error: expect.any(String), code: "ITEM_UNAVAILABLE" });
+      expect(body.error).not.toContain("fixture 301");
+      bodies.push(body);
     }
-    expect(errors[0]).toBe(errors[1]);
+    expect(bodies[0]).toEqual(bodies[1]);
     await signIn("A");
     const result = await (await notifications(request("/api/me/notifications"))).json();
     expect(result.unread_count).toBe(1);
-    expect(result.items).toEqual([expect.objectContaining({ id: "N1", is_read: false })]);
+    expect(result.items).toEqual([expect.objectContaining({ id: "301", is_read: false })]);
   });
 
   it.each(["missing", "invalid"] as const)("TC-04-07 / TC-07-03 rejects %s account sessions without a database request", async session => {
