@@ -16,10 +16,10 @@ Quy tắc **bắt buộc** cho mọi AI agent làm việc trong repo này. Vi ph
 
 | Thành phần | Công nghệ | Version |
 | --- | --- | --- |
-| Framework | Next.js (App Router, Turbopack) | 16.4.2 |
+| Framework | Next.js (App Router, Turbopack) | 16.5.3 |
 | UI runtime | React | 19.1.0 |
 | Ngôn ngữ | TypeScript | ^5 |
-| Lint | ESLint + `eslint-config-next` (flat config, không dùng `FlatCompat`) | ^10.13.0 / 16.4.2 |
+| Lint | ESLint + `eslint-config-next` (flat config, không dùng `FlatCompat`) | ^10.13.0 / 16.5.3 |
 | Styling | Tailwind CSS v4 + `tw-animate-css` | ^4 |
 | UI components | shadcn/ui (Radix, cva, lucide-react) | `components.json`, style `new-york` |
 | Database / Auth | Supabase Cloud (PostgreSQL) — `@supabase/supabase-js`, `@supabase/ssr` | ^2.118.0 / ^0.12.7 |
