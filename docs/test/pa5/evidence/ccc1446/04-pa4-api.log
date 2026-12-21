@@ -1,0 +1,28 @@
+
+ RUN  v5.1.2 <worktree-ccc1446>
+
+ ↓ tests/account-isolation.pa4-api.ts > TC-NFR-05 verifies account RLS with ordinary users on the designated Supabase staging project 1ms [Staging Supabase URL, publishable key and seeded A/B sessions are unavailable]
+ ✓ tests/requirements.pa4-api.ts > TC-02-01 API covers the required PM2.5 forecast hours 1–6 with additional hours allowed 10ms
+ ✓ tests/requirements.pa4-api.ts > TC-T-05 reads only the verified CAMS run (stable metadata) 7ms
+ ✓ tests/requirements.pa4-api.ts > TC-T-05 reads only the verified CAMS run (yesterday metadata) 3ms
+ ✓ tests/requirements.pa4-api.ts > TC-T-05 reads only the verified CAMS run (changed metadata) 2ms
+ ✓ tests/requirements.pa4-api.ts > TC-T-05 reads only the verified CAMS run (missing metadata) 2ms
+ ✓ tests/requirements.pa4-api.ts > TC-03-03 API returns history from the last 24 hours for the selected location 1ms
+ ✓ tests/requirements.pa4-api.ts > UC-05 saved locations > TC-05-01 persists a new saved location under the session owner across sign-ins 3ms
+ ✓ tests/requirements.pa4-api.ts > UC-05 saved locations > TC-05-02 replaces then deletes one of Alice's rows, preserving Bob's matching area 4ms
+ ✓ tests/requirements.pa4-api.ts > UC-05 saved locations > TC-05-03 rejects unsupported areas, invalid requests, and duplicate saves 4ms
+ ✓ tests/requirements.pa4-api.ts > UC-05 saved locations > TC-05-04 scopes every saved-location operation to the signed-in account 2ms
+ ✓ tests/requirements.pa4-api.ts > UC-05 saved locations > TC-05-05 preserves the list when Supabase rejects a write 2ms
+ ✓ tests/requirements.pa4-api.ts > TC-08-03 rejects an unrecognized PM2.5 unit at ingestion without overwriting an accepted row 1ms
+ ✓ tests/requirements.pa4-api.ts > TC-08-04 retains timestamps and distinguishes the stale boundary after ingestion 1ms
+ ✓ tests/requirements.pa4-api.ts > TC-08-07 brackets model data with metadata reads and pins the source domain 2ms
+ ✓ tests/requirements.pa4-api.ts > TC-08-09 retries a temporary upstream 429 and persists one row on recovery 507ms
+ ✓ tests/requirements.pa4-api.ts > TC-09-02 API preserves location-specific times for history and snapshot 6ms
+ ✓ tests/requirements.pa4-api.ts > TC-11-04 starts the next deduplication day at midnight in Vietnam 7ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed | 1 skipped (18)
+   Start at  19:23:23
+   Duration  809ms (tests 71%, transform 17%, import 12%)
+
+exit=0

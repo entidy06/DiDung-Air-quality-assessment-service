@@ -1,0 +1,2 @@
+{"tc":"TC-T-09","d":{"googleHost":"accounts.google.com","returnsToSupabase":true,"afterCancel":{"host":"127.0.0.1:3000","path":"/auth","code":"access_denied"},"message":"Bạn chưa cấp quyền đăng nhập. Có thể thử lại khi sẵn sàng.","appAfterCancel":"/auth?next=/app","canRestart":true,"localCancel":"/auth?auth_error=1&auth_error_code=access_denied","invalid":"/auth?auth_error=1&auth_error_code=flow_state_not_found","recovered":true,"reopenedWithSession":"/app","stale":"/auth?next=/app","recoveredAfterStale":true}}
+{"tc":"cleanup","d":{"removed":4,"stateIdentical":true}}

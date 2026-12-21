@@ -1,0 +1,14 @@
+[WebServer] (node:65367) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree-ccc1446>/tests/fixtures/supabase.ts is not specified and it doesn't parse as CommonJS.
+[WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+[WebServer] To eliminate this warning, add "type": "module" to <worktree-ccc1446>/package.json.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/use-case-flows.e2e.ts:129:3 › TC-04-06 login with next=/app?origin=test lands at /app?origin=test (707ms)
+  ✓  2 tests/use-case-flows.e2e.ts:129:3 › TC-04-06 login with next=/admin lands at /app (359ms)
+  ✓  3 tests/use-case-flows.e2e.ts:129:3 › TC-04-06 login with next=https://example.test lands at /app (321ms)
+  ✓  4 tests/use-case-flows.e2e.ts:135:1 › TC-04-02 invalid email and wrong password do not open protected data (386ms)
+
+  4 passed (3.4s)
+exit=0

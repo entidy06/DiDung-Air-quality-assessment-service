@@ -1,0 +1,71 @@
+{
+ "rows": 5221,
+ "first": "2026-10-24T04:58:16.453+00:00",
+ "last": "2026-12-18T04:20:02.486+00:00",
+ "jobs": {
+  "9router-advisories": {
+   "total": 1289,
+   "7d_expected_hours": 169,
+   "7d_hours_with_run": 169,
+   "7d_duplicates": 0,
+   "7d_status": {
+    "failed": 169
+   },
+   "7d_delay_s_max": 2,
+   "7d_delay_s_min": 1,
+   "last_success": "2026-11-16T18:20:01.936+00:00",
+   "all_status": {
+    "success": 528,
+    "failed": 761
+   }
+  },
+  "evaluate-alerts": {
+   "total": 1321,
+   "7d_expected_hours": 169,
+   "7d_hours_with_run": 169,
+   "7d_duplicates": 0,
+   "7d_status": {
+    "success": 169
+   },
+   "7d_delay_s_max": 1,
+   "7d_delay_s_min": 0,
+   "last_success": "2026-12-18T04:10:00.835+00:00",
+   "all_status": {
+    "success": 1321
+   }
+  },
+  "open-meteo-air-quality": {
+   "total": 1322,
+   "7d_expected_hours": 169,
+   "7d_hours_with_run": 169,
+   "7d_duplicates": 0,
+   "7d_status": {
+    "success": 167,
+    "failed": 2
+   },
+   "7d_delay_s_max": 5,
+   "7d_delay_s_min": 1,
+   "last_success": "2026-12-18T04:05:01.655+00:00",
+   "all_status": {
+    "success": 1320,
+    "failed": 2
+   }
+  },
+  "open-meteo-weather": {
+   "total": 1289,
+   "7d_expected_hours": 169,
+   "7d_hours_with_run": 163,
+   "7d_duplicates": 0,
+   "7d_status": {
+    "success": 163
+   },
+   "7d_delay_s_max": 3,
+   "7d_delay_s_min": 1,
+   "last_success": "2026-12-18T04:00:01.681+00:00",
+   "all_status": {
+    "success": 1277,
+    "failed": 12
+   }
+  }
+ }
+}

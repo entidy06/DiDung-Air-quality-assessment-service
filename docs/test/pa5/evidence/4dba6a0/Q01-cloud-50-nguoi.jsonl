@@ -1,0 +1,6 @@
+{"endpoint":"/api/air-quality/current","run":1,"at":"2026-12-18T04:47:03.647Z","users":50,"seconds":38.7,"requests":500,"errors":0,"errorCodes":[],"bytes":175,"p50":725,"p95":1515,"max":9587}
+{"endpoint":"/api/air-quality/current","run":2,"at":"2026-12-18T04:47:42.389Z","users":50,"seconds":29.3,"requests":500,"errors":0,"errorCodes":[],"bytes":175,"p50":595,"p95":1923,"max":7467}
+{"endpoint":"/api/air-quality/current","run":3,"at":"2026-12-18T04:48:11.706Z","users":50,"seconds":18.2,"requests":500,"errors":0,"errorCodes":[],"bytes":175,"p50":521,"p95":1203,"max":2330}
+{"endpoint":"/api/map/snapshot","run":1,"at":"2026-12-18T04:48:39.061Z","users":50,"seconds":25,"requests":500,"errors":0,"errorCodes":[],"bytes":37205,"p50":872,"p95":1800,"max":3775}
+{"endpoint":"/api/map/snapshot","run":2,"at":"2026-12-18T04:49:04.104Z","users":50,"seconds":27.2,"requests":500,"errors":0,"errorCodes":[],"bytes":37205,"p50":787,"p95":1675,"max":7407}
+{"endpoint":"/api/map/snapshot","run":3,"at":"2026-12-18T04:49:31.319Z","users":50,"seconds":36.1,"requests":500,"errors":0,"errorCodes":[],"bytes":37205,"p50":790,"p95":1641,"max":10997}

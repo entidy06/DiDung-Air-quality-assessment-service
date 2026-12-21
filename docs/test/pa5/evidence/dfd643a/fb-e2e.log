@@ -1,0 +1,67 @@
+
+> didung-air-quality-assessment-service@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:76005) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree-dfd643a>/tests/fixtures/supabase.ts is not specified and it doesn't parse as CommonJS.
+[WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+[WebServer] To eliminate this warning, add "type": "module" to <worktree-dfd643a>/package.json.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 33 tests using 1 worker
+
+  ✓   1 tests/use-case-flows.e2e.ts:8:1 › TC-15-01 public landing explains the service and access to live data (238ms)
+  ✓   2 tests/use-case-flows.e2e.ts:19:1 › TC-15-02 demo changes values and period without requesting live data or writing preferences (394ms)
+  ✓   3 tests/use-case-flows.e2e.ts:46:1 › TC-15-03 landing links to sign-in and then to the registration form (330ms)
+  ✓   4 tests/use-case-flows.e2e.ts:56:1 › TC-15-04 / TC-01-04 protected dashboard redirects a guest to auth (144ms)
+  ✓   5 tests/use-case-flows.e2e.ts:66:3 › TC-04-01 / TC-15-04 recognized A session reaches /app (593ms)
+  ✓   6 tests/use-case-flows.e2e.ts:66:3 › TC-04-01 / TC-15-04 recognized ADM session reaches /admin (396ms)
+  ✓   7 tests/use-case-flows.e2e.ts:81:1 › Sidebar saves an email username once and isolates the next account (751ms)
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+  ✓   8 tests/use-case-flows.e2e.ts:109:1 › TC-15-04 expired session with failed refresh sees the public landing (423ms)
+  ✓   9 tests/use-case-flows.e2e.ts:129:3 › TC-04-06 login with next=/app?origin=test lands at /app?origin=test (289ms)
+  ✓  10 tests/use-case-flows.e2e.ts:129:3 › TC-04-06 login with next=/admin lands at /app (274ms)
+  ✓  11 tests/use-case-flows.e2e.ts:129:3 › TC-04-06 login with next=https://example.test lands at /app (290ms)
+  ✓  12 tests/use-case-flows.e2e.ts:135:1 › TC-04-02 invalid email and wrong password do not open protected data (325ms)
+  ✓  13 tests/use-case-flows.e2e.ts:149:1 › TC-04-03 registration requiring confirmation displays instructions and stays signed out (289ms)
+  ✓  14 tests/use-case-flows.e2e.ts:159:1 › TC-04-04 Google callback establishes a usable session with the provider fixture (316ms)
+  ✓  15 tests/use-case-flows.e2e.ts:172:3 › TC-04-05 denied consent returns to auth safely (183ms)
+  ✓  16 tests/use-case-flows.e2e.ts:172:3 › TC-04-05 missing code returns to auth safely (183ms)
+  ✓  17 tests/use-case-flows.e2e.ts:172:3 › TC-04-05 invalid code returns to auth safely (181ms)
+  ✓  18 tests/use-case-flows.e2e.ts:181:1 › TC-01-01 / TC-09-01 renders current AQ and provenance from the selected location (323ms)
+  ✓  19 tests/use-case-flows.e2e.ts:191:1 › TC-01-02 a delayed response for L1 cannot replace the selected L2 (325ms)
+  ✓  20 tests/use-case-flows.e2e.ts:231:1 › TC-02-03 / TC-10-02 empty forecast and history show no curve (441ms)
+  ✓  21 tests/use-case-flows.e2e.ts:249:1 › TC-02-03 forecast with only null values does not render a curve (297ms)
+  ✓  22 tests/use-case-flows.e2e.ts:268:3 › TC-10-03 environmental cards show 400 without replacement readings (388ms)
+  ✓  23 tests/use-case-flows.e2e.ts:268:3 › TC-10-03 environmental cards show 500 without replacement readings (388ms)
+  ✓  24 tests/use-case-flows.e2e.ts:268:3 › TC-10-03 environmental cards show timedout without replacement readings (384ms)
+  ✓  25 tests/use-case-flows.e2e.ts:268:3 › TC-10-03 environmental cards show 401 without replacement readings (383ms)
+  ✓  26 tests/use-case-flows.e2e.ts:288:1 › TC-06-01 saves a threshold in the dashboard and restores it after reload (685ms)
+  ✓  27 tests/use-case-flows.e2e.ts:305:3 › TC-NFR-02 no horizontal page overflow at 390px (880ms)
+  ✓  28 tests/use-case-flows.e2e.ts:305:3 › TC-NFR-02 no horizontal page overflow at 1440px (640ms)
+  -  29 tests/use-case-flows.e2e.ts:333:1 › Flood V7 uses the selected area and separates demo from real forecasts
+  ✓  30 tests/use-case-flows.e2e.ts:405:1 › TC-03-04 map without a token leaves the supplied history available (337ms)
+  ✓  31 tests/use-case-flows.e2e.ts:421:3 › TC-10-01 displays truthful AQ time when at three hours (292ms)
+  ✓  32 tests/use-case-flows.e2e.ts:421:3 › TC-10-01 displays truthful AQ time when older than three hours (292ms)
+  ✓  33 tests/use-case-flows.e2e.ts:421:3 › TC-10-05 displays truthful AQ time when missing valid time (290ms)
+
+  1 skipped
+  32 passed (13.3s)

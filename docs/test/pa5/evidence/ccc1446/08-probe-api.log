@@ -1,0 +1,37 @@
+
+ RUN  v5.1.2 <worktree-ccc1446>
+
+ ✓ tests/probe.pa4-api.ts > TC-T-01 17ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 missing-time 2ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 null 3ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 minus-one 2ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 non-finite 2ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 wrong-unit 2ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 429 1510ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 503 1514ms
+ ✓ tests/probe.pa4-api.ts > TC-T-02 timeout 1516ms
+ ✓ tests/probe.pa4-api.ts > TC-T-03 10ms
+ ✓ tests/probe.pa4-api.ts > TC-T-04 guest 2ms
+ ✓ tests/probe.pa4-api.ts > TC-T-04 cross-owner 6ms
+ ✓ tests/probe.pa4-api.ts > TC-T-06 6ms
+ ✓ tests/probe.pa4-api.ts > TC-T-07 API 8ms
+ ✓ tests/probe.pa4-api.ts > TC-T-08 24 h 1ms
+ ✓ tests/probe.pa4-api.ts > TC-T-08 48 h 1ms
+ ✓ tests/probe.pa4-api.ts > TC-T-08 168 h 1ms
+ ✓ tests/probe.pa4-api.ts > TC-B-03 variant1 2ms
+ ✓ tests/probe.pa4-api.ts > TC-B-03 variant2 2ms
+ ✓ tests/probe.pa4-api.ts > TC-B-04 5ms
+ ✓ tests/probe.pa4-api.ts > TC-B-05 99 fresh 1ms
+ ✓ tests/probe.pa4-api.ts > TC-B-05 stale 3h1s 1ms
+ ✓ tests/probe.pa4-api.ts > TC-B-05 future 1ms
+ ✓ tests/probe.pa4-api.ts > TC-B-05 null 1ms
+ ✓ tests/probe.pa4-api.ts > TC-B-05 inactive 1ms
+ ✓ tests/probe.pa4-api.ts > TC-B-02 API 3ms
+ ✓ tests/probe.pa4-api.ts > TC-B-07 3ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  19:26:48
+   Duration  4.91s (tests 96%, transform 2%, import 2%)
+
+exit=0

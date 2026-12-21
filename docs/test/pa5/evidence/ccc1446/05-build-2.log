@@ -1,0 +1,68 @@
+
+> didung-air-quality-assessment-service@0.1.0 build
+> next build --turbopack
+
+▲ Next.js 16.4.2 (Turbopack)
+✓ Running next.config.ts took 31ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 417ms
+  Running TypeScript ...
+⚠ Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+  Finished TypeScript in 1231ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/37) ...
+  Generating static pages using 7 workers (9/37) 
+  Generating static pages using 7 workers (18/37) 
+  Generating static pages using 7 workers (27/37) 
+✓ Generating static pages using 7 workers (37/37) in 256ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ○ /air-quality
+├ ƒ /api/advisories/current
+├ ƒ /api/air-quality/current
+├ ƒ /api/air-quality/forecast
+├ ƒ /api/air-quality/history
+├ ƒ /api/jobs/evaluate-alerts
+├ ƒ /api/locations
+├ ƒ /api/map/flood
+├ ƒ /api/map/snapshot
+├ ƒ /api/me
+├ ƒ /api/me/locations
+├ ƒ /api/me/locations/[id]
+├ ƒ /api/me/notifications
+├ ƒ /api/me/notifications/[id]/read
+├ ƒ /api/me/thresholds
+├ ƒ /api/me/thresholds/[id]
+├ ƒ /api/sync/advisories
+├ ƒ /api/sync/air-quality-model
+├ ƒ /api/sync/flood
+├ ƒ /api/sync/weather
+├ ƒ /api/weather/current
+├ ƒ /app
+├ ƒ /auth
+├ ƒ /auth/callback
+├ ○ /data-sources
+├ ○ /demo
+├ ○ /features
+├ ƒ /forbidden
+├ ○ /forecast
+├ ○ /login
+├ ○ /map
+├ ○ /notifications
+├ ○ /profile
+├ ○ /story
+└ ○ /weather
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit=0

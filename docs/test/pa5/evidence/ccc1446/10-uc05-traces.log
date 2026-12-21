@@ -1,0 +1,12 @@
+[WebServer] (node:65673) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree-ccc1446>/tests/fixtures/supabase.ts is not specified and it doesn't parse as CommonJS.
+[WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+[WebServer] To eliminate this warning, add "type": "module" to <worktree-ccc1446>/package.json.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/requirements.pa4-web.ts:121:3 › UC-05 saved locations › TC-05-01 saves and restores areas across browser sessions and opens their weather (2.0s)
+  ✓  2 tests/requirements.pa4-web.ts:205:3 › UC-05 saved locations › TC-05-05 shows a save error and retains the saved list through reload (721ms)
+
+  2 passed (3.8s)
+exit=0

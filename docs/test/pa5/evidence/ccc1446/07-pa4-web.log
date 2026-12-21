@@ -1,0 +1,23 @@
+[WebServer] (node:62647) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree-ccc1446>/tests/fixtures/supabase.ts is not specified and it doesn't parse as CommonJS.
+[WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+[WebServer] To eliminate this warning, add "type": "module" to <worktree-ccc1446>/package.json.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+  ✓   1 tests/requirements.pa4-web.ts:8:1 › TC-02-02 SCR-03 offers a PM2.5/US AQI metric switch (568ms)
+  ✓   2 tests/requirements.pa4-web.ts:17:1 › TC-UI-06/12 · TC-03-03 history follows the selected area and window (914ms)
+  ✓   3 tests/requirements.pa4-web.ts:74:1 › TC-06-04 rejects invalid threshold values on the web and saves valid ones (708ms)
+  ✓   4 tests/requirements.pa4-web.ts:121:3 › UC-05 saved locations › TC-05-01 saves and restores areas across browser sessions and opens their weather (1.9s)
+  ✓   5 tests/requirements.pa4-web.ts:170:3 › UC-05 saved locations › TC-05-02 edits and then removes a saved area from the dashboard (884ms)
+  ✓   6 tests/requirements.pa4-web.ts:188:3 › UC-05 saved locations › TC-05-03 offers active, unsaved locations from the dashboard editor (629ms)
+  ✓   7 tests/requirements.pa4-web.ts:205:3 › UC-05 saved locations › TC-05-05 shows a save error and retains the saved list through reload (710ms)
+  ✓   8 tests/requirements.pa4-web.ts:222:1 › TC-07-05 opens the notification center from its protected entry point (433ms)
+  ✓   9 tests/requirements.pa4-web.ts:228:1 › TC-09-02 preserves model and timezone labels in history and map (395ms)
+  ✓  10 tests/requirements.pa4-web.ts:239:1 › TC-UI-07 / TC-09-03 first view uses PM2.5 hours +1 to +6 of the verified run (462ms)
+  ✓  11 tests/requirements.pa4-web.ts:265:1 › TC-UI-08 / TC-09-03 missing release and missing hours never create readings (537ms)
+  ✓  12 tests/requirements.pa4-web.ts:286:1 › TC-09-04 missing valid time stays unknown on the Open-Meteo dashboard (314ms)
+  ✓  13 tests/requirements.pa4-web.ts:299:1 › TC-10-04 retries a failed card and restores its data (378ms)
+
+  13 passed (10.9s)
+exit=0

@@ -1,0 +1,2 @@
+{"step":"burst","sent":30,"tally":{"400 invalid_credentials":10,"429 over_request_rate_limit":20}}
+{"tc":"TC-Q-03 live","d":{"sent":30,"tally":{"400 invalid_credentials":10,"429 over_request_rate_limit":20},"uiStatus":429,"uiMessage":"Request rate limit reached","formKept":true,"buttonEnabled":true,"apiWhileLimited":401,"retryOkAfterSeconds":11,"apiAfter":200}}

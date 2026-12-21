@@ -1,0 +1,274 @@
+[WebServer] (node:63463) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree-ccc1446>/tests/fixtures/supabase.ts is not specified and it doesn't parse as CommonJS.
+[WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+[WebServer] To eliminate this warning, add "type": "module" to <worktree-ccc1446>/package.json.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 1 worker
+
+  ✓   1 tests/a11y.pa4-web.ts:8:30 › TC-UI-14 axe 390 (3.8s)
+  ✓   2 tests/a11y.pa4-web.ts:8:30 › TC-UI-14 axe 1440 (3.6s)
+  ✓   3 tests/a11y.pa4-web.ts:15:1 › TC-UI-14 keyboard (1.1s)
+  ✓   4 tests/probe.pa4-web.ts:19:1 › TC-UI-01 (614ms)
+  ✓   5 tests/probe.pa4-web.ts:29:1 › TC-UI-02 (636ms)
+  ✓   6 tests/probe.pa4-web.ts:42:1 › TC-UI-04 (507ms)
+  ✓   7 tests/probe.pa4-web.ts:50:1 › TC-UI-05 (418ms)
+  ✓   8 tests/probe.pa4-web.ts:58:1 › TC-UI-07 (563ms)
+  ✓   9 tests/probe.pa4-web.ts:70:1 › TC-UI-09 (652ms)
+  ✓  10 tests/probe.pa4-web.ts:78:1 › TC-UI-11 (830ms)
+  ✓  11 tests/probe.pa4-web.ts:84:1 › TC-UI-10 and TC-UI-12 (522ms)
+  ✓  12 tests/probe.pa4-web.ts:89:1 › TC-B-01 (1.2s)
+  ✓  13 tests/probe.pa4-web.ts:98:1 › TC-B-02 (3.2s)
+  ✓  14 tests/probe.pa4-web.ts:109:1 › TC-B-06 (1.1s)
+  ✓  15 tests/probe.pa4-web.ts:117:1 › TC-T-07 pages (1.3s)
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+  ✓  16 tests/probe.pa4-web.ts:124:1 › TC-T-09 (732ms)
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+[WebServer] Error [AuthApiError]: Session expired
+[WebServer]     at ik (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:47642)
+[WebServer]     at async iT (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48569)
+[WebServer]     at async iR (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:18:48026)
+[WebServer]     at async r (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:23794)
+[WebServer]     at async (.next/server/chunks/[root-of-the-server]__0o0cict7dgfvt._.js:31:24057) {
+[WebServer]   __isAuthError: true,
+[WebServer]   status: 400,
+[WebServer]   code: 'refresh_token_not_found'
+[WebServer] }
+  ✓  17 tests/probe.pa4-web.ts:131:1 › TC-Q-03 (724ms)
+  ✓  18 tests/probe.pa4-web.ts:139:1 › TC-UI-13 (2.7s)
+  ✓  19 tests/stale.pa4-web.ts:22:3 › stale user_locations (799ms)
+  ✓  20 tests/stale.pa4-web.ts:33:3 › expired user_locations (422ms)
+  ✓  21 tests/stale.pa4-web.ts:22:3 › stale alert_thresholds (797ms)
+  ✓  22 tests/stale.pa4-web.ts:33:3 › expired alert_thresholds (391ms)
+  ✓  23 tests/stale.pa4-web.ts:22:3 › stale notifications (461ms)
+  ✓  24 tests/stale.pa4-web.ts:33:3 › expired notifications (391ms)
+
+  24 passed (29.4s)
+exit=0

@@ -1,0 +1,148 @@
+
+ RUN  v5.1.2 <worktree-ccc1446>
+
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 0 keeps its value and maps to good 7ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 50 keeps its value and maps to good 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 51 keeps its value and maps to moderate 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 100 keeps its value and maps to moderate 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 101 keeps its value and maps to sensitive 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 150 keeps its value and maps to sensitive 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 151 keeps its value and maps to unhealthy 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 200 keeps its value and maps to unhealthy 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 201 keeps its value and maps to unhealthy 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 300 keeps its value and maps to unhealthy 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 301 keeps its value and maps to unhealthy 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 500 keeps its value and maps to unhealthy 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 US AQI 501 keeps its value and maps to unhealthy 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-01-03 missing AQI displays the explicit missing state 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay current rain maximum for [ null, null, null, null, null, …(3) ] is null 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay next rain maximum for [] is null 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay tomorrow rain maximum for [] is null 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay tomorrow rain maximum for [ null, null ] is null 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay tomorrow rain maximum for [ -1, NaN, Infinity ] is null 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay tomorrow rain maximum for [ null, 0 ] is 0 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > replay tomorrow rain maximum for [ null, 1, 3 ] is 3 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-04-06 user requesting /app?origin=test lands at /app?origin=test 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-04-06 user requesting /admin lands at /app 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-04-06 user requesting https://example.test lands at /app 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-04-06 admin requesting /admin lands at /admin 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-09-01 renders the two distinct fixture timestamps in Vietnam time 1ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-10-01 treats data as stale only beyond three hours 2ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-10-05 does not invent a display time for null 0ms
+ ✓ tests/presentation.test.ts > DiDung presentation and navigation > TC-10-05 does not invent a display time for invalid-date 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối locationId sai ở AQI hiện tại 9ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối locationId sai ở lịch sử AQI 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối locationId sai ở dự báo AQI 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối locationId sai ở thời tiết 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối locationId sai ở lời gợi ý 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối hours và limit sai ("") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối hours và limit sai ("abc") 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối hours và limit sai ("-1") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối hours và limit sai ("0") 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối hours và limit sai ("1.5") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > giữ mặc định và giới hạn trên cho hours/limit () 4ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > giữ mặc định và giới hạn trên cho hours/limit (&hours=73&limit=101) 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối khoảng lịch sử sai (2026-11-29T17:00:00 → 2026-11-30T18:00:00.000Z) 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối khoảng lịch sử sai (2026-02-30T00:00:00Z → 2026-11-30T18:00:00.000Z) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối khoảng lịch sử sai (2026-11-30T17:00:00Z → 2026-11-30T16:59:59Z) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối khoảng lịch sử sai (2026-11-30T17:00:00Z → 2026-11-30T18:00:00.000001Z) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối khoảng lịch sử sai (2026-11-30T17:00:00.123457Z → 2026-11-30T17:00:00.123456Z) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > giữ biên lịch sử mặc định và so sánh giờ có offset tại độ chính xác micro giây 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối body không phải JSON object ("") 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối body không phải JSON object ("{") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối body không phải JSON object ("null") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối body không phải JSON object ("[]") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối body không phải JSON object ("4") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối ID bigint sai ("invalid-id") 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối ID bigint sai ("0") 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối ID bigint sai ("-1") 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối ID bigint sai ("1.5") 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối ID bigint sai ("9223372036854775808") 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > cho phép xóa tên hiển thị bằng chuỗi rỗng sau trim 2ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"aqi","threshold_value":100.5}) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"aqi","threshold_value":-1}) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"aqi","threshold_value":0}) 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"pm25","threshold_value":25.11}) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"pm25","threshold_value":0.01}) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"pm25","threshold_value":"25.1"}) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"metric":"other","threshold_value":100}) 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > từ chối payload tạo ngưỡng sai ({"location_id":"invalid-id","metric":"aqi","threshold_value":100}) 0ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > tạo ngưỡng hợp lệ (aqi) 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > tạo ngưỡng hợp lệ (pm25) 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > kiểm giá trị PATCH theo metric đã lưu và scope cả đọc lẫn ghi 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > chặn giá trị sai trong PATCH kể cả khi có một trường hợp lệ 1ms
+ ✓ tests/api-contracts.test.ts > API-09 · Hợp đồng đầu vào > lưu giá trị nguyên và thao tác bật/tắt bằng một lượt ghi cho mỗi thao tác 1ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > weather và AQI từ chối batch thiếu kết quả 3ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > weather và AQI từ chối batch thừa kết quả 2ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > weather và AQI từ chối batch thiếu hourly.time 1ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > weather và AQI từ chối batch hourly.time không phải mảng 1ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > không upsert dữ liệu khi batch sau lỗi dù batch đầu đã đủ 50 kết quả 2ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > từ chối advisory có summary chỉ chứa khoảng trắng 1ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > từ chối advisory có action chỉ chứa khoảng trắng 2ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > giữ thành công khi đã ghi dữ liệu nhưng không ghi được sync log 3ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > giữ lỗi xử lý ban đầu khi ghi log của nhánh đọc danh mục cũng thất bại 1ms
+ ✓ tests/api-contracts.test.ts > JOB-08 · Đồng bộ, log và số kết quả > đếm số hàng ghi thực tế, kể cả lô ghi một phần và chạy lại cùng ngày Việt Nam 4ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-01-01 selects the latest non-future reading for the requested location 24ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-03-01 associates each active location with its latest reading 4ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-T-08 / TC-03-02 isolates the location and includes both ends of 24 hours 3ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-T-08 / TC-03-02 isolates the location and includes both ends of 48 hours 2ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-T-08 / TC-03-02 isolates the location and includes both ends of 168 hours 2ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-10-02 distinguishes missing current data from an empty history series 1ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-01-04 denies environmental data without a session 1ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-02-04 denies environmental data without a session 1ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-03-05 snapshot denies environmental data without a session 1ms
+ ✓ tests/service-flows.test.ts > Read APIs for the environmental dashboard > TC-03-05 history denies environmental data without a session 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-01 creates the two metrics and lists them only for the owner 4ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-02 edits, toggles and deletes only the selected threshold 3ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-03 rejects invalid create payload {"metric":"aqi","threshold_value":100} 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-03 rejects invalid create payload {"location_id":"10000000-0000-4000-8000-000000000001","metric":"other","threshold_value":100} 0ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-03 rejects invalid create payload {"location_id":"10000000-0000-4000-8000-000000000001","metric":"aqi","threshold_value":"100"} 0ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-03 rejects updates without supported fields 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-06-05 leaves the threshold intact after another user's request and after a storage failure 3ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-07-01 lists notices and unread count for A 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-07-01 lists notices and unread count for B 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-07-01 lists notices and unread count for C 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-07-02 marks only the selected notice and returns the saved state to a new session 2ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-07-04 withholds notice content from B and keeps A's unread state 3ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-04-07 / TC-07-03 rejects missing account sessions without a database request 1ms
+ ✓ tests/service-flows.test.ts > Account API workflows > TC-04-07 / TC-07-03 rejects invalid account sessions without a database request 2ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-01 / TC-08-02 persists modeled AQ and weather, and merges repeated readings by key 5ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-02 batches 51 coordinates as 50 plus 1 and keeps provider order 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-02 makes no provider request when no location is active 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-05 records 400 errors without replacing existing data 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-05 records 429 errors without replacing existing data 2021ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-05 records 503 errors without replacing existing data 2014ms
+stderr | tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-06 keeps deduplication when the notice persists but logging fails
+Không ghi được data_sync_log { source: 'evaluate-alerts', code: undefined }
+
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-05 records timeout errors without replacing existing data 2010ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-05 records malformed errors without replacing existing data 4ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-05 records database errors without replacing existing data 4ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-06 / TC-11-06 rejects CRON token undefined before accessing services 3ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-08-06 / TC-11-06 rejects CRON token wrong before accessing services 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-01 evaluates aqi value 99 and stores 0 notification(s) 3ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-01 evaluates aqi value 100 and stores 1 notification(s) 3ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-01 evaluates aqi value 101 and stores 1 notification(s) 2ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-01 evaluates pm25 value 35.4 and stores 0 notification(s) 2ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-01 evaluates pm25 value 35.5 and stores 1 notification(s) 2ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-01 evaluates pm25 value 35.6 and stores 1 notification(s) 2ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-02 evaluates fixture on cutoff 2ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-02 evaluates fixture older than cutoff 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-02 evaluates fixture future 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-02 evaluates fixture no reading 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-02 evaluates fixture null metric 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-03 keeps one notice per threshold during replay and concurrent job calls 6ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-05 completes without notices when there are no active thresholds 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-05 completes without notices when there are no active thresholds 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-06 reports GET alert_thresholds failures and attempts to log them 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-06 reports GET air_quality_model failures and attempts to log them 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-06 reports POST notifications failures and attempts to log them 1ms
+ ✓ tests/service-flows.test.ts > Scheduled ingestion and threshold evaluation > TC-11-06 keeps deduplication when the notice persists but logging fails 3ms
+
+ Test Files  3 passed (3)
+      Tests  134 passed (134)
+   Start at  19:23:16
+   Duration  6.65s (tests 87%, transform 8%, import 5%)
+
+JSON report written to <scratchpad>/ev-ccc1446/03-vitest.json
+exit=0
