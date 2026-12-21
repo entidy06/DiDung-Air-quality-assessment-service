@@ -63,7 +63,7 @@ Câu cũ ở §3.3 “D1–D3 and D6–D8 were retested on dfd643a” chưa đú
 |---|---|---|
 | Hiếu | Bằng chứng lịch chạy và SHA triển khai cho T-03. Đóng D4 với URL, SHA, kết quả. Chạy lại T-04, T-07, T-09, Q-03 trên Cloud với bản cuối. Xác nhận môi trường được phép thử tải cho Q-01. Kiểm lại T-02 | Chuyển T-03 sang Pass, đóng D4, đưa phần Cloud về cây cuối |
 | Tiến | Chốt T-03 và quy tắc PM2.5 `null`. Chạy TC-Q-02 với 5 người. Xác nhận BA cho kết luận | Đủ 33 ca, đủ xác nhận BA |
-| Đạt | Tile Mapbox thật cho UI-06. Firefox, zoom 200%, reflow 320 px cho UI-13. VoiceOver sau `30a0252` cho UI-14 | Gỡ các giới hạn đang ghi trong §3.2 |
-| Hào | Thay Hình 2 bằng [ảnh coverage `ccc1446`](evidence/ccc1446/coverage/11-coverage-ccc1446.png). Nhận kết quả, cập nhật sổ, tính lại tỷ lệ. Xác nhận QA | Chốt §3 |
+| Đạt | Tile Mapbox thật cho UI-06. Firefox, zoom 200%, reflow 320 px cho trang chủ và đăng nhập (UI-13; dashboard 320 px đã đạt). VoiceOver sau `30a0252` cho UI-14 | Gỡ các giới hạn đang ghi trong §3.2 |
+| Hào | Hình 2 trong Doc đã thay bằng [ảnh `ccc1446`](evidence/ccc1446/coverage/hinh-2-ccc1446.png) ngày 21/12. Nhận kết quả từ ba bạn, cập nhật sổ, tính lại tỷ lệ. Xác nhận QA | Chốt §3 |
 
 Mọi Jira liên quan (DID-123, DID-130, DID-133, DID-136) chưa cập nhật trạng thái sau khi PR #22, #23 được merge.
