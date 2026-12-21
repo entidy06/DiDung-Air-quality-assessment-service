@@ -6,10 +6,10 @@
 
 | Task | Việc | Bằng chứng | Trạng thái 21/12 |
 |---|---|---|---|
-| Q1 · [DID-105](https://ntdat2428.atlassian.net/browse/DID-105) | Mở sổ 34 ca, thống nhất mã, giữ lịch sử chạy lại theo SHA | [Sổ 34 ca](so-34-ca.md), commit `02d7a29` | Sổ đã điền. Chờ kết quả Q-02 và quyết định T-03 |
+| Q1 · [DID-105](https://ntdat2428.atlassian.net/browse/DID-105) | Mở sổ 34 ca, thống nhất mã, giữ lịch sử chạy lại theo SHA | [Sổ 34 ca](so-34-ca.md), commit `02d7a29` | Sổ đã điền. T-03 chốt Pass ngày 21/12. Chờ kết quả Q-02 |
 | Q2 · [DID-113](https://ntdat2428.atlassian.net/browse/DID-113) | Tách Vitest thành 29 unit, 52 API, 53 service. Đo coverage trên `ccc1446`. Bảng 6 dòng TC-Q-01 | [Coverage](evidence/ccc1446/coverage/), [log Q-01](evidence/4dba6a0/Q01-cloud-50-nguoi.jsonl), Hình 2 trong báo cáo | Xong. Q-01 chưa đo lại trên Vercel hay cây cuối |
 | Q3 · [DID-114](https://ntdat2428.atlassian.net/browse/DID-114) | Chạy lại 4 kịch bản Playwright có trace. Tách phần fixture và phần Cloud của TC-Q-03 | [Trace](evidence/ccc1446/traces/), [ảnh 429](evidence/4dba6a0/Q03-gioi-han-that.png) | Xong. Phần Cloud chỉ có ở `4dba6a0` |
-| Q4 · [DID-116](https://ntdat2428.atlassian.net/browse/DID-116) | Đối chiếu D1–D8 với PR, tính tỷ lệ, đề xuất HOLD. Sửa trang 1 và §3 báo cáo | [Kết luận QA](ket-luan-qa.md), commit `63e93e6`, `e56726f`, `409864b` | Chờ Tiến, Hiếu trả lời 5 câu hỏi |
+| Q4 · [DID-116](https://ntdat2428.atlassian.net/browse/DID-116) | Đối chiếu D1–D8 với PR, tính tỷ lệ, đề xuất HOLD. Sửa trang 1 và §3 báo cáo | [Kết luận QA](ket-luan-qa.md), commit `63e93e6`, `e56726f`, `409864b` | Chờ Tiến, Hiếu trả lời 3 câu hỏi |
 | Q5 · [DID-121](https://ntdat2428.atlassian.net/browse/DID-121) | Nháp deck 16 slide, kế hoạch dự phòng, mẫu biên bản tập, câu hỏi vấn đáp | [Trình bày](trinh-bay.md) | Deck nháp xong. Chưa tập |
 | [DID-136](https://ntdat2428.atlassian.net/browse/DID-136) | Sửa 5 ca lỗi PA4 trong [PR 23](https://github.com/entidy06/DiDung-Air-quality-assessment-service/pull/23) | PR 23, Đạt review và duyệt | Merge 19/12. Jira chưa cập nhật |
 | Khác | [PR 21](https://github.com/entidy06/DiDung-Air-quality-assessment-service/pull/21) tài liệu W10. VoiceOver cho TC-UI-14 trên `4dba6a0` | PR 21, sổ 34 ca | Xong |

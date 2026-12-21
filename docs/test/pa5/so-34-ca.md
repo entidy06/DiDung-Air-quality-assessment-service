@@ -1,10 +1,10 @@
 # Sổ thực thi 34 ca PA4 · PA5 DiDung
 
-**Q1 · DID-105, DID-116 · cập nhật 21/12/2026 19:40 ICT.** Sổ điền theo [mẫu 17](../../specs/2026-12-13-pa5/17-so-34-ca.md) và [quy tắc 05](../../specs/2026-12-13-pa5/05-thuc-thi-kiem-thu.md). Kỳ vọng chi tiết lấy từ [PA4 §4.2](https://docs.google.com/document/d/1CMeGU2wBpRw5DwQc1rka08P59ONGcgq4y1z0GUK0pM8/edit) và [test-cases.md](../../specs/2026-12-03-pa4-use-case-testing/test-cases.md). TC-C-01 tách riêng, không tính vào 33 ca Must.
+**Q1 · DID-105, DID-116 · cập nhật 21/12/2026 22:30 ICT.** Sổ điền theo [mẫu 17](../../specs/2026-12-13-pa5/17-so-34-ca.md) và [quy tắc 05](../../specs/2026-12-13-pa5/05-thuc-thi-kiem-thu.md). Kỳ vọng chi tiết lấy từ [PA4 §4.2](https://docs.google.com/document/d/1CMeGU2wBpRw5DwQc1rka08P59ONGcgq4y1z0GUK0pM8/edit) và [test-cases.md](../../specs/2026-12-03-pa4-use-case-testing/test-cases.md). TC-C-01 tách riêng, không tính vào 33 ca Must.
 
 **Cây mã cuối** — `dfd643a`, `50b7732` và `main@ccc1446` cùng tree `ac01849`. Kết quả trên ba SHA này được xem là kết quả trên bản cuối.
 
-**Người chạy** — Claude chạy các lần R1–R4 theo yêu cầu của Hào. Hào tự kiểm VoiceOver ở R2. Chủ ca (Hiếu 9 TC-T, Đạt 14 TC-UI và TC-C-01, Tiến 7 TC-B và TC-Q-02) chưa gửi kết quả riêng. BA và PM chưa duyệt.
+**Người chạy** — Claude chạy các lần R1–R4 theo yêu cầu của Hào. Hào tự kiểm VoiceOver ở R2 và đọc lịch sử cron trên Cloud ở R5. Chủ ca (Hiếu 9 TC-T, Đạt 14 TC-UI và TC-C-01, Tiến 7 TC-B và TC-Q-02) chưa gửi kết quả riêng. BA và PM chưa duyệt.
 
 ## Các lần chạy
 
@@ -15,8 +15,9 @@
 | R2 | `4dba6a0` (PR #23 trước review) | 18/12 11:05–11:51 | Như R1. Cloud cho T-04, T-07, T-09, Q-01, Q-03. T-09 và Q-01 tự host tại `127.0.0.1:3000 → 3100` nối Cloud. VoiceOver do Hào tự thử | Chạy lại 5 ca Fail và các ca Cloud. Dữ liệu thử đã xóa, trạng thái A/B trước và sau giống hệt |
 | R3 | `dfd643a` (PR #23 đã duyệt) | 18/12 khoảng 20:50 | Fixture, worktree tạm | Vitest 134, PA4 API 17 + 1 bỏ qua, PA4 Web 13, smoke 32 + 1 bỏ qua, probe API 27, axe 20 lượt, bàn phím, mục cũ ở tab khác. Không chạy Cloud, VoiceOver |
 | R4 | `ccc1446` (main) | 21/12 19:23–19:31 | Máy Hào: Apple M2 8 GB, macOS 27.0, Node 22.22.3, Chromium headless shell 1255 của Playwright 1.65.2. Fixture, worktree tạm. Build lần đầu dừng vì cảnh báo bảo mật Next.js 16.4.2 (DID-125), lần hai đạt | tsc, ESLint, Vitest 134/134, PA4 API 17 + 1 bỏ qua, smoke 32 + 1 bỏ qua, PA4 Web 13/13, probe API 27/27, probe web 24/24, TC-UI-06 với style Mapbox giả lập, 3 script `@optional`, coverage. Không chạy Cloud, VoiceOver, tải |
+| R5 | Production, chưa xác định SHA | 21/12 khoảng 22:05 | Supabase Cloud dùng chung, SQL Editor trên Dashboard, Hào chạy | Lịch chạy của TC-T-03: `cron.job` và `cron.job_run_details` từ 11:00 ngày 11/12 |
 
-Log R4 ở [evidence/ccc1446](evidence/ccc1446/). Log Cloud và VoiceOver ở [evidence/4dba6a0](evidence/4dba6a0/), lỗi gốc ở [evidence/5eea3ca](evidence/5eea3ca/), lần sau review ở [evidence/dfd643a](evidence/dfd643a/). Script probe tạm nằm ngoài git ở `tmp/pa5-qa-5eea3ca/34-ca/script/`, không thuộc bộ test của repo.
+Log R4 ở [evidence/ccc1446](evidence/ccc1446/). Log Cloud và VoiceOver ở [evidence/4dba6a0](evidence/4dba6a0/), lỗi gốc ở [evidence/5eea3ca](evidence/5eea3ca/), lần sau review ở [evidence/dfd643a](evidence/dfd643a/), lịch sử cron R5 ở [evidence/cloud-2026-12-21](evidence/cloud-2026-12-21/). Script probe tạm nằm ngoài git ở `tmp/pa5-qa-5eea3ca/34-ca/script/`, không thuộc bộ test của repo.
 
 ## Kết quả 33 ca Must
 
@@ -28,7 +29,7 @@ Cột **Cây cuối** cho biết phần nào đã chạy trên `ac01849`. “Đ�
 |---|---|---|---|---|---|---|
 | TC-T-01 | Lưu dữ liệu mô hình theo lịch, có nguồn, giờ, nhãn mô hình, không trùng | R4: PM2.5 0 lưu là 0. Chạy hai lần vẫn 2 dòng không khí, 2 dòng thời tiết, có nguồn, giờ, `modeled` | Pass | Đủ (fixture) | — | [probe API](evidence/ccc1446/08-probe-api.jsonl) |
 | TC-T-02 | Đầu vào lỗi không ghi đè dữ liệu tốt, lỗi tạm thời được thử lại | R4: 8 biến thể. Thiếu giờ, PM2.5 `null`, −1, không hữu hạn, sai đơn vị đều bị loại, 18,4 giữ nguyên. 429, 503, timeout thử lại tối đa 2 lần, tổng 3 lượt gọi, rồi vẫn giữ 18,4. R1: `null` ghi đè 18,4 | Pass | Đủ (fixture) | D7 | [probe API](evidence/ccc1446/08-probe-api.jsonl), [R1](evidence/5eea3ca/probe-api.jsonl) |
-| TC-T-03 | Chỉ job có secret đúng được ghi. Lịch chạy có bằng chứng | Handler, R4: thiếu hoặc sai secret trả 401, không ghi; đúng secret 200 và có log cho thời tiết, không khí, cảnh báo. Lịch chạy, Cloud: `data_sync_log` 169 giờ đến 11:20 ngày 18/12 có không khí, cảnh báo, lời gợi ý đủ 169 lần, thời tiết 163 lần, trễ 0–5 giây. Không đọc được `cron.job_run_details` (PGRST106), không biết SHA đang triển khai | **Blocked** (đề xuất, chờ Tiến) | Handler đủ. Phần `pg_cron` không gắn được SHA | — | [probe API](evidence/ccc1446/08-probe-api.jsonl), [sync log](evidence/4dba6a0/T03-cloud-sync-log.json) |
+| TC-T-03 | Chỉ job có secret đúng được ghi. Lịch chạy có bằng chứng | Handler, R4: thiếu hoặc sai secret trả 401, không ghi; đúng secret 200 và có log cho thời tiết, không khí, cảnh báo. Lịch chạy, R5: 4 job chạy ở phút 00, 05, 10, 20. Từ 11:00 ngày 11/12 đến 22:05 ngày 21/12, mỗi job chạy đủ mọi giờ (252, 252, 251, 251 lần), 0 thất bại. `data_sync_log` 169 giờ đến 11:20 ngày 18/12 có không khí, cảnh báo, lời gợi ý đủ 169 lần, thời tiết 163 lần dù cron gọi đủ. Theo mã trong repo, route trả 401 trước khi ghi log, nên giờ nào có log thì secret đúng. Chưa xác định SHA production | **Pass** (Hào chốt 21/12) | Handler đủ. Lịch chạy chỉ có trên Cloud, chưa gắn SHA | — | [probe API](evidence/ccc1446/08-probe-api.jsonl), [sync log](evidence/4dba6a0/T03-cloud-sync-log.json), [cron R5](evidence/cloud-2026-12-21/) |
 | TC-T-04 | Tài khoản khác không đọc, sửa, xóa được mục của A. Mã lỗi theo PA4 là 401 | R4 fixture: khách và B nhận 401 cho mọi thao tác, dòng của A không đổi. Cloud R2: cả 5 thao tác của B trả 401, RLS không cho B thấy mục của A. R1 Cloud: 404/404/404/204/404 | Pass | Fixture đủ. Cloud chỉ có ở R2 | D1 | [probe API](evidence/ccc1446/08-probe-api.jsonl), [Cloud R2](evidence/4dba6a0/cloud-ban-va.jsonl), [Cloud R1](evidence/5eea3ca/cloud-5eea3ca.jsonl) |
 | TC-T-05 | Giờ phát hành lấy từ lượt CAMS đã xác minh | R4: metadata khớp thì lưu giờ phát hành. Metadata đổi hoặc thiếu thì không thêm dự báo đã xác minh mới, giữ lượt hợp lệ cũ. `issue_time` chỉ là `null` khi không có lượt đã xác minh khả dụng. 4 biến thể đạt | Pass | Đủ (fixture) | — | [PA4 API](evidence/ccc1446/04-pa4-api.log) |
 | TC-T-06 | Nhãn đúng ở biên AQI, giữ số gốc | R4: 13 giá trị từ 0 đến 501 đúng nhãn, giữ nguyên số. `null` hiện thiếu dữ liệu | Pass | Đủ | — | [probe API](evidence/ccc1446/08-probe-api.jsonl), [Vitest](evidence/ccc1446/03-vitest.log) |
@@ -87,17 +88,16 @@ Cột **Cây cuối** cho biết phần nào đã chạy trên `ac01849`. “Đ�
 |---|---|---|---|---|---|---|
 | R0 · `a2c2be4` | 14 | 3 | 13 | 3 | 17/33 = 51,52% | 14/17 = 82,35% |
 | R1 · `5eea3ca` | 27 | 5 | 0 | 1 | 32/33 = 96,97% | 27/32 = 84,38% |
-| Cộng dồn R1–R4, TC-T-03 = Pass như báo cáo cũ | 32 | 0 | 0 | 1 | 32/33 = 96,97% | 32/32 = 100% |
-| **Cộng dồn R1–R4, TC-T-03 = Blocked (QA đề xuất)** | **31** | **0** | **1** | **1** | **31/33 = 93,94%** | **31/31 = 100%** |
+| **Cộng dồn R1–R5** | **32** | **0** | **0** | **1** | **32/33 = 96,97%** | **32/32 = 100%** |
 
-Chờ Tiến chốt TC-T-03 trước khi công bố tỷ lệ. Theo tầng với đề xuất Blocked: Unit 1/1 (T-06). Integration 7 Pass, 1 Blocked (T-01–T-05, T-07–T-09). System 14/14 (UI-01–UI-14). Acceptance 9 Pass, 1 Not Run (B-01–B-07, Q-01–Q-03).
+Hào chốt TC-T-03 = Pass ngày 21/12 dựa trên lịch sử cron R5. SHA production chưa xác định nên phần lịch chạy chưa gắn được với cây cuối. Theo tầng: Unit 1/1 (T-06). Integration 8/8 (T-01–T-05, T-07–T-09). System 14/14 (UI-01–UI-14). Acceptance 9 Pass, 1 Not Run (B-01–B-07, Q-01–Q-03).
 
 **Trên cây cuối `ac01849`:**
 
 - 25 ca chạy lại đủ ở R4 và đạt: T-01, T-02, T-05, T-06, T-08, UI-01 đến UI-13, B-01 đến B-07.
 - 5 ca có phần fixture đạt ở R4, còn phần Cloud hoặc VoiceOver mới chạy ở `4dba6a0`: T-04, T-07, T-09, UI-14, Q-03.
 - Q-01 chỉ đo ở `4dba6a0`.
-- T-03 có handler đạt ở R4, phần lịch chạy Blocked.
+- T-03 có handler đạt ở R4. Phần lịch chạy đạt trên Cloud ở R5, chưa biết production chạy SHA nào.
 - Q-02 chưa chạy.
 
 Giữa `4dba6a0` và cây cuối chỉ đổi 3 file mã nguồn: thêm mã `ITEM_UNAVAILABLE` vào thân phản hồi 401, đổi câu báo ở client và đổi màu nút đang chọn. Mã HTTP và luồng đăng nhập không đổi. Dù vậy, phần Cloud và VoiceOver vẫn cần chạy lại trước khi ghi “đã kiểm trên bản cuối”.

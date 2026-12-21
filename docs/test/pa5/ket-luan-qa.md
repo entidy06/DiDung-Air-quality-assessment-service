@@ -1,29 +1,29 @@
 # Kết luận QA PA5 · bảng thống nhất cho trang 1 và §3
 
-**Q4 · DID-116 · 21/12/2026 19:40 ICT · `main@ccc1446` · đề xuất HOLD.** Gửi Hiếu (PM) và Tiến (BA) để chốt số trên trang 1 và §3 của [báo cáo PA5](https://docs.google.com/document/d/1s3f8w0kwpWyAgqMwN6V7FojXWpLVFCXLqXEu658bB-8/edit?tab=t.0). Chi tiết từng ca ở [sổ 34 ca](so-34-ca.md).
+**Q4 · DID-116 · 21/12/2026 22:30 ICT · `main@ccc1446` · đề xuất HOLD.** Gửi Hiếu (PM) và Tiến (BA) để chốt số trên trang 1 và §3 của [báo cáo PA5](https://docs.google.com/document/d/1s3f8w0kwpWyAgqMwN6V7FojXWpLVFCXLqXEu658bB-8/edit?tab=t.0). Chi tiết từng ca ở [sổ 34 ca](so-34-ca.md).
 
 ## Cần hai bạn trả lời
 
-1. **Tiến:** TC-T-03 ghi Blocked như QA đề xuất, hay giữ Pass? Nếu Blocked thì số công bố là 31 Pass, 1 Blocked, 1 Not Run.
-2. **Tiến:** có đồng ý quy tắc “PM2.5 `null` thì bỏ cả dòng của giờ đó, kể cả khi US AQI hợp lệ” không (TC-T-02, D7, TC-08-03)?
-3. **Hiếu:** cho bằng chứng lịch chạy của TC-T-03: `cron.job_run_details` hoặc ảnh dashboard Supabase, kèm SHA đang triển khai. Có thì TC-T-03 chuyển Pass.
-4. **Hiếu:** gửi URL, SHA triển khai và kết quả đạt của `/auth`, `/app` để đóng D4.
-5. **Hiếu và Tiến:** xác nhận BA, PM cho kết luận release dưới đây.
+TC-T-03 đã chốt **Pass** ngày 21/12 (Hào), dựa trên lịch sử cron đọc từ Supabase Cloud: 4 job chạy đủ mọi giờ từ 11/12 đến 21/12, 0 thất bại ([bằng chứng](evidence/cloud-2026-12-21/)). Chưa xác định được SHA production.
+
+1. **Tiến:** có đồng ý quy tắc “PM2.5 `null` thì bỏ cả dòng của giờ đó, kể cả khi US AQI hợp lệ” không (TC-T-02, D7, TC-08-03)?
+2. **Hiếu:** gửi URL, SHA triển khai và kết quả đạt của `/auth`, `/app` để đóng D4. SHA này cũng gắn được lịch chạy của TC-T-03 với một bản mã.
+3. **Hiếu và Tiến:** xác nhận BA, PM cho kết luận release dưới đây.
 
 ## Số cho trang 1 và §3.1
 
 | Mục | Giá trị đề xuất | Nguồn |
 |---|---|---|
 | Bản ứng viên | `main@ccc1446`, cùng tree với `dfd643a` và `50b7732`. Chưa gắn tag | `git rev-parse <sha>^{tree}` |
-| Cộng dồn qua `5eea3ca`, `4dba6a0`, cây cuối | 31 Pass, 0 Fail, 1 Blocked (T-03), 1 Not Run (Q-02) | [sổ](so-34-ca.md#tổng-hợp) |
-| Tỷ lệ thực thi | 31/33 = 93,94%, mục tiêu 100% | (Pass + Fail) / 33 |
-| Tỷ lệ đạt | 31/31 = 100%, mục tiêu ≥ 90% | Pass / (Pass + Fail) |
+| Cộng dồn qua `5eea3ca`, `4dba6a0`, cây cuối | 32 Pass, 0 Fail, 0 Blocked, 1 Not Run (Q-02) | [sổ](so-34-ca.md#tổng-hợp) |
+| Tỷ lệ thực thi | 32/33 = 96,97%, mục tiêu 100% | (Pass + Fail) / 33 |
+| Tỷ lệ đạt | 32/32 = 100%, mục tiêu ≥ 90% | Pass / (Pass + Fail) |
 | Chạy lại đủ trên cây cuối (21/12) | 25 ca, fixture | [log R4](evidence/ccc1446/) |
 | Phần Cloud, VoiceOver, tải mới chạy ở `4dba6a0` | T-04, T-07, T-09, UI-14, Q-01, Q-03 | [log Cloud](evidence/4dba6a0/) |
 | TC-C-01 tùy chọn | Pass trên `ccc1446`, không tính vào 33 | [log](evidence/ccc1446/12-optional.log) |
 | Lỗi Critical/High còn mở | D4 (High) | DID-124 |
 
-Theo tầng: Unit 1/1. Integration 7 Pass, 1 Blocked. System 14/14. Acceptance 9 Pass, 1 Not Run.
+Theo tầng: Unit 1/1. Integration 8/8. System 14/14. Acceptance 9 Pass, 1 Not Run.
 
 ## Đối chiếu lỗi D1–D8
 
@@ -42,7 +42,8 @@ Câu cũ ở §3.3 “D1–D3 and D6–D8 were retested on dfd643a” chưa đú
 
 **Quan sát chưa mở lỗi**, chờ Hiếu quyết:
 
-- Job thời tiết thiếu 6/169 giờ trên Cloud.
+- Job thời tiết thiếu log 6/169 giờ trên Cloud dù cron gọi đủ mọi giờ, nên lỗi nằm ở request hoặc route, không ở cron.
+- Cloud không có job `sync-flood-hourly`. Migration ngập ngày 13/12 có thể chưa áp lên Cloud.
 - Job lời gợi ý thất bại 169/169 lần vì 9Router trả 401, lần thành công cuối 16/11/2026.
 - Hai câu báo giới hạn đăng nhập hiện tiếng Anh.
 
@@ -50,20 +51,20 @@ Câu cũ ở §3.3 “D1–D3 and D6–D8 were retested on dfd643a” chưa đú
 
 | Điều kiện | Hiện trạng | Đạt? |
 |---|---|---|
-| Thực thi đủ 33 ca Must | 31/33 (hoặc 32/33 nếu T-03 giữ Pass). Q-02 chưa chạy | Chưa |
+| Thực thi đủ 33 ca Must | 32/33. Q-02 chưa chạy | Chưa |
 | Tỷ lệ đạt ≥ 90% | 100% số ca đã chạy | Đạt |
 | Không còn Critical/High mở | D4 High còn mở | Chưa |
 | BA, QA, PM xác nhận | Chưa có | Chưa |
 
-**Kết luận đề xuất:** trên SHA `ccc1446`, nhóm thực thi 31/33 ca Must, đạt 31/31 ca đã chạy. Còn 1 Blocked, 1 Not Run và 1 lỗi High mở (D4). Đề xuất **HOLD**. Chưa có ngoại lệ nào được duyệt. Chặn H4 (DID-117) đến khi Q-02 chạy xong, D4 đóng và có đủ ba xác nhận.
+**Kết luận đề xuất:** trên SHA `ccc1446`, nhóm thực thi 32/33 ca Must, đạt 32/32 ca đã chạy. Còn 1 Not Run và 1 lỗi High mở (D4). Đề xuất **HOLD**. Chưa có ngoại lệ nào được duyệt. Chặn H4 (DID-117) đến khi Q-02 chạy xong, D4 đóng và có đủ ba xác nhận.
 
 ## Việc còn lại theo người
 
 | Người | Việc | Để làm gì |
 |---|---|---|
-| Hiếu | Bằng chứng lịch chạy và SHA triển khai cho T-03. Đóng D4 với URL, SHA, kết quả. Chạy lại T-04, T-07, T-09, Q-03 trên Cloud với bản cuối. Xác nhận môi trường được phép thử tải cho Q-01. Kiểm lại T-02 | Chuyển T-03 sang Pass, đóng D4, đưa phần Cloud về cây cuối |
-| Tiến | Chốt T-03 và quy tắc PM2.5 `null`. Chạy TC-Q-02 với 5 người. Xác nhận BA cho kết luận | Đủ 33 ca, đủ xác nhận BA |
+| Hiếu | Đóng D4 với URL, SHA triển khai, kết quả. Xem vì sao Cloud chưa có job ngập. Chạy lại T-04, T-07, T-09, Q-03 trên Cloud với bản cuối. Xác nhận môi trường được phép thử tải cho Q-01. Kiểm lại T-02 | Đóng D4, gắn lịch chạy T-03 với SHA, đưa phần Cloud về cây cuối |
+| Tiến | Chốt quy tắc PM2.5 `null`. Chạy TC-Q-02 với 5 người. Xác nhận BA cho kết luận | Đủ 33 ca, đủ xác nhận BA |
 | Đạt | Tile Mapbox thật cho UI-06. Firefox, zoom 200%, reflow 320 px cho trang chủ và đăng nhập (UI-13; dashboard 320 px đã đạt). VoiceOver sau `30a0252` cho UI-14 | Gỡ các giới hạn đang ghi trong §3.2 |
-| Hào | Hình 2 trong Doc đã thay bằng [ảnh `ccc1446`](evidence/ccc1446/coverage/hinh-2-ccc1446.png) ngày 21/12. Nhận kết quả từ ba bạn, cập nhật sổ, tính lại tỷ lệ. Xác nhận QA | Chốt §3 |
+| Hào | Chốt T-03 = Pass ngày 21/12 từ lịch sử cron. Hình 2 trong Doc đã thay bằng [ảnh `ccc1446`](evidence/ccc1446/coverage/hinh-2-ccc1446.png) ngày 21/12. Nhận kết quả từ ba bạn, cập nhật sổ, tính lại tỷ lệ. Xác nhận QA | Chốt §3 |
 
 Mọi Jira liên quan (DID-123, DID-130, DID-133, DID-136) chưa cập nhật trạng thái sau khi PR #22, #23 được merge.
