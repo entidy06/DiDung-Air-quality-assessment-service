@@ -36,14 +36,14 @@ Ngày 18/12 không có phiên. Không bù khung ngoài manifest. Mức cao nhấ
 - [x] Đối chiếu cron và [metadata CAMS](https://air-quality-api.open-meteo.com/data/cams_global/static/meta.json) lúc 12:05 ICT: 8 lượt từ 05:05 đến 12:05 đều thành công, mỗi lượt ghi nhận 8.064 dòng `air_quality_model`. Lượt CAMS mới nhất khởi tạo 19:00 ngày 21/12, có trên nguồn lúc 04:58:32 ngày 22/12. Cloud và giao diện cùng hiển thị đúng giờ khởi tạo. Cloud đủ 1.008 cặp PM2.5/AQI cho 168 khu vực; đối chiếu trực tiếp một khu vực khớp nguồn 6/6 mốc.
 - [x] Playwright chạy riêng Flood V7 ở `demo`, `local`, `live` đều đạt. Ca dùng phản hồi mẫu cho UI, kiểm 10 km, ngưỡng trước làm tròn (29,99%, 30%, 30,01%), thiếu phiên và ngoài vùng. Lượt `live` dùng `FLOOD_STORAGE_BUCKET=''` với Supabase giả lập.
 - [x] Node 22: `npx tsc --noEmit`, `npm run lint`, `npm run build` đạt. `npm audit --omit=dev`: 0 lỗ hổng.
-- [x] Chạy bộ hiện có: 134 unit đạt; PA4 API 17 đạt, 1 bỏ qua; E2E 32 đạt, ca Flood V7 bỏ qua mặc định đã chạy riêng; PA4 web 13 đạt.
+- [x] Chạy bộ hiện có: 134 unit đạt; PA4 API 17 đạt và 1 ca Cloud đạt khi chạy riêng; E2E 32 đạt, ca Flood V7 bỏ qua mặc định đã chạy riêng; PA4 web 13 đạt.
+- [x] [TC-NFR-05](../../tests/account-isolation.pa4-api.ts) đạt 1/1 lúc 12:27 ICT ngày 22/12 trên Supabase Cloud dùng chung, bản `48ee377`. Hai tài khoản QA đọc được dữ liệu của mình; 8 lượt đọc chéo trên 4 bảng đều trả 0 dòng. B không sửa hoặc xóa được ngưỡng tạm của A. Đã dọn ngưỡng tạm và đối chiếu toàn bộ bản ghi ngưỡng của A/B với trước khi chạy: không đổi.
 - [x] Đối chiếu `origin/main`, kiểm tra khoảng trắng và quét khóa trong diff cùng mã client đã build. Tách 4 tệp PA nguyên vẹn sang `docs/pa1-pa5-traceability`. Diff FloodNet giữ bản vá Next.js 16.5.3, không đổi UI, schema, trọng số hay dữ liệu nghiên cứu.
 
 ### Còn cần xác nhận
 
 - [ ] Quan sát timer tự xuất và công bố **phiên mới** sau 19:00 ICT khi nguồn sẵn sàng. Đối chiếu ngày mới bằng lệnh bên dưới.
 - [ ] Xác nhận định vị thành công trên thiết bị thật. Trình duyệt T3 đã cấp quyền nhưng dịch vụ vị trí trả mã 2 (`POSITION_UNAVAILABLE`) ở cả hai chế độ chính xác. DiDung báo lỗi và không gửi yêu cầu tới API ngập.
-- [ ] Chạy lại `TC-NFR-05` trên Supabase với hai tài khoản QA. [Hiếu phụ trách TC-T-04](2026-12-13-pa5/17-so-34-ca.md#L14). Ngày 22/12, 6 ca mô phỏng đạt; ca Cloud bỏ qua vì thiếu cấu hình QA. [Lần đạt ngày 06/12](2026-12-06-pa4-manual-test-defects.md#L121) thuộc đợt trước.
 - [ ] Xác nhận cron tự ghi `forecasts` sau khi nguồn có lượt CAMS mới hơn 19:00 ICT 21/12. Lượt hiện tại đã bổ sung thủ công; `records_synced` chỉ đếm dòng chất lượng không khí. Sáu mốc +1 đến +6 giờ đã qua; giữ nguyên giờ phát hành khi demo.
 
 Deploy, kiểm tra Vercel Preview và chuyển production nằm ngoài đợt này. Cần quyền dự án và xác nhận riêng trước khi triển khai.
