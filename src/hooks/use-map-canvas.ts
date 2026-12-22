@@ -76,14 +76,41 @@ export function useMapCanvas(
         const content = document.createElement("div");
         const heading = document.createElement("strong");
         heading.textContent = item.name;
-        const text = document.createElement("p");
-        text.textContent = `US AQI ${item.air.value} · ${item.air.label}. PM2.5 ${item.pm} µg/m³. ${item.time}${item.stale ? " · Dữ liệu cũ" : ""}`;
+        const air = document.createElement("div");
+        const value = document.createElement("b");
+        value.textContent = item.air.value;
+        const label = document.createElement("span");
+        label.className = item.air.level;
+        label.textContent = item.air.label;
+        const index = document.createElement("span");
+        index.append("US AQI ", value);
+        air.append(index, label);
+        const pm = document.createElement("div");
+        const amount = document.createElement("b");
+        amount.textContent = item.pm === "—" ? item.pm : `${item.pm} µg/m³`;
+        pm.append("PM2.5", amount);
+        const time = document.createElement("small");
+        time.textContent = item.time + (item.stale ? " · Dữ liệu cũ" : "");
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "button small";
         button.textContent = "Chọn khu vực";
         button.addEventListener("click", () => select(item.location_id));
-        content.append(heading, text, button);
+        content.className = "aqi-details";
+        content.append(heading, air, pm, time, button);
+        const popup = new mapbox.Popup({ className: "aqi-popup", anchor: "bottom", maxWidth: "calc(100% - 24px)" })
+          .setDOMContent(content);
+        popup.on("open", () => {
+          const instance = map.current;
+          const element = popup.getElement();
+          if (!instance || !element) return;
+          const { clientWidth, clientHeight } = instance.getContainer();
+          const { x, y } = instance.project([longitude, latitude]);
+          const edge = element.offsetWidth / 2 + 12;
+          // Leave space for the default marker below the popup and navigation controls on the right.
+          const targetX = Math.max(edge, Math.min(x, clientWidth - edge - 36));
+          const targetY = Math.min(clientHeight - 8, Math.max(y, element.offsetHeight + 38 + 12));
+          if (x !== targetX || y !== targetY) instance.panBy([x - targetX, y - targetY], { duration: 0 });
+        });
         const colorToken =
           item.air.level === "unhealthy"
             ? "--crimson"
@@ -96,7 +123,7 @@ export function useMapCanvas(
                   : "--olive";
         const marker = new mapbox.Marker({ color: palette.getPropertyValue(colorToken).trim() })
           .setLngLat([longitude, latitude])
-          .setPopup(new mapbox.Popup().setDOMContent(content))
+          .setPopup(popup)
           .addTo(map.current);
         if (item.location_id === selectedId) marker.togglePopup();
         markers.current.push(marker);
