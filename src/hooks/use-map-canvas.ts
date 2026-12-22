@@ -66,6 +66,7 @@ export function useMapCanvas(
     let cancelled = false;
     import("mapbox-gl").then(({ default: mapbox }) => {
       if (cancelled || !map.current) return;
+      const instance = map.current;
       markers.current.forEach((marker) => marker.remove());
       markers.current = [];
       const palette = getComputedStyle(document.documentElement);
@@ -76,14 +77,59 @@ export function useMapCanvas(
         const content = document.createElement("div");
         const heading = document.createElement("strong");
         heading.textContent = item.name;
-        const text = document.createElement("p");
-        text.textContent = `US AQI ${item.air.value} · ${item.air.label}. PM2.5 ${item.pm} µg/m³. ${item.time}${item.stale ? " · Dữ liệu cũ" : ""}`;
+        const air = document.createElement("div");
+        const value = document.createElement("b");
+        value.textContent = item.air.value;
+        const label = document.createElement("span");
+        label.className = item.air.level;
+        label.textContent = item.air.level === "sensitive" ? "Nhạy cảm" : item.air.label;
+        const index = document.createElement("span");
+        index.append("US AQI ", value);
+        air.append(index, label);
+        const pm = document.createElement("div");
+        const amount = document.createElement("b");
+        amount.textContent = item.pm === "—" ? item.pm : `${item.pm} µg/m³`;
+        pm.append("PM2.5", amount);
+        const time = document.createElement("small");
+        time.textContent = item.time + (item.stale ? " · Dữ liệu cũ" : "");
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "button small";
         button.textContent = "Chọn khu vực";
         button.addEventListener("click", () => select(item.location_id));
-        content.append(heading, text, button);
+        content.className = "aqi-details";
+        content.append(heading, air, pm, time, button);
+        const popup = new mapbox.Popup({
+          className: "aqi-popup", anchor: "bottom", maxWidth: "calc(100% - 64px)", focusAfterOpen: false,
+        }).setDOMContent(content);
+        const position = (pan: boolean) => {
+          const element = popup.getElement();
+          if (!element) return;
+          const { clientWidth, clientHeight } = instance.getContainer();
+          const { x, y } = instance.project(popup.getLngLat()).round();
+          const half = element.offsetWidth / 2;
+          // Reserve 12px at the edges, another 40px for controls and 38px for the marker.
+          const dx = Math.max(half + 12, Math.min(x, clientWidth - half - 52)) - x;
+          const dy = Math.min(clientHeight - 8, Math.max(y, element.offsetHeight + 38 + 12)) - y;
+          if (pan && (dx || dy)) {
+            instance.panBy([-dx, -dy], { duration: 0 });
+            return;
+          }
+          element.style.visibility = x < 0 || x > clientWidth || y < 0 || y > clientHeight ? "hidden" : "";
+          element.style.translate = `${dx}px ${dy}px`;
+          element.toggleAttribute("data-shifted", !!(dx || dy));
+        };
+        const reposition = () => position(false);
+        let restoring = item.location_id === selectedId;
+        popup.on("open", () => {
+          instance.on("move", reposition);
+          instance.on("resize", reposition);
+          position(!restoring);
+          if (!restoring) button.focus({ preventScroll: true });
+        });
+        popup.on("close", () => {
+          instance.off("move", reposition);
+          instance.off("resize", reposition);
+        });
         const colorToken =
           item.air.level === "unhealthy"
             ? "--crimson"
@@ -96,9 +142,12 @@ export function useMapCanvas(
                   : "--olive";
         const marker = new mapbox.Marker({ color: palette.getPropertyValue(colorToken).trim() })
           .setLngLat([longitude, latitude])
-          .setPopup(new mapbox.Popup().setDOMContent(content))
-          .addTo(map.current);
-        if (item.location_id === selectedId) marker.togglePopup();
+          .setPopup(popup)
+          .addTo(instance);
+        if (restoring) {
+          marker.togglePopup();
+          restoring = false;
+        }
         markers.current.push(marker);
       }
     });

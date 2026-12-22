@@ -1735,8 +1735,36 @@ footer .brand-sprout {
 .live-map { width: 100%; height: 460px; border-radius: 24px; box-shadow: var(--inset); overflow: hidden; }
 .map-list { max-height: 420px; overflow-y: auto; padding-right: 12px; }
 .map-list .button { margin-top: 12px; }
-.mapboxgl-popup-content { background: var(--cream); color: var(--brown); border-radius: 16px; padding: 20px; }
-.mapboxgl-popup-content p { line-height: 1.8; }
+.aqi-popup { width: 288px; z-index: 1; }
+.aqi-popup .mapboxgl-popup-content {
+  background: var(--cream); color: var(--brown); border-radius: 20px; padding: 0;
+  box-shadow: var(--neu-raised); font: 14px/1.4 Arial, sans-serif;
+}
+.aqi-popup.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip { border-top-color: var(--cream); }
+.aqi-popup[data-shifted] .mapboxgl-popup-tip { visibility: hidden; }
+.aqi-popup .mapboxgl-popup-close-button {
+  top: 8px; right: 8px; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; color: inherit; font: 23px/1 Arial, sans-serif;
+}
+.aqi-popup .mapboxgl-popup-close-button:hover { background: var(--butter); }
+.aqi-popup button:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.aqi-details { padding: 16px; max-height: 230px; overflow: auto; border-radius: inherit; }
+.aqi-details strong { display: block; font: bold 17px/24px Arial, sans-serif; padding-right: 34px; overflow-wrap: anywhere; }
+.aqi-details > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 9px; min-height: 22px; }
+.aqi-details span + span { padding: 4px 10px; border-radius: 20px; font-size: 13px; font-weight: 600; background: var(--butter); }
+.aqi-details span + span::first-letter { text-transform: uppercase; }
+.aqi-details span.good { background: var(--olive); color: var(--cream); }
+.aqi-details span.sensitive { background: var(--orange); }
+.aqi-details span.unhealthy { background: var(--crimson); color: var(--cream); }
+.aqi-details span.missing { background: var(--neu-dark); }
+.aqi-details small { display: block; margin-top: 7px; font-size: 12px; line-height: 18px; }
+.aqi-details button {
+  width: 100%; min-height: 42px; margin-top: 13px; border: 0; border-radius: 24px; cursor: pointer;
+  background: var(--olive); color: var(--cream); font: bold 14px/1.4 Arial, sans-serif; box-shadow: var(--neu-raised-sm);
+}
+.aqi-details button:hover { background: var(--forest); box-shadow: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light); }
+.aqi-details button:active { box-shadow: inset 3px 3px 6px var(--forest); }
+@media (prefers-reduced-motion: no-preference) { .aqi-details button { transition: box-shadow .2s; } }
 .air-panel[data-state="unhealthy"] .aqi-number, .air-panel[data-state="unhealthy"] .status { color: var(--crimson); }
 .air-panel[data-state="sensitive"] .aqi-number, .air-panel[data-state="sensitive"] .status { color: var(--brown); background: var(--butter); }
 .air-panel[data-state="moderate"] .status { color: var(--brown); background: var(--butter); }
