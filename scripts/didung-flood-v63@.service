@@ -5,5 +5,6 @@ Description=DiDung FloodNet daily forecast and V7 local map
 Type=oneshot
 WorkingDirectory=%f
 ExecStart=/usr/bin/env "%f/didung-flood-ml/.venv/bin/python" didung-flood-ml/src/flood_map_v70.py
+ExecStartPost=/usr/bin/node --env-file-if-exists=.env.local --experimental-strip-types scripts/flood-upload.mjs
 TimeoutStartSec=20min
 UMask=0077
