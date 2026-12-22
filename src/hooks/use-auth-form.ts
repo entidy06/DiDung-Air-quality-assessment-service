@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
+import { legacyDashboardPath } from "@/lib/dashboard-navigation";
 export function useAuthForm(nextPath?: string) {
   const router = useRouter();
   const loading = useAuthStore(state => state.loading);
@@ -11,9 +12,11 @@ export function useAuthForm(nextPath?: string) {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const destination = () => nextPath === "/app" ? legacyDashboardPath(window.location.hash) ?? nextPath : nextPath;
   const completeSignIn = () => {
     const params = new URLSearchParams({ complete: "1" });
-    if (nextPath) params.set("next", nextPath);
+    const next = destination();
+    if (next) params.set("next", next);
     router.replace(`/auth?${params}`);
     router.refresh();
   };
@@ -33,7 +36,7 @@ export function useAuthForm(nextPath?: string) {
   const google = async () => {
     if (pending) return;
     setPending(true); setError("");
-    const result = await useAuthStore.getState().signInWithGoogle(nextPath);
+    const result = await useAuthStore.getState().signInWithGoogle(destination());
     if (result.error) { setError(result.error); setPending(false); }
   };
   return { mode, changeMode, email, setEmail, password, setPassword, pending, message, error, loading, submit, google };

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children, }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (<html lang="vi">
+  return (<html lang="vi" data-scroll-behavior="smooth">
     <body>
       <a className="skip" href="#main-content">Đến nội dung chính</a>
       <AppProvider>

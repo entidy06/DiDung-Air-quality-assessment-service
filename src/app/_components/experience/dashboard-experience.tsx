@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { LocationSearch } from "@/components/ui/location-search";
+import { dashboardPages, legacyDashboardPath } from "@/lib/dashboard-navigation";
 import { useAccountIdentity, useNotifications, useProfile, useThresholds } from "@/hooks/use-account";
 import { useAirQuality, useAirTrend, useMapSnapshot, useWeather } from "@/hooks/use-environment";
 import { useLocationStore } from "@/stores/location-store";
@@ -97,7 +98,7 @@ function MapCard() {
         <button type="button" aria-pressed={flood.active} onClick={()=>flood.setActive(true)}>Nguy cơ ngập</button>
       </div>}
     </div>
-    {flood.active?<FloodControls vm={flood}/>:<Status status={vm.status} error={vm.error} reload={vm.reload} />}
+    {flood.active ? <FloodControls vm={flood}/> : <><LocationSelect /><Status status={vm.status} error={vm.error} reload={vm.reload} /></>}
     {configured ? <div className="exp-map-canvas" hidden={hideMap} ref={container} aria-label={flood.active?"Bản đồ nguy cơ ngập":"Bản đồ AQI tại TP.HCM"} /> : !hideMap && <p className="exp-status">{areas?"Chưa cấu hình Mapbox.":flood.active?"Chưa cấu hình Mapbox. Xem danh sách đường bên dưới.":"Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên."}</p>}
     {!hideMap && error && <p className="exp-status exp-error" role="alert">{areas?"Không tải được bản đồ nguy cơ ngập.":error}</p>}
     {flood.active?<FloodPanel vm={flood} focus={focus} mapReady={ready && !error}/>:<p className="exp-data-label">Open-Meteo / CAMS · Dữ liệu mô hình. Nhiều khu vực có thể cùng giá trị AQI.</p>}
@@ -106,7 +107,7 @@ function MapCard() {
 
 function ThresholdCard({ scope }: { scope: string }) {
   const vm = useThresholds(scope);
-  return <section className="exp-card exp-raised" id="app-thresholds" aria-labelledby="exp-threshold-title"><h2 id="exp-threshold-title">Ngưỡng của tôi</h2><Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa lưu ngưỡng nào." reload={vm.resource.reload} />
+  return <section className="exp-card exp-raised" id="app-thresholds" aria-labelledby="dashboard-title"><Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa lưu ngưỡng nào." reload={vm.resource.reload} />
     {vm.resource.status === "ready" && (!vm.items.length ? <p className="exp-status">Bạn chưa lưu ngưỡng nào.</p> : <ul className="exp-threshold-list">{vm.items.map(item => <li key={item.id}><div><strong>{item.metricLabel}</strong><span>{item.locationName} · {item.is_active ? "Đang bật" : "Đang tắt"}</span></div><b>{item.value}</b><button type="button" onClick={() => vm.edit(item)}>Sửa</button><button type="button" onClick={() => void vm.toggle(item)} disabled={vm.mutation.pending}>{item.is_active ? "Tắt" : "Bật"}</button><button type="button" onClick={() => void vm.remove(item)} disabled={vm.mutation.pending}>Xóa</button></li>)}</ul>)}
     <form className="exp-threshold-form" onSubmit={event => { event.preventDefault(); void vm.save(); }}><label>Chỉ số<select value={vm.metric} onChange={event => vm.setMetric(event.target.value as "aqi" | "pm25")} disabled={!!vm.editing || vm.mutation.pending}><option value="aqi">US AQI</option><option value="pm25">PM2.5 (µg/m³)</option></select></label><label>Ngưỡng<input type="number" min={vm.metric === "aqi" ? 1 : 0.1} max={3000} step={vm.metric === "aqi" ? 1 : 0.1} value={vm.value} onChange={event => vm.setValue(event.target.value)} disabled={vm.mutation.pending} required /></label><button className="exp-button exp-primary" type="submit" disabled={!vm.canSave || vm.mutation.pending}>{vm.editing ? "Lưu thay đổi" : "Thêm ngưỡng"}</button>{vm.editing && <button className="exp-button" type="button" onClick={vm.cancel}>Hủy</button>}</form>
     {(vm.validation || vm.mutation.error) && <p className="exp-status exp-error" role="alert">{vm.validation || vm.mutation.error}</p>}{vm.mutation.message && <p className="exp-status" role="status">{vm.mutation.message}</p>}
@@ -115,8 +116,7 @@ function ThresholdCard({ scope }: { scope: string }) {
 
 function NotificationsCard({ scope }: { scope: string }) {
   const vm = useNotifications(scope);
-  return <section className="exp-card exp-raised exp-notifications-card" id="app-notifications" aria-labelledby="exp-notifications-title">
-    <h2 id="exp-notifications-title">Thông báo của bạn</h2>
+  return <section className="exp-card exp-raised exp-notifications-card" id="app-notifications" aria-labelledby="dashboard-title">
     <Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa có thông báo nào." reload={vm.resource.reload} />
     {vm.resource.status === "ready" && <>
       <p className="exp-notifications-summary">{vm.unread} chưa đọc</p>
@@ -126,17 +126,30 @@ function NotificationsCard({ scope }: { scope: string }) {
   </section>;
 }
 
-export function DashboardExperience() {
+export function DashboardExperience({ page }: { page: typeof dashboardPages[number] }) {
   const router = useRouter();
   const auth = useAccountIdentity();
   const profile = useProfile(auth.scope);
+  const overview = page.href === "/app";
+  useEffect(() => {
+    if (!overview) return;
+    const followLegacyLink = () => {
+      const path = legacyDashboardPath(window.location.hash);
+      if (path) router.replace(path + window.location.search);
+    };
+    followLegacyLink();
+    window.addEventListener("hashchange", followLegacyLink);
+    return () => window.removeEventListener("hashchange", followLegacyLink);
+  }, [overview, router]);
   const location = useLocationStore(state => state.locations.find(item => item.id === state.selectedId));
   useEffect(() => { if (!auth.loading && !auth.user) router.replace("/auth"); }, [auth.loading, auth.user, router]);
   if (auth.loading || !auth.user) return <main id="main-content" className="exp-wrap"><p className="exp-status">Đang kiểm tra phiên đăng nhập…</p></main>;
   return <main id="main-content" className="exp-app-shell">
     <aside className="exp-sidebar" data-lenis-prevent="">
       <Link className="exp-brand" href="/app">DiDung</Link>
-      <nav aria-label="Điều hướng khu vực riêng"><a className="current" href="#main-content">Tổng quan</a><a href="#app-map">Bản đồ</a><a href="#app-thresholds">Ngưỡng của tôi</a><a href="#app-saved-locations">Khu vực đã lưu</a><a href="#app-notifications">Thông báo</a></nav>
+      <nav aria-label="Điều hướng khu vực riêng">
+        {dashboardPages.map(({ href, label }) => <Link key={href} href={href} aria-current={page.href === href ? "page" : undefined}>{label}</Link>)}
+      </nav>
       <div className="exp-sidebar-bottom">
         <span className="exp-avatar" aria-hidden="true">{profile.initial}
           {profile.avatar && <Image key={`${auth.scope}:${profile.avatar}`} src={profile.avatar} alt="" width={44} height={44}
@@ -148,11 +161,21 @@ export function DashboardExperience() {
       </div>
       {profile.signOutError && <p role="alert" className="exp-status exp-error">{profile.signOutError}</p>}
     </aside>
-    <div className="exp-app-content"><div className="exp-app-top"><div><h1>Điều kiện hôm nay</h1><p>{location ? `Dữ liệu để tham khảo tại ${location.name}` : "Dữ liệu để tham khảo trước khi ra ngoài"}</p></div><LocationSelect /></div>
-      <div className="exp-app-grid"><AirCard /><WeatherCard /><TrendCard /><AdviceCard /><MapCard /><ThresholdCard scope={auth.scope} /></div>
-      <SavedLocationsCard key={auth.scope} scope={auth.scope} />
-      <NotificationsCard key={`notifications-${auth.scope}`} scope={auth.scope} />
-      <p className="exp-app-footer">AQI và thời tiết là dữ liệu mô hình, không phải số đo tại địa chỉ cụ thể. Hãy kiểm tra nguồn và thời điểm hiệu lực trước khi quyết định.</p>
+    <div className="exp-app-content">
+      <div className="exp-app-top">
+        <div><h1 id="dashboard-title">{overview ? "Điều kiện hôm nay" : page.label}</h1>
+          {overview && <p>{location ? `Dữ liệu để tham khảo tại ${location.name}` : "Dữ liệu để tham khảo trước khi ra ngoài"}</p>}
+        </div>
+        {(overview || page.href === "/app/thresholds") && <LocationSelect />}
+      </div>
+      {overview && <>
+        <div className="exp-app-grid"><AirCard /><WeatherCard /><TrendCard /><AdviceCard /></div>
+        <p className="exp-app-footer">AQI và thời tiết là dữ liệu mô hình, không phải số đo tại địa chỉ cụ thể. Hãy kiểm tra nguồn và thời điểm hiệu lực trước khi quyết định.</p>
+      </>}
+      {page.href === "/app/map" && <MapCard />}
+      {page.href === "/app/thresholds" && <ThresholdCard key={auth.scope} scope={auth.scope} />}
+      {page.href === "/app/saved-locations" && <SavedLocationsCard key={auth.scope} scope={auth.scope} />}
+      {page.href === "/app/notifications" && <NotificationsCard key={auth.scope} scope={auth.scope} />}
     </div>
   </main>;
 }
