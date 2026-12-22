@@ -33,6 +33,7 @@ Ngày 18/12 không có phiên. Không bù khung ngoài manifest. Mức cao nhấ
 - [x] Bản build trên máy trả 401 cho khách gọi API Trend. Qua `trendRanking()` với Storage thật, khung 09:00 và 12:00 ngày 22/12 quanh Bến Nghé khớp local (`covered: true`, `items: []`); khung thiếu ngày 19/12 trả `null`.
 - [x] Trình duyệt dùng tài khoản mô phỏng, tệp Trend local và nền Mapbox thật: tìm `ben nghe`, hiển thị tâm, đổi khung, đăng xuất. Đã kiểm riêng `thu duc`, lỗi từ chối GPS và vị trí mô phỏng. Yêu cầu GPS tới API ngập không chứa tọa độ.
 - [x] Đăng nhập Supabase Cloud thật trên bản build chạy tại máy, Live dùng Storage. Tìm `sai gon` hiện tâm Sài Gòn. Chuyển từ 12:00–15:00 sang 15:00–18:00 ngày 22/12: cả hai truy vấn Trend trả 200, `covered: true`, `items: []`. Bản đồ báo không có đoạn đạt 30%.
+- [x] Định vị thật trên máy Đạt bằng Google Chrome, không giả lập tọa độ. Sau khi người dùng cấp quyền trực tiếp, trình duyệt trả vị trí sau 3,53 giây. Đăng nhập và bấm **Dùng vị trí của tôi** hiện điểm **Bạn**. API ngập trả 200, chỉ có `ranking`, `model`, `nearby`, `window`. Khi quay demo, mở `http://localhost:3000/app#app-map` bằng Chrome và [cho phép vị trí](https://support.google.com/chrome/answer/142065?hl=vi). Trình duyệt tích hợp T3 vẫn gặp `POSITION_UNAVAILABLE` dù đã cấp quyền.
 - [x] Đối chiếu cron và [metadata CAMS](https://air-quality-api.open-meteo.com/data/cams_global/static/meta.json) lúc 12:05 ICT: 8 lượt từ 05:05 đến 12:05 đều thành công, mỗi lượt ghi nhận 8.064 dòng `air_quality_model`. Lượt CAMS mới nhất khởi tạo 19:00 ngày 21/12, có trên nguồn lúc 04:58:32 ngày 22/12. Cloud và giao diện cùng hiển thị đúng giờ khởi tạo. Cloud đủ 1.008 cặp PM2.5/AQI cho 168 khu vực; đối chiếu trực tiếp một khu vực khớp nguồn 6/6 mốc.
 - [x] Playwright chạy riêng Flood V7 ở `demo`, `local`, `live` đều đạt. Ca dùng phản hồi mẫu cho UI, kiểm 10 km, ngưỡng trước làm tròn (29,99%, 30%, 30,01%), thiếu phiên và ngoài vùng. Lượt `live` dùng `FLOOD_STORAGE_BUCKET=''` với Supabase giả lập.
 - [x] Node 22: `npx tsc --noEmit`, `npm run lint`, `npm run build` đạt. `npm audit --omit=dev`: 0 lỗ hổng.
@@ -43,7 +44,6 @@ Ngày 18/12 không có phiên. Không bù khung ngoài manifest. Mức cao nhấ
 ### Còn cần xác nhận
 
 - [ ] Quan sát timer tự xuất và công bố **phiên mới** sau 19:00 ICT khi nguồn sẵn sàng. Đối chiếu ngày mới bằng lệnh bên dưới.
-- [ ] Xác nhận định vị thành công trên thiết bị thật. Trình duyệt T3 đã cấp quyền nhưng dịch vụ vị trí trả mã 2 (`POSITION_UNAVAILABLE`) ở cả hai chế độ chính xác. DiDung báo lỗi và không gửi yêu cầu tới API ngập.
 - [ ] Xác nhận cron tự ghi `forecasts` sau khi nguồn có lượt CAMS mới hơn 19:00 ICT 21/12. Lượt hiện tại đã bổ sung thủ công; `records_synced` chỉ đếm dòng chất lượng không khí. Sáu mốc +1 đến +6 giờ đã qua; giữ nguyên giờ phát hành khi demo.
 
 Deploy, kiểm tra Vercel Preview và chuyển production nằm ngoài đợt này. Cần quyền dự án và xác nhận riêng trước khi triển khai.
