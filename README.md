@@ -2,9 +2,9 @@
 
 **DiDung** là đồ án môn **Introduction to Software Engineering (HCMUS)**, định hướng xây dựng ứng dụng web responsive giúp người dùng theo dõi chất lượng không khí (PM2.5/AQI), thời tiết và — khi dữ liệu được kiểm chứng — nguy cơ ngập do mưa, triều cường tại TP.HCM. Hệ thống hướng tới việc hỗ trợ quyết định khi ra ngoài bằng dự báo ngắn hạn, hiển thị nguồn dữ liệu và các cảnh báo theo ngưỡng cá nhân.
 
-> **Bắt đầu tại đây:** [Hiểu DiDung qua 5 PA](docs/tu-pa1-den-pa5.md) · [Ma trận yêu cầu, code và kết quả](docs/specs/2026-12-18-pa1-pa5-traceability.md) · [Báo cáo PA5](pa/PA5/10-PA5.pdf) · [Google Docs](https://docs.google.com/document/d/1s3f8w0kwpWyAgqMwN6V7FojXWpLVFCXLqXEu658bB-8/edit?tab=t.0).
+> **Trạng thái giao diện (27/10/2026):** giữ [landing cũ](docs/design/2026-10-25-navbar-rounded-preview.html), thay các panel trên landing thành minh họa; màn hình đăng nhập và dashboard sau đăng nhập theo [spec](docs/specs/2026-10-27-frontend-experience.md) và [bản vẽ HTML](docs/previews/2026-10-27-frontend-preview.html). Các phần lộ trình PA chưa chốt vẫn ghi theo PA0/PA1, trừ khi có ghi chú "đã triển khai" kèm minh chứng cụ thể.
 >
-> **Mốc 18/12/2026:** `main` tại `a2c2be4` chạy được với fixture, chưa đủ điều kiện phát hành. Các bảng kế hoạch PA0/PA1 bên dưới giữ bối cảnh ban đầu. PA5 đối chiếu 11 FR Must và 8 NFR theo PA4; lớp ngập V7 là thử nghiệm riêng.
+> **Lưu ý về scope:** PA0 ban đầu coi dự báo mưa và cảnh báo ngập/triều cường là Must-have. Bản dự thảo PA1 đề xuất tập trung MVP vào PM2.5/AQI và đưa cảnh báo ngập ra khỏi MVP do chưa xác thực được nguồn dữ liệu. **Đây là thay đổi cần được nhóm và TA xác nhận**, không phải quyết định đã được phê duyệt. Xem [Quản lý phạm vi](#quản-lý-phạm-vi-và-quyết-định-chưa-chốt).
 
 ### Giao diện và ranh giới dữ liệu
 
@@ -12,7 +12,7 @@
 - `/auth` hỗ trợ Google OAuth và email/mật khẩu. `/app` dành cho mọi tài khoản đã đăng nhập: khu vực được chọn, AQI, thời tiết, biểu đồ, bản đồ Mapbox, lời gợi ý và ngưỡng cá nhân dùng API dữ liệu thật. `/admin` chỉ dành cho tài khoản được chọn và hiện cung cấp admin shell, chưa có nghiệp vụ quản trị. Các API đọc dữ liệu môi trường trả `401` cho khách; các API đồng bộ và cron giữ cơ chế xác thực riêng.
 - Tài khoản Google OAuth và email/password đều bắt đầu với role `user`. Chỉ giá trị chính xác `app_metadata.app_role = "admin"`, do người quản lý project đặt trong Supabase Auth, mới cấp quyền admin. User mặc định vào `/app`; admin mặc định vào `/admin` và vẫn có thể dùng `/app`. Người đã đăng nhập không xem lại landing hoặc trang đăng nhập.
 - Cách tách này giúp người xem không nhầm số trong câu chuyện giới thiệu với dữ liệu hiện hành, đồng thời giữ ngưỡng và khu vực trong trải nghiệm cá nhân. Dashboard ghi nguồn, thời điểm hiệu lực và trạng thái thiếu dữ liệu. AQI Open-Meteo là **ước tính mô hình**, không phải số đo chính xác tại địa chỉ/phường; những khu vực gần nhau có thể cùng giá trị.
-- Có thể chọn khu vực bằng danh sách khi Mapbox không khả dụng. Riêng [lớp ngập V7](docs/reports/flood-watch-v5/release-v70.md) hỗ trợ lấy vị trí khi người dùng chủ động chọn GPS.
+- Hiện không xin quyền vị trí thiết bị vì backend chưa có ánh xạ tọa độ sang khu vực hỗ trợ. Người dùng chọn khu vực bằng danh sách, kể cả khi Mapbox không khả dụng.
 
 Để chạy đầy đủ: điền các biến trong `.env.example`, bật Google provider trong Supabase Auth, cho phép URL `https://<domain>/auth/callback` (và URL localhost tương ứng) trong Supabase Redirect URLs, cấu hình callback Supabase tại Google OAuth, và cấp token Mapbox công khai `pk.*`. Tài khoản email có thể cần xác nhận theo cấu hình Supabase Cloud. Dashboard cần dữ liệu Open-Meteo đã được đồng bộ; nếu chưa có, từng thẻ sẽ báo trạng thái trống. Việc chặn các route API của ứng dụng **không thay đổi RLS public-read hiện có**; nếu cần bảo vệ dữ liệu ngay ở Supabase, phải duyệt một spec migration/RLS riêng.
 
@@ -55,17 +55,19 @@ Bảng này phân biệt **phạm vi đã trình bày trong PA0** với **địn
 
 ### Kiến trúc — phần backend đã triển khai
 
-Stack **Next.js + shadcn/ui, Supabase, Vercel**, kiến trúc **MVVM** (xem `AGENTS.md` §3). Sơ đồ mô tả mã trong repo. Tình trạng Cloud cần xác minh riêng.
+Stack theo PA1 mục 3.2: **Next.js + shadcn/ui, Supabase, Vercel**, kiến trúc **MVVM** (chi tiết quy tắc ở `AGENTS.md` §3). Phần sau **đã viết code và đã áp dụng lên Supabase project thật** (không còn là đề xuất):
 
 ```text
-   Supabase pg_cron + pg_net (trigger-only, theo lịch)
+Open-Meteo (Weather + Air Quality API)
+                  │
+   Supabase pg_cron + pg_net (trigger-only, giờ chẵn)
      gọi HTTP vào Next.js API routes bên dưới
                   │
    src/app/api/sync/{weather,air-quality-model,advisories}
    src/app/api/jobs/evaluate-alerts
-   (handler gọi Open-Meteo, 9Router hoặc đánh giá ngưỡng)
+   (business logic nằm ở đây, không ở trong Postgres function)
                   │
-       Supabase Cloud (PostgreSQL) — các bảng chính, RLS theo chính sách từng bảng
+       Supabase Cloud (PostgreSQL) — 10 bảng, RLS theo auth.uid()
          provinces, locations (168 phường/xã), air_quality_model,
          weather_data, forecasts, advisories, profiles,
          user_locations, alert_thresholds, notifications
@@ -73,25 +75,25 @@ Stack **Next.js + shadcn/ui, Supabase, Vercel**, kiến trúc **MVVM** (xem `AGE
    src/app/api/{locations,air-quality,weather,advisories,me,map}/*
    (đọc, dùng RLS public-read hoặc user-scoped qua Supabase Auth)
                   │
-     ViewModel (hooks + Zustand)
+     Frontend Next.js + shadcn/ui  ← CHƯA XÂY (chờ wireframe)
                   │
-     View (Next.js + shadcn/ui)
+             Vercel hosting  ← CHƯA DEPLOY
 ```
 
 | Thành phần | Lựa chọn | Trạng thái |
 | --- | --- | --- |
 | Frontend | Next.js + shadcn/ui | Landing minh họa, đăng nhập và dashboard sau đăng nhập đã triển khai theo spec ngày 27/10/2026 |
 | Backend/API | Next.js API routes | **Đã triển khai**: `sync/*`, `jobs/evaluate-alerts`, `locations`, `air-quality/{current,history,forecast}`, `weather/current`, `advisories/current`, `me/*` (profile, thresholds, notifications), `map/snapshot`, `auth/callback` |
-| Auth | Supabase Auth (`@supabase/ssr`) | Làm mới phiên qua `src/proxy.ts`, trigger tạo `profiles`, callback OAuth. Cần kiểm tra OAuth trên bản triển khai. |
-| Database | Supabase Cloud (PostgreSQL) | [Migration có version](supabase/migrations/) gồm seed 168 khu vực và phần mở rộng Flood Watch. Cần đối chiếu phiên bản đã áp dụng trên Cloud. |
-| Scheduler | Supabase `pg_cron` + `pg_net` (trigger-only) | [Migration 24/10](supabase/migrations/20261024045615_set_production_domain_for_cron_jobs.sql) đặt domain cho bốn job. Chưa xác minh log tự chạy trên bản PA5. |
+| Auth | Supabase Auth (`@supabase/ssr`) | **Đã triển khai**: session refresh qua `src/proxy.ts`, trigger tự tạo `profiles` khi signup, callback OAuth. Google OAuth cần cấu hình Client ID/Secret trên Dashboard (bước thủ công, chưa làm) |
+| Database | Supabase Cloud (PostgreSQL) | **Đã triển khai và đã push lên project thật** (ref `jwwbvfxgygynzwtbhbno`): 10 migration, 168 locations đã seed, verify qua REST API |
+| Scheduler | Supabase `pg_cron` + `pg_net` (trigger-only) | Migration đã viết và push, Vault `cron_secret` đã cấu hình khớp — nhưng **cron chưa chạy thật**, 3 migration còn placeholder `<domain-production>` (cần domain Vercel thật) |
 | LLM gateway (lời khuyên AQI) | 9Router self-host (`router.studev.net`), OpenAI-compatible | **Đã triển khai** (`src/lib/ninerouter.ts`) — ngoài phạm vi PA1 gốc, bổ sung theo quyết định trong quá trình phát triển |
-| Hosting / deployment | Vercel (Next.js) + Supabase Cloud | Ngày 18/12, [trang chủ](https://didung-air-quality.vercel.app/) trả 200 nhưng `/auth`, `/app` trả 404. Chưa xác định SHA đang phục vụ. |
-| Testing & CI | [GitHub Actions](.github/workflows/ci.yml) | Typecheck, ESLint, Vitest, build và Chromium smoke. Hai bộ PA4 chạy riêng. |
+| Hosting / deployment | Vercel (Next.js) + Supabase Cloud | **Chưa deploy** — domain thật chưa có, 3 cron job trên vẫn chặn vì placeholder |
+| Testing & CI | GitHub Actions (`ci.yml`) | CI **đã chạy** typecheck + lint + build trên push/PR. **Chưa có test suite** — theo `AGENTS.md` §7, không tự viết test khi chưa được duyệt |
 
 **Điểm cần đồng bộ trong chính tài liệu PA1:** Mục **3.3 Hardware and Operating Environment** vẫn nhắc đến Python/Docker và dịch vụ container riêng từ phương án cũ, trong khi **3.2 đã chuyển sang Next.js/Supabase/Vercel**. Nhóm cần cập nhật 3.3 để thống nhất với phần backend đã triển khai thực tế nêu trên.
 
-Dự báo PM2.5 dùng CAMS Global từ Open-Meteo. [Job đồng bộ](src/app/api/sync/air-quality-model/route.ts) ghi `forecasts` khi xác minh được lượt chạy. Nếu chỉ có chuỗi tương lai trong `air_quality_model`, [API dự báo](src/app/api/air-quality/forecast/route.ts) trả `issue_time: null`. Phần so sánh mô hình PM2.5 riêng được hoãn theo PA3 D-10.
+Dự báo ngắn hạn ở MVP **dùng trực tiếp phần dự báo có sẵn trong response Open-Meteo** (`air_quality_model`/`weather_data` đã chứa cả giờ tương lai trong cùng 1 series), chưa có mô hình baseline tự huấn luyện riêng. Bảng `forecasts` (dự báo tự tính) đã có trong schema nhưng **chưa có job nào ghi vào bảng này** — chỉ dùng khi nhóm thực sự xây baseline/ML và so sánh được với Open-Meteo trên tập đánh giá tách theo thời gian, báo cáo MAE/RMSE từ kết quả thực tế.
 
 ## 4. Thành viên và trách nhiệm
 
@@ -170,7 +172,7 @@ Mẫu thông tin minh chứng ngắn trong Jira: **Deliverable | URL | Version/c
 .
 ├── README.md
 ├── AGENTS.md              # Quy tắc bắt buộc cho AI agent; kiến trúc MVVM
-├── .github/workflows/     # CI: typecheck, lint, Vitest, build, Chromium
+├── .github/workflows/     # CI: typecheck + lint + build (ci.yml)
 ├── src/
 │   ├── app/
 │   │   ├── api/           # sync/*, jobs/*, locations, air-quality/*, weather/*, advisories/*, me/*, map/*
@@ -178,11 +180,8 @@ Mẫu thông tin minh chứng ngắn trong Jira: **Deliverable | URL | Version/c
 │   ├── proxy.ts           # refresh session Supabase mỗi request (Next.js 16)
 │   ├── components/        # ui/ (shadcn), providers/
 │   ├── lib/                # supabase clients (client/server/admin/middleware), open-meteo.ts, ninerouter.ts
-│   ├── hooks/             # ViewModel cho từng luồng sử dụng
 │   └── stores/            # Zustand
-├── tests/                 # Vitest, Playwright, fixtures
-├── didung-flood-ml/       # nghiên cứu và xuất phiên ngập ngoại tuyến
-├── supabase/migrations/   # migration DB có version
+├── supabase/migrations/   # migration DB có version (10 file, đã push lên project thật)
 ├── pa/
 │   ├── PA0/               # PA0 PDF đã lưu
 │   ├── PA1/               # PA1 PDF đã lưu trên main
@@ -203,16 +202,20 @@ Mẫu thông tin minh chứng ngắn trong Jira: **Deliverable | URL | Version/c
         └── week2/, week3/
 ```
 
+Trạng thái thực tế ở thời điểm cập nhật README (23/10/2026): `src/` chạy được (`npm run dev`/`build` pass), CI (`.github/workflows/ci.yml`) đã thiết lập và chạy typecheck/lint/build trên push/PR — nhưng **CI chưa chạy test** (chưa có test suite, theo AGENTS.md §7 không tự viết test khi chưa được duyệt).
+
+Migration DB (`supabase/migrations/`, 10 file) đã **`db push` thành công lên Supabase Cloud project thật** (project ref `jwwbvfxgygynzwtbhbno`). Đã xác minh qua REST API: 168/168 locations TP.HCM đã seed (`GET /rest/v1/locations` trả `Content-Range: 0-0/168`), Vault secret `cron_secret` khớp với `CRON_SECRET` trong môi trường. API routes backend đã viết đầy đủ và build/typecheck/lint pass, nhưng **cron jobs chưa chạy thật** — 3 migration cron (`setup_cron_sync_trigger`, `add_advisories_cron`, `add_evaluate_alerts_cron`) còn placeholder `<domain-production>`, cần domain Vercel thật sau khi deploy mới sửa và chạy được. **UI/frontend chưa được xây dựng** — chờ wireframe được duyệt theo AGENTS.md §5.
+
 ### Phát triển trên máy cá nhân
 
 Không dùng Docker — stack chạy serverless (Vercel + Supabase Cloud), không có service tự host nào cần đóng gói container (xem PA1 mục 3.3). Chỉ cần:
 
 1. **Node 22** (khớp `.nvmrc`/`engines` trong `package.json`; dùng `nvm use` nếu có nvm). Không cần Python/Docker.
-2. `npm ci`.
+2. `npm install`.
 3. Copy `.env.example` → `.env.local`, điền `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Project Settings > API Keys, hệ key mới `sb_publishable_...`/`sb_secret_...` — lấy từ Supabase project cloud có sẵn, hỏi người giữ project), `NEXT_PUBLIC_MAPBOX_TOKEN`. **Không commit `.env.local`.**
 4. `npm run dev` — chạy tại `localhost:3000`.
 
-Build và chạy bản production: `npm run build` rồi `npm start`. Kiểm tra trước khi push theo [hướng dẫn kiểm thử với fixture](docs/tu-pa1-den-pa5.md#4-tự-chạy-và-kiểm-chứng).
+Kiểm tra trước khi push: `npx tsc --noEmit`, `npm run lint`, `npm run build` — cũng là 3 bước CI (`.github/workflows/ci.yml`) chạy tự động trên PR/push vào `main`.
 
 Migration database (`supabase/migrations/`) áp dụng qua Supabase CLI (`npx supabase link`, `npx supabase db push`) — chỉ người giữ quyền truy cập Supabase project mới chạy được, xem `docs/specs/2026-10-22-backend-schema.md`.
 
@@ -248,7 +251,7 @@ Không đưa email, user ID, access token hoặc secret thật vào issue, commi
 ## 8. Tài liệu và liên kết
 
 - [PA0 – Project Idea & Team Contract](pa/PA0/10-PA0.pdf)
-- [PA1](pa/PA1/10-PA1.pdf) · [PA2](pa/PA2/10-PA2.pdf) · [PA3](pa/PA3/10-PA3.pdf) · [PA4](pa/PA4/10-PA4.pdf) · [PA5](pa/PA5/10-PA5.pdf)
+- [PA1 – Project Proposal & Plan (bản Word đang chỉnh sửa trên Google Drive)](https://docs.google.com/document/d/1ViqEjQ4qF7A6XEkFdJJiVY0neLwfp7jm/edit?usp=drivesdk&ouid=112474567247972889222&rtpof=true&sd=true) — **nguồn PA1 mới nhất được đối chiếu**; chưa có file PA1 trong nhánh `main` của GitHub
 - [Báo cáo tuần 2](docs/management/weekly/W2-status.docx)
 - [AI Usage Log tuần 2](docs/ai-usage/week2/ntdat-logs.md)
 - [Thư mục các bài PA](pa/)
