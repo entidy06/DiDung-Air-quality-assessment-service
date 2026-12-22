@@ -83,11 +83,17 @@ function authError(status: number, code: string, msg: string) {
 
 // PostgreSQL compares instants. Keep all six digits when the API sends microseconds.
 function comparable(key: string, value: string) {
-  if (!["valid_at", "target_time", "generated_at"].includes(key)) return value;
+  if (!["valid_at", "target_time", "generated_at", "created_at"].includes(key)) return value;
   return value.replace(/(?:\.(\d{1,6}))?Z$/, (_, fraction = "") => "." + fraction.padEnd(6, "0") + "Z");
 }
 
 function matches(row: Row, key: string, query: string) {
+  if (key === "or") {
+    const cursor = /^\(created_at\.lt\.([^,]+),and\(created_at\.eq\.\1,id\.lt\.(\d+)\)\)$/.exec(query);
+    if (!cursor) throw new Error("Unsupported fixture filter: " + query);
+    const time = comparable("created_at", String(row.created_at));
+    return time < cursor[1] || (time === cursor[1] && Number(row.id) < Number(cursor[2]));
+  }
   const [op, ...parts] = query.split(".");
   const value = comparable(key, parts.join("."));
   const actual = comparable(key, String(row[key]));
@@ -226,8 +232,10 @@ export function createSupabaseFixture(now = T0) {
 
     const order = searchParams.get("order");
     if (order) {
-      const [key, direction] = order.split(".");
-      result.sort((a, b) => String(a[key]).localeCompare(String(b[key])) * (direction === "desc" ? -1 : 1));
+      for (const field of order.split(",").reverse()) {
+        const [key, direction] = field.split(".");
+        result.sort((a, b) => String(a[key]).localeCompare(String(b[key]), "en", { numeric: key === "id" }) * (direction === "desc" ? -1 : 1));
+      }
     }
     const count = result.length;
     if (searchParams.has("limit")) result = result.slice(0, Number(searchParams.get("limit")));

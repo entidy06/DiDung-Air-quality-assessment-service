@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuthStore } from "@/stores/auth-store";
+import { NotificationBell } from "../live/notification-bell";
 
 export function ForbiddenPanel() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export function ForbiddenPanel() {
   return <main id="main-content" className="forbidden-shell">
     <section className="forbidden-card" aria-labelledby="forbidden-title">
       <span className="forbidden-code">403</span>
+      <NotificationBell />
       <Link className="forbidden-brand" href="/app">DiDung</Link>
       <p className="admin-eyebrow">Giới hạn quyền truy cập</p>
       <h1 id="forbidden-title">Bạn không có quyền vào khu vực quản trị.</h1>

@@ -235,11 +235,13 @@ test("TC-07-05 opens the notification center from its protected entry point", as
     return route.fulfill({ status: 204 });
   });
   await page.goto("/notifications");
-  await expect(page).toHaveURL(APP_URL + "/app/notifications");
+  await expect(page).toHaveURL(APP_URL + "/app");
   await expect(page.getByRole("heading", { name: "Thông báo" })).toBeVisible({ timeout: 2_500 });
   await expect(page.getByText("1 chưa đọc")).toBeVisible();
+  await expect(page.locator(".inbox-bell span")).toHaveText("1");
   await page.getByRole("button", { name: "Đánh dấu đã đọc" }).click();
   await expect(page.getByText("0 chưa đọc")).toBeVisible();
+  await expect(page.locator(".inbox-bell span")).toHaveCount(0);
 });
 
 test("TC-09-02 preserves model and timezone labels in history and map", async ({ page }) => {

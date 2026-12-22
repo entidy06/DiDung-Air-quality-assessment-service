@@ -8,6 +8,10 @@ type Props = { params: Promise<{ section?: string[] }> };
 async function dashboardPage({ params }: Props) {
   const { section = [] } = await params;
   const href = ["/app", ...section].join("/");
+  if (href === "/app/notifications") {
+    const viewer = await getViewer();
+    redirect(viewer.user ? "/app#app-notifications" : "/auth?next=/app/notifications");
+  }
   const page = dashboardPages.find(item => item.href === href);
   if (!page) notFound();
   return page;

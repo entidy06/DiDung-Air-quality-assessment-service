@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { badRequest, cappedPositiveInteger } from "@/lib/api/validation";
+import { badRequest, cappedPositiveInteger, isRowId, utcTimestamp } from "@/lib/api/validation";
 
 export async function GET(request: Request) {
   const supabase = await createClient();
@@ -12,13 +12,20 @@ export async function GET(request: Request) {
   const limit = cappedPositiveInteger(searchParams.get("limit"), 50, 100);
   if (limit === null) return badRequest("limit phải là số nguyên dương");
 
+  const list = supabase.from("notifications")
+    .select("id, location_id, metric, metric_value, title, body, is_read, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false });
+  if (searchParams.has("before") || searchParams.has("beforeId")) {
+    const time = utcTimestamp(searchParams.get("before") ?? "");
+    const id = searchParams.get("beforeId") ?? "";
+    if (!time || !isRowId(id)) return badRequest("Mốc thông báo không hợp lệ");
+    list.or(`created_at.lt.${time},and(created_at.eq.${time},id.lt.${id})`);
+  }
+
   const [{ data, error }, { count: unreadCount, error: countError }] = await Promise.all([
-    supabase
-      .from("notifications")
-      .select("id, location_id, metric, metric_value, title, body, is_read, created_at")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(limit),
+    list.limit(limit),
     supabase
       .from("notifications")
       .select("id", { count: "exact", head: true })
