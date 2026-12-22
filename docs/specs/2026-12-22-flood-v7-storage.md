@@ -42,8 +42,8 @@ Ngày 18/12 không có phiên. Không bù khung ngoài manifest. Mức cao nhấ
 ### Còn cần xác nhận
 
 - [ ] Quan sát timer tự xuất và công bố **phiên mới** sau 19:00 ICT khi nguồn sẵn sàng. Đối chiếu ngày mới bằng lệnh bên dưới.
-- [ ] Kiểm tra GPS trên thiết bị thật.
-- [ ] Chạy ca PA4 phân tách tài khoản với hai tài khoản thử nghiệm riêng trên Supabase staging.
+- [ ] Xác nhận định vị thành công trên thiết bị thật. Trình duyệt T3 đã cấp quyền nhưng dịch vụ vị trí trả mã 2 (`POSITION_UNAVAILABLE`) ở cả hai chế độ chính xác. DiDung báo lỗi và không gửi yêu cầu tới API ngập.
+- [ ] Chạy lại `TC-NFR-05` trên Supabase với hai tài khoản QA. [Hiếu phụ trách TC-T-04](2026-12-13-pa5/17-so-34-ca.md#L14). Ngày 22/12, 6 ca mô phỏng đạt; ca Cloud bỏ qua vì thiếu cấu hình QA. [Lần đạt ngày 06/12](2026-12-06-pa4-manual-test-defects.md#L121) thuộc đợt trước.
 - [ ] Xác nhận cron tự ghi `forecasts` sau khi nguồn có lượt CAMS mới hơn 19:00 ICT 21/12. Lượt hiện tại đã bổ sung thủ công; `records_synced` chỉ đếm dòng chất lượng không khí. Sáu mốc +1 đến +6 giờ đã qua; giữ nguyên giờ phát hành khi demo.
 
 Deploy, kiểm tra Vercel Preview và chuyển production nằm ngoài đợt này. Cần quyền dự án và xác nhận riêng trước khi triển khai.
