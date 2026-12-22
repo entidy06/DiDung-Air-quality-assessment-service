@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function LegacyRedirect() {
-  redirect("/app#app-map");
+  redirect("/app/map");
 }

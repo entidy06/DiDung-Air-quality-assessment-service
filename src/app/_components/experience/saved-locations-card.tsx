@@ -26,8 +26,7 @@ export function SavedLocationsCard({ scope }: { scope: string }) {
   const locationSelect = useRef<HTMLInputElement>(null);
   const editorLabel = vm.editing ? `Sửa ${vm.editing.name}` : "Khu vực";
 
-  return <section className="exp-card exp-raised exp-saved-card" id="app-saved-locations" aria-labelledby="exp-saved-title">
-    <h2 id="exp-saved-title">Khu vực đã lưu</h2>
+  return <section className="exp-card exp-raised exp-saved-card" id="app-saved-locations" aria-labelledby="dashboard-title">
     {vm.resource.status === "loading" && <p className="exp-saved-status" role="status">Đang tải khu vực đã lưu…</p>}
     {vm.resource.status === "unauthorized" && <p className="exp-saved-status exp-error" role="alert">Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.</p>}
     {(vm.resource.status === "error" || vm.resource.status === "empty") && <p className="exp-saved-status exp-error" role="alert">

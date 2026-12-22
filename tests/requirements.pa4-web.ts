@@ -32,8 +32,10 @@ test("TC-UI-06/12 · TC-03-03 history follows the selected area and window", asy
   await waitForDashboard(page);
   const field = page.getByLabel("Khu vực đang xem");
   await chooseLocation(field, L1);
+  await page.getByRole("link", { name: "Bản đồ" }).click();
   const map = page.getByRole("region", { name: "Bản đồ khu vực" });
   if (withMap) {
+    await map.getByRole("button", { name: "Close popup" }).click();
     await map.locator(".mapboxgl-marker").nth(1).click();
     const popup = map.locator(".mapboxgl-popup").filter({ hasText: "Thủ Đức" });
     await expect(popup).toContainText(/US AQI 72.*UTC\+7/);
@@ -42,6 +44,7 @@ test("TC-UI-06/12 · TC-03-03 history follows the selected area and window", asy
     await expect(map).toContainText("Chưa cấu hình token Mapbox");
     await chooseLocation(field, L2);
   }
+  await page.getByRole("link", { name: "Tổng quan" }).click();
   const trend = page.getByRole("region", { name: /theo giờ$/ });
   await trend.getByRole("button", { name: "US AQI" }).click();
   const queries = [];
@@ -79,6 +82,7 @@ test("TC-06-04 rejects invalid threshold values on the web and saves valid ones"
     if (route.request().method() === "POST") requests.push(route.request().postDataJSON());
     return route.fallback();
   });
+  await page.getByRole("link", { name: "Ngưỡng của tôi" }).click();
   const form = page.getByRole("region", { name: "Ngưỡng của tôi" });
   const metric = form.getByRole("combobox", { name: "Chỉ số" });
   const input = form.getByRole("spinbutton", { name: "Ngưỡng" });
@@ -114,8 +118,8 @@ test.describe("UC-05 saved locations", () => {
     const saved: { id: string }[] = await result.json();
     for (const { id } of saved) expect((await page.request.delete(`${path}/${id}`)).status()).toBe(204);
     for (const location_id of ids) expect((await page.request.post(path, { data: { location_id } })).status()).toBe(201);
-    await page.reload();
-    await waitForDashboard(page);
+    await page.getByRole("link", { name: "Khu vực đã lưu" }).click();
+    await expect(page).toHaveURL(APP_URL + "/app/saved-locations");
   }
 
   test("TC-05-01 saves and restores areas across browser sessions and opens their weather", async ({ page, browser }) => {
@@ -123,8 +127,6 @@ test.describe("UC-05 saved locations", () => {
     await seedLocations(page, L1);
     const panel = card(page);
     const picker = panel.getByRole("combobox", { name: "Khu vực", exact: true });
-    await page.getByRole("link", { name: "Khu vực đã lưu" }).click();
-    await expect(page).toHaveURL(/#app-saved-locations$/);
     await picker.fill("thu duc");
     await panel.getByRole("option", { name: "Thủ Đức" }).click();
     await panel.getByRole("button", { name: "Thêm khu vực" }).click();
@@ -137,6 +139,9 @@ test.describe("UC-05 saved locations", () => {
       const alicePage = await alice.newPage();
       const bobPage = await bob.newPage();
       await login(alicePage);
+      const selected = alicePage.getByLabel("Khu vực đang xem");
+      await chooseLocation(selected, L2);
+      await alicePage.getByRole("link", { name: "Khu vực đã lưu" }).click();
       await login(bobPage, "B");
       await seedLocations(bobPage, L3);
       await expect(card(alicePage).getByRole("listitem")).toHaveCount(2);
@@ -146,8 +151,6 @@ test.describe("UC-05 saved locations", () => {
       await expect(card(bobPage).getByRole("listitem")).toContainText("Khu chưa có dữ liệu");
       await expect(card(bobPage).getByRole("button", { name: "Thủ Đức", exact: true })).toHaveCount(0);
 
-      const selected = alicePage.getByLabel("Khu vực đang xem");
-      await chooseLocation(selected, L2);
       const weatherFixture = { precipitation_probability: 30, relative_humidity: 74, wind_speed: 9,
         precipitation: 0, source: "Open-Meteo", valid_at: new Date().toISOString() };
       await alicePage.route(url => url.pathname === "/api/weather/current" && url.searchParams.get("locationId") === L1,
@@ -158,10 +161,11 @@ test.describe("UC-05 saved locations", () => {
       await expect(card(alicePage).getByRole("heading", { name: "Thời tiết tại Bến Nghé" })).toBeVisible();
       await expect(card(alicePage)).toContainText("74%");
       await expect(card(alicePage)).toContainText("Open-Meteo");
-      await expect(selected).toHaveValue("Thủ Đức");
       await card(alicePage).getByRole("button", { name: "Thủ Đức", exact: true }).click();
       await expect(area).toHaveAttribute("aria-expanded", "false");
       await expect(card(alicePage)).toContainText("Chưa có dữ liệu thời tiết cho khu vực này.");
+      await alicePage.getByRole("link", { name: "Tổng quan" }).click();
+      await expect(selected).toHaveValue("Thủ Đức");
     } finally {
       await Promise.all([alice.close(), bob.close()]);
     }
@@ -221,8 +225,21 @@ test.describe("UC-05 saved locations", () => {
 
 test("TC-07-05 opens the notification center from its protected entry point", async ({ page }) => {
   await login(page);
+  let read = false;
+  await page.route("**/api/me/notifications", route => route.fulfill({ json: {
+    unread_count: read ? 0 : 1,
+    items: [{ id: "notice", title: "AQI vượt ngưỡng", body: "US AQI 112", created_at: new Date().toISOString(), is_read: read }],
+  } }));
+  await page.route("**/api/me/notifications/notice/read", route => {
+    read = route.request().method() === "PATCH";
+    return route.fulfill({ status: 204 });
+  });
   await page.goto("/notifications");
-  await expect(page.getByRole("heading", { name: "Thông báo của bạn" })).toBeVisible({ timeout: 2_500 });
+  await expect(page).toHaveURL(APP_URL + "/app/notifications");
+  await expect(page.getByRole("heading", { name: "Thông báo" })).toBeVisible({ timeout: 2_500 });
+  await expect(page.getByText("1 chưa đọc")).toBeVisible();
+  await page.getByRole("button", { name: "Đánh dấu đã đọc" }).click();
+  await expect(page.getByText("0 chưa đọc")).toBeVisible();
 });
 
 test("TC-09-02 preserves model and timezone labels in history and map", async ({ page }) => {
@@ -233,6 +250,7 @@ test("TC-09-02 preserves model and timezone labels in history and map", async ({
   await trend.getByRole("button", { name: "Lịch sử" }).click();
   await expect(trend).toContainText("UTC+7");
   await expect(trend.getByText(/Dữ liệu mô hình/)).toBeVisible();
+  await page.getByRole("link", { name: "Bản đồ" }).click();
   await expect(page.getByRole("region", { name: "Bản đồ khu vực" })).toContainText("Open-Meteo / CAMS");
 });
 

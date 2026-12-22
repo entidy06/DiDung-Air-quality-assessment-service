@@ -34,7 +34,8 @@
 .flood-row {
   justify-content: space-between;
   font-size: 13px;
-  margin-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 .flood-row strong {
   font-size: 16px;
@@ -47,10 +48,11 @@
   flex-wrap: nowrap;
 }
 .flood-card > .flood-tabs {
-  margin: 12px 0;
+  margin: 20px 0 16px;
 }
 .flood-tabs button {
   flex: auto;
+  min-height: 40px;
   padding: 7px 12px;
   font-weight: 650;
   border-radius: 12px;
@@ -313,6 +315,8 @@ p.flood-ml, .flood-ml p { font-size: 13px; }
 .flood-ml-detail small { font-size: 12px; }
 .flood-ml-detail b { display: block; font-size: 16px; }
 @container (max-width:520px) {
+  .flood-locate { flex-basis: 100%; }
+  .flood-card > .flood-tabs { margin-bottom: 14px; }
   .flood-card:has(.flood-ml) .exp-map-canvas { height: 220px; }
   .flood-card:has(p.flood-ml) .exp-map-canvas { height: 175px; }
   .flood-ml-detail { font-size: 13px; }

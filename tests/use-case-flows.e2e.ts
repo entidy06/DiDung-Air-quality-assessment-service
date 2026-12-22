@@ -276,12 +276,13 @@ for (const { status, message } of [
     const map = page.getByRole("region", { name: "Bản đồ khu vực" });
     await expect(air.getByRole("alert")).toContainText(message);
     await expect(air.getByText("US AQI · ước tính mô hình")).toHaveCount(0);
-    await expect(map.getByRole("alert")).toContainText(message);
     for (const period of ["Dự báo", "Lịch sử"]) {
       await chart.getByRole("button", { name: period }).click();
       await expect(chart.getByRole("alert")).toContainText(message);
       await expect(chart.getByRole("img")).toHaveCount(0);
     }
+    await page.getByRole("link", { name: "Bản đồ" }).click();
+    await expect(map.getByRole("alert")).toContainText(message);
   });
 }
 
@@ -289,6 +290,7 @@ test("TC-06-01 saves a threshold in the dashboard and restores it after reload",
   await login(page);
   await waitForDashboard(page);
   await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
+  await page.getByRole("link", { name: "Ngưỡng của tôi" }).click();
   const preferences = page.getByRole("region", { name: "Ngưỡng của tôi" });
   await preferences.getByLabel("Ngưỡng", { exact: true }).fill("100");
   const saved = page.waitForResponse(response => response.url().endsWith("/api/me/thresholds") && response.request().method() === "POST");
@@ -297,11 +299,34 @@ test("TC-06-01 saves a threshold in the dashboard and restores it after reload",
   const item = preferences.getByRole("listitem").filter({ hasText: "Bến Nghé" });
   await expect(item).toContainText("100");
   await page.reload();
-  await waitForDashboard(page);
   await expect(item).toContainText("100");
 });
 
-for (const width of [390, 1440]) {
+test("Dashboard restores legacy links, sign-in destinations and browser history", async ({ page }) => {
+  await page.goto("/app/notifications");
+  await expect(page).toHaveURL(APP_URL + "/auth?next=/app/notifications");
+  await enterCredentials(page, "A");
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+  const current = page.locator('nav [aria-current="page"]');
+  await expect(current).toHaveText("Thông báo");
+  await page.getByRole("link", { name: "Bản đồ" }).click();
+  await expect(current).toHaveText("Bản đồ");
+  await page.goBack();
+  await expect(current).toHaveText("Thông báo");
+  await page.goForward();
+  await expect(current).toHaveText("Bản đồ");
+  await page.goto("/app#app-notifications");
+  await expect(page).toHaveURL(APP_URL + "/app/notifications");
+  await expect(current).toHaveText("Thông báo");
+  await page.getByRole("button", { name: "Đăng xuất" }).click();
+  await expect(page).toHaveURL(APP_URL + "/");
+  await page.goto("/app#app-map");
+  await enterCredentials(page, "A");
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+  await expect(page).toHaveURL(APP_URL + "/app/map");
+});
+
+for (const width of [320, 390, 728, 1440]) {
   test(`TC-NFR-02 no horizontal page overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     const expectFits = async () => expect.poll(() => page.evaluate(() =>
@@ -319,11 +344,19 @@ for (const width of [390, 1440]) {
     await expect(sidebar).toContainText("Bình Nguyễn Văn Hoàng Minh Khánh");
     await expect(sidebar.locator("img")).toHaveAttribute("hidden", "");
     await expect(sidebar.getByText("B", { exact: true })).toBeVisible();
-    await sidebar.getByRole("link", { name: "Bản đồ" }).click();
+    for (const [name, path] of [["Tổng quan", "/app"], ["Ngưỡng của tôi", "/app/thresholds"], ["Khu vực đã lưu", "/app/saved-locations"], ["Thông báo", "/app/notifications"], ["Bản đồ", "/app/map"]]) {
+      if (path !== "/app") await sidebar.getByRole("link", { name }).click();
+      await expect(page).toHaveURL(APP_URL + path);
+      const active = sidebar.locator('nav [aria-current="page"]');
+      await expect(active).toHaveText([name]);
+      await expect(active).toBeInViewport();
+      await expect(page.locator(".exp-app-content .exp-card")).toHaveCount(path === "/app" ? 4 : 1);
+      await expectFits();
+    }
     await expect.poll(() => page.evaluate(() => {
       const menu = document.querySelector("aside")!.getBoundingClientRect();
       const map = document.getElementById("app-map")!.getBoundingClientRect();
-      return scrollY > 0 && menu.top === 0 && map.top >= (map.left < menu.right ? menu.bottom : 0) && map.top < innerHeight;
+      return menu.top === 0 && map.top >= (map.left < menu.right ? menu.bottom : 0) && map.top < innerHeight;
     })).toBe(true);
     await expect(sidebar.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
     await expectFits();
@@ -354,10 +387,14 @@ test("Flood V7 uses the selected area and separates demo from real forecasts", a
   });
   await login(page);
   await waitForDashboard(page);
+  await page.getByRole("link", { name: "Bản đồ" }).click();
   const map = page.getByRole("region", { name: "Nguy cơ ngập" });
   const windows = map.getByRole("button", { name: /^\d\d:\d\d – / });
   await expect(windows).toHaveCount(2);
   const area = map.getByRole("combobox", { name: "Tìm khu vực xem nguy cơ ngập" });
+  await expect(area).toBeVisible();
+  const hours = await windows.first().locator("..").boundingBox();
+  expect((await area.boundingBox())!.y - hours!.y - hours!.height).toBeGreaterThanOrEqual(14);
   await chooseLocation(area, L1);
   await expect(map).toContainText("Từ 30% trong bán kính 10 km quanh Bến Nghé");
   await expect(map.getByLabel("Tâm khu vực Bến Nghé")).toBeVisible({ timeout: 10000 });
@@ -399,14 +436,22 @@ test("Flood V7 uses the selected area and separates demo from real forecasts", a
       expect((await page.request.get("/api/map/flood?ranking=1&model=trend&window=current")).status()).toBe(400);
     }
   }
+  await page.context().grantPermissions(["geolocation"]);
+  await page.context().setGeolocation({ longitude: 106.71, latitude: 10.79 });
+  await map.getByRole("button", { name: "Dùng vị trí của tôi" }).click();
+  await expect(map.getByLabel("Vị trí của bạn", { exact: true })).toBeVisible();
+  if (mode !== "demo") expect(Object.fromEntries(requests.at(-1)!.searchParams)).toEqual({ ranking: "1", model: "trend", nearby: "1", window: "next" });
+  await map.getByRole("button", { name: "AQI", exact: true }).click();
   await expect(page.getByLabel("Khu vực đang xem")).toHaveValue("Bến Nghé");
 });
 
 test("TC-03-04 map without a token leaves the supplied history available", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
+  await page.getByRole("link", { name: "Bản đồ" }).click();
   const map = page.getByRole("region", { name: "Bản đồ khu vực" });
   await expect(map.getByText(/Chưa cấu hình token Mapbox/)).toBeVisible();
+  await page.getByRole("link", { name: "Tổng quan" }).click();
   const chart = page.getByRole("region", { name: "PM2.5 theo giờ" });
   await chart.getByRole("button", { name: "Lịch sử" }).click();
   await expect(chart.getByRole("img", { name: /Xu hướng PM2.5/ })).toBeVisible();
