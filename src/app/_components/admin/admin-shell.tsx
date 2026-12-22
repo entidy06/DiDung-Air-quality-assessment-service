@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuthStore } from "@/stores/auth-store";
+import { NotificationBell } from "../live/notification-bell";
 
 export function AdminShell({ name }: { name: string }) {
   const router = useRouter();
@@ -50,6 +51,7 @@ export function AdminShell({ name }: { name: string }) {
           <h1>Tổng quan</h1>
         </div>
         <p>Không gian riêng dành cho tài khoản được chọn quản trị DiDung.</p>
+        <NotificationBell />
       </header>
 
       <section className="admin-welcome" aria-labelledby="admin-welcome-title">

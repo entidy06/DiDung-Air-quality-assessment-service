@@ -208,7 +208,7 @@ describe("Account API workflows", () => {
   });
 
   it.each([
-    { persona: "A", ids: ["N1", "N2"], unread: 1 },
+    { persona: "A", ids: ["N2", "N1"], unread: 1 },
     { persona: "B", ids: ["N3"], unread: 1 },
     { persona: "C", ids: [], unread: 0 },
   ] as const)("TC-07-01 lists notices and unread count for $persona", async ({ persona, ids, unread }) => {
@@ -219,7 +219,22 @@ describe("Account API workflows", () => {
     const body = await response.json();
     expect(body.items.map((row: { id: string }) => row.id)).toEqual(ids);
     expect(body.unread_count).toBe(unread);
-    if (persona === "A") expect(body.items[1].is_read).toBe(true);
+    if (persona === "A") expect(body.items[0].is_read).toBe(true);
+  });
+
+  it("paginates tied timestamps while a new notification arrives, retaining the account count", async () => {
+    db.tables.notifications = [...Array.from({ length: 101 }, (_, i) => notice(String(i + 1))), notice("102", users.B)];
+    const get = async (id?: string) => (await notifications(request("/api/me/notifications" + (id ? `?before=${T0}&beforeId=${id}` : "")))).json();
+    const first = await get();
+    expect(first.unread_count).toBe(101);
+    db.tables.notifications.push(notice("103"));
+    const second = await get(first.items.at(-1).id);
+    const third = await get(second.items.at(-1).id);
+    expect(third.unread_count).toBe(102);
+    expect([...first.items, ...second.items, ...third.items].map(row => row.id)).toEqual(Array.from({ length: 101 }, (_, i) => String(101 - i)));
+    for (const query of ["beforeId=1", `before=${T0}`, `before=${T0}&beforeId=3,or`, "before=invalid&beforeId=1"]) {
+      expect((await notifications(request(`/api/me/notifications?${query}`))).status).toBe(400);
+    }
   });
 
   it("TC-07-02 marks only the selected notice and returns the saved state to a new session", async () => {
@@ -230,7 +245,7 @@ describe("Account API workflows", () => {
     expect(await response.json()).toEqual({ id: "301", is_read: true });
     await signIn("A");
     expect(await (await notifications(request("/api/me/notifications"))).json()).toEqual({
-      items: [expect.objectContaining({ id: "301", is_read: true }), expect.objectContaining({ id: "304", is_read: false })],
+      items: [expect.objectContaining({ id: "304", is_read: false }), expect.objectContaining({ id: "301", is_read: true })],
       unread_count: 1,
     });
   });

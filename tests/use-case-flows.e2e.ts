@@ -69,12 +69,19 @@ for (const { user, target } of [
     await expect(page).toHaveURL(APP_URL + target);
     await page.goto("/auth");
     await expect(page).toHaveURL(APP_URL + target);
+    const bell = page.getByRole("button", { name: /^Thông báo/ });
+    await expect(bell).toBeVisible();
     if (user === "A") {
       await waitForDashboard(page);
       const sidebar = page.getByRole("complementary");
       await expect(sidebar.getByText("alice", { exact: true })).toBeVisible();
       await expect(sidebar).not.toContainText("@example.test");
+      await page.goto("/admin");
+      await expect(page).toHaveURL(APP_URL + "/forbidden");
+      await expect(bell).toBeVisible();
     }
+    await bell.click();
+    await expect(page.getByRole("region", { name: "Thông báo" })).toBeInViewport({ ratio: 0.99 });
   });
 }
 
@@ -308,22 +315,89 @@ test("Dashboard restores legacy links, sign-in destinations and browser history"
   await enterCredentials(page, "A");
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   const current = page.locator('nav [aria-current="page"]');
-  await expect(current).toHaveText("Thông báo");
+  const panel = page.getByRole("region", { name: "Thông báo" });
+  await expect(panel).toBeVisible();
+  await expect(current).toHaveText("Tổng quan");
+  await expect(panel).toBeInViewport({ ratio: 0.99 });
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
   await page.getByRole("link", { name: "Bản đồ" }).click();
   await expect(current).toHaveText("Bản đồ");
   await page.goBack();
-  await expect(current).toHaveText("Thông báo");
+  await expect(current).toHaveText("Tổng quan");
   await page.goForward();
   await expect(current).toHaveText("Bản đồ");
   await page.goto("/app#app-notifications");
-  await expect(page).toHaveURL(APP_URL + "/app/notifications");
-  await expect(current).toHaveText("Thông báo");
+  await expect(panel).toBeVisible();
+  await expect(page).toHaveURL(APP_URL + "/app");
+  await expect(current).toHaveText("Tổng quan");
   await page.getByRole("button", { name: "Đăng xuất" }).click();
   await expect(page).toHaveURL(APP_URL + "/");
   await page.goto("/app#app-map");
   await enterCredentials(page, "A");
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await expect(page).toHaveURL(APP_URL + "/app/map");
+});
+
+test("Notification bell retains history across pages, handles failures and only announces new items", async ({ page }) => {
+  await page.clock.install();
+  let latest = 103;
+  let offline = true;
+  await page.route("**/api/me/notifications*", route => {
+    const params = new URL(route.request().url()).searchParams;
+    if (offline) return route.abort();
+    const start = Number(params.get("beforeId") ?? latest + 1) - 1;
+    const items = Array.from({ length: Math.min(50, start) }, (_, index) => ({
+      id: start - index, title: `Tin ${start - index}`, body: "PM2.5 vượt ngưỡng", is_read: false, created_at: "2026-12-22T12:00:00.012345+00:00",
+    }));
+    return route.fulfill({ json: { items, unread_count: latest } });
+  });
+  await login(page);
+  await waitForDashboard(page);
+  const bell = page.getByRole("button", { name: /^Thông báo/ });
+  const panel = page.getByRole("region", { name: "Thông báo" });
+  const toast = page.locator(".inbox-toast");
+  await bell.click();
+  await expect(panel.getByRole("alert")).toBeVisible();
+  offline = false;
+  await panel.getByText("Thử lại").click();
+  await expect(bell).toHaveText("99+");
+  await expect(panel).toContainText("103 chưa đọc");
+  await expect(toast).toHaveCount(0);
+  await expect(panel.getByRole("article")).toHaveCount(50);
+  const more = panel.getByRole("button", { name: "Xem thêm" });
+  await more.click();
+  await expect(panel.getByRole("article")).toHaveCount(100);
+  expect(await panel.locator(".inbox-list").evaluate(list => list.scrollTop)).toBeGreaterThan(0);
+  await more.click();
+  await expect(panel.getByRole("article")).toHaveCount(103);
+  await expect(more).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "Bản đồ" }).click();
+  await expect(page).toHaveURL(APP_URL + "/app/map");
+  latest++;
+  await page.clock.fastForward(30_000);
+  await expect(toast).toContainText("Tin 104");
+  await toast.getByText("Xem thông báo").click();
+  await expect(panel.getByRole("article")).toHaveCount(104);
+  await expect(panel.locator("article strong")).toHaveText(Array.from({ length: 104 }, (_, i) => `Tin ${104 - i}`));
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(panel).toBeHidden();
+  await page.clock.fastForward(30_000);
+  await expect(toast).toHaveCount(0);
+  latest++;
+  await page.clock.fastForward(30_000);
+  await expect(toast).toContainText("Tin 105");
+  await page.clock.fastForward(7_000);
+  await expect(toast).toHaveCount(0);
+  await page.getByRole("button", { name: "Đăng xuất" }).click();
+  await expect(page).toHaveURL(APP_URL + "/");
+  await expect(bell).toHaveCount(0);
+  latest = 0;
+  await login(page, "B");
+  await bell.click();
+  await expect(panel).toContainText("Bạn chưa có thông báo nào.");
+  await expect(panel.getByRole("article")).toHaveCount(0);
 });
 
 for (const width of [320, 390, 728, 1440]) {
@@ -338,19 +412,58 @@ for (const width of [320, 390, 728, 1440]) {
     await page.goto("/auth");
     await expect(page.getByRole("heading", { name: "Đăng nhập" })).toBeVisible();
     await expectFits();
+    await page.route("**/api/weather/current?*", route => route.fulfill({ json: {
+      precipitation_probability: 2, relative_humidity: 74, wind_speed: 3.3, precipitation: 0,
+      source: "open-meteo", valid_at: "2026-12-22T13:00:00Z", fetched_at: "2026-12-22T12:59:00Z",
+    } }));
     await login(page, "B");
     await waitForDashboard(page);
     const sidebar = page.getByRole("complementary");
     await expect(sidebar).toContainText("Bình Nguyễn Văn Hoàng Minh Khánh");
     await expect(sidebar.locator("img")).toHaveAttribute("hidden", "");
     await expect(sidebar.getByText("B", { exact: true })).toBeVisible();
-    for (const [name, path] of [["Tổng quan", "/app"], ["Ngưỡng của tôi", "/app/thresholds"], ["Khu vực đã lưu", "/app/saved-locations"], ["Thông báo", "/app/notifications"], ["Bản đồ", "/app/map"]]) {
+    await expect(sidebar.getByRole("link", { name: "Thông báo" })).toHaveCount(0);
+    for (const [name, path] of [["Tổng quan", "/app"], ["Ngưỡng của tôi", "/app/thresholds"], ["Khu vực đã lưu", "/app/saved-locations"], ["Bản đồ", "/app/map"]]) {
       if (path !== "/app") await sidebar.getByRole("link", { name }).click();
       await expect(page).toHaveURL(APP_URL + path);
       const active = sidebar.locator('nav [aria-current="page"]');
       await expect(active).toHaveText([name]);
       await expect(active).toBeInViewport();
       await expect(page.locator(".exp-app-content .exp-card")).toHaveCount(path === "/app" ? 4 : 1);
+      const bell = page.getByRole("button", { name: /^Thông báo/ });
+      await expect(bell).toBeInViewport();
+      await bell.press("Enter");
+      const panel = page.getByRole("region", { name: "Thông báo" });
+      await expect(panel).toBeInViewport({ ratio: 0.99 });
+      await expect(panel.getByText("Bạn chưa có thông báo nào.")).toBeVisible();
+      expect(await panel.evaluate(element => {
+        const trigger = element.previousElementSibling!.getBoundingClientRect();
+        const box = element.getBoundingClientRect();
+        return box.top - trigger.bottom;
+      })).toBeCloseTo(12, 0);
+      await page.keyboard.press("Escape");
+      await expect(panel).toBeHidden();
+      if (path === "/app") {
+        await expect(page.locator(".exp-weather-stats b")).toHaveText(["2%", "74%", "3,3 km/h", "0 mm"]);
+        await page.setViewportSize({ width, height: 540 });
+        expect(await bell.evaluate(button => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+          const top = button.getBoundingClientRect().top;
+          window.scrollTo({ top: 120, behavior: "instant" });
+          const distance = top - button.getBoundingClientRect().top;
+          const scrolled = window.scrollY;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          return scrolled > 0 && Math.abs(distance - scrolled) < 1;
+        })).toBe(true);
+        await page.setViewportSize({ width, height: 850 });
+      }
+      if (path === "/app" && width > 700) {
+        expect(await page.locator(".exp-app-grid").evaluate(grid => {
+          const [air, trend, weather, advice] = Array.from(grid.querySelectorAll("section"), el => el.getBoundingClientRect());
+          return [trend.top - air.bottom, advice.top - weather.bottom, weather.left - air.right,
+            trend.width === air.width, weather.width === advice.width, Math.abs(air.width - (grid.clientWidth - 24) * 0.59) < 1];
+        })).toEqual([24, 24, 24, true, true, true]);
+      }
       await expectFits();
     }
     await expect.poll(() => page.evaluate(() => {

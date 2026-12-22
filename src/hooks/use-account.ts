@@ -1,13 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { useLocationStore } from "@/stores/location-store";
 import { useApiResource } from "./use-api-resource";
-import { apiRequest, errorMessage } from "@/lib/api/client";
+import { ApiError, apiRequest, errorMessage } from "@/lib/api/client";
 import { accountAvatar, accountName } from "@/lib/api/account";
 import { numberText, timeText } from "@/lib/api/presentation";
-import type { Metric, Notifications, Profile, Threshold } from "@/lib/api/types";
+import type { Metric, Notice, Notifications, Profile, Threshold } from "@/lib/api/types";
 
 export function useAccountIdentity() {
   const { user, loading, generation, error } = useAuthStore();
@@ -64,13 +64,89 @@ export function useThresholds(scope: string) {
   const items = (resource.data ?? []).map(row => ({ ...row, locationName: locations.find(location => location.id === row.location_id)?.name ?? "Khu vực", metricLabel: row.metric === "aqi" ? "US AQI" : "PM2.5 (µg/m³)", value: numberText(row.threshold_value) }));
   return { resource, mutation, items, metric, setMetric, value, setValue, editing, validation, edit, cancel, save, toggle, remove, canSave: !!locationId || !!editing };
 }
+type Inbox = Notifications & { scope: string; more: boolean; toast?: Notice };
+
 export function useNotifications(scope: string) {
-  const user = useAuthStore(state => state.user);
+  const signedIn = useAuthStore(state => !!state.user);
   const mutation = useAccountMutation(scope);
-  const resource = useApiResource<Notifications>(user ? "/api/me/notifications" : null, scope, mutation.revision);
-  const items = (resource.data?.items ?? []).map(row => ({ ...row, time: timeText(row.created_at) }));
-  const markRead = (id: string) => mutation.run(() => apiRequest(`/api/me/notifications/${encodeURIComponent(id)}/read`, { method: "PATCH" }), "Đã đánh dấu đã đọc.");
-  return { resource, mutation, items, unread: resource.data?.unread_count ?? 0, markRead };
+  const [feed, setFeed] = useState<Inbox>();
+  const [failure, setFailure] = useState<{ scope: string; message: string; cursor?: Notice }>();
+  const [loadingMore, setLoadingMore] = useState(false);
+  const request = useRef<AbortController | null>(null);
+  const current = feed?.scope === scope && signedIn ? feed : undefined;
+  const load = useCallback(async (cursor?: Notice) => {
+    if (!signedIn || request.current) return;
+    const controller = new AbortController();
+    request.current = controller;
+    if (cursor) setLoadingMore(true);
+    const query = cursor ? `?${new URLSearchParams({ before: cursor.created_at, beforeId: String(cursor.id) })}` : "";
+    try {
+      const page = await apiRequest<Notifications>(`/api/me/notifications${query}`, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      setFailure(undefined);
+      setFeed(previous => {
+        const old = previous?.scope === scope ? previous : undefined;
+        const more = page.items.length === 50;
+        if (!old) return { ...page, scope, more };
+        if (cursor) return { ...old, items: [...old.items, ...page.items], more };
+        // Only retain older pages when the refreshed page overlaps the loaded list.
+        const last = old.items.findIndex(item => item.id === page.items.at(-1)?.id);
+        const keep = more && last >= 0;
+        const newest = page.items[0];
+        const fresh = newest && !newest.is_read && !old.items.some(item => item.id === newest.id);
+        return { ...page, scope, toast: fresh ? newest : old.toast,
+          items: keep ? [...page.items, ...old.items.slice(last + 1)] : page.items,
+          more: keep ? old.more : more };
+      });
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      const unauthorized = error instanceof ApiError && error.status === 401;
+      if (unauthorized) setFeed(undefined);
+      setFailure({ scope, message: errorMessage(error), cursor: unauthorized ? undefined : cursor });
+    } finally {
+      if (request.current === controller) {
+        request.current = null;
+        setLoadingMore(false);
+      }
+    }
+  }, [scope, signedIn]);
+
+  useEffect(() => {
+    if (!signedIn) return;
+    const refresh = () => { if (!document.hidden) void load(); };
+    refresh();
+    const timer = window.setInterval(refresh, 30_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      request.current?.abort();
+      request.current = null;
+    };
+  }, [load, signedIn]);
+
+  const dismiss = useCallback(() => setFeed(old => old && { ...old, toast: undefined }), []);
+  const toast = current?.toast;
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(dismiss, 7000);
+    return () => window.clearTimeout(timer);
+  }, [toast, dismiss]);
+
+  const markRead = async (id: string) => {
+    const saved = await mutation.run(() => apiRequest(`/api/me/notifications/${encodeURIComponent(id)}/read`, { method: "PATCH" }), "Đã đánh dấu đã đọc.");
+    if (!saved) return;
+    request.current?.abort();
+    setFeed(old => old?.scope === scope && old.items.some(item => item.id === id && !item.is_read)
+      ? { ...old, unread_count: Math.max(0, old.unread_count - 1), toast: old.toast?.id === id ? undefined : old.toast,
+          items: old.items.map(item => item.id === id ? { ...item, is_read: true } : item) }
+      : old);
+  };
+  const error = failure?.scope === scope ? failure.message : null;
+  const resource = { status: error ? "error" : current ? "ready" : "loading", error, reload: () => load(failure?.cursor) };
+  const items = (current?.items ?? []).map(row => ({ ...row, time: timeText(row.created_at) }));
+  return { resource, mutation, items, unread: current?.unread_count ?? 0, markRead, toast, dismiss,
+    more: current?.more, loadingMore, loadMore: () => load(current?.items.at(-1)) };
 }
 export function useProfile(scope: string) {
   const router = useRouter();

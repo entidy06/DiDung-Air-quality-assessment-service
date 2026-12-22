@@ -6,7 +6,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { LocationSearch } from "@/components/ui/location-search";
 import { dashboardPages, legacyDashboardPath } from "@/lib/dashboard-navigation";
-import { useAccountIdentity, useNotifications, useProfile, useThresholds } from "@/hooks/use-account";
+import { useAccountIdentity, useProfile, useThresholds } from "@/hooks/use-account";
+import { NotificationBell } from "../live/notification-bell";
 import { useAirQuality, useAirTrend, useMapSnapshot, useWeather } from "@/hooks/use-environment";
 import { useLocationStore } from "@/stores/location-store";
 import { useMapCanvas } from "@/hooks/use-map-canvas";
@@ -114,18 +115,6 @@ function ThresholdCard({ scope }: { scope: string }) {
   </section>;
 }
 
-function NotificationsCard({ scope }: { scope: string }) {
-  const vm = useNotifications(scope);
-  return <section className="exp-card exp-raised exp-notifications-card" id="app-notifications" aria-labelledby="dashboard-title">
-    <Status status={vm.resource.status} error={vm.resource.error} empty="Bạn chưa có thông báo nào." reload={vm.resource.reload} />
-    {vm.resource.status === "ready" && <>
-      <p className="exp-notifications-summary">{vm.unread} chưa đọc</p>
-      {!vm.items.length ? <p className="exp-status">Bạn chưa có thông báo nào.</p> : <ul className="exp-threshold-list">{vm.items.map(notice => <li key={notice.id}><div><strong>{notice.title}</strong><span>{notice.body} · {notice.time}</span></div>{notice.is_read ? <span>Đã đọc</span> : <><span className="exp-notice-badge">Chưa đọc</span><button type="button" onClick={() => void vm.markRead(notice.id)} disabled={vm.mutation.pending}>Đánh dấu đã đọc</button></>}</li>)}</ul>}
-    </>}
-    {vm.mutation.error && <p className="exp-status exp-error" role="alert">{vm.mutation.error}</p>}{vm.mutation.message && <p className="exp-status" role="status">{vm.mutation.message}</p>}
-  </section>;
-}
-
 export function DashboardExperience({ page }: { page: typeof dashboardPages[number] }) {
   const router = useRouter();
   const auth = useAccountIdentity();
@@ -135,7 +124,7 @@ export function DashboardExperience({ page }: { page: typeof dashboardPages[numb
     if (!overview) return;
     const followLegacyLink = () => {
       const path = legacyDashboardPath(window.location.hash);
-      if (path) router.replace(path + window.location.search);
+      if (path && path !== "/app/notifications") router.replace(path + window.location.search);
     };
     followLegacyLink();
     window.addEventListener("hashchange", followLegacyLink);
@@ -167,15 +156,18 @@ export function DashboardExperience({ page }: { page: typeof dashboardPages[numb
           {overview && <p>{location ? `Dữ liệu để tham khảo tại ${location.name}` : "Dữ liệu để tham khảo trước khi ra ngoài"}</p>}
         </div>
         {(overview || page.href === "/app/thresholds") && <LocationSelect />}
+        <NotificationBell />
       </div>
       {overview && <>
-        <div className="exp-app-grid"><AirCard /><WeatherCard /><TrendCard /><AdviceCard /></div>
+        <div className="exp-app-grid">
+          <div><AirCard /><TrendCard /></div>
+          <div><WeatherCard /><AdviceCard /></div>
+        </div>
         <p className="exp-app-footer">AQI và thời tiết là dữ liệu mô hình, không phải số đo tại địa chỉ cụ thể. Hãy kiểm tra nguồn và thời điểm hiệu lực trước khi quyết định.</p>
       </>}
       {page.href === "/app/map" && <MapCard />}
       {page.href === "/app/thresholds" && <ThresholdCard key={auth.scope} scope={auth.scope} />}
       {page.href === "/app/saved-locations" && <SavedLocationsCard key={auth.scope} scope={auth.scope} />}
-      {page.href === "/app/notifications" && <NotificationsCard key={auth.scope} scope={auth.scope} />}
     </div>
   </main>;
 }
