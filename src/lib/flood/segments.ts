@@ -1,5 +1,6 @@
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { createAdminClient } from '../supabase/admin';
+import { roadHash, sha256, trendBucket, trendManifest, trendModel } from './trend-files';
 import { dateICT, midnight, SLOT, type Period } from './assessment';
 import details from './trend-details.json';
 import { hasNearbyRoad, minimumEstimate, type Point } from './nearby';
@@ -21,7 +22,7 @@ const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, 
 
 export async function segmentRanking(key: 'current' | 'next', p: Period, run: string, query: string) {
   const raw = await readFile(root + 'audit.json');
-  const hash = createHash('sha256').update(raw).digest('hex');
+  const hash = sha256(raw);
   if (cached?.audit !== hash) {
     const file: Artifact = JSON.parse(await readFile(root + 'segments-v54.json', 'utf8'));
     if (file.model !== expectedModel || file.audit !== hash) return null;
@@ -43,9 +44,6 @@ export async function segmentRanking(key: 'current' | 'next', p: Period, run: st
   return ranking(p, query, roads, window.rows, rain, zones.length, run, expectedModel, null);
 }
 
-const trendModel = 'e3d75c2b28cc8b1dcf1f1400abc7e760678cc7c5ae98ecb70dc7b1dfd782a89d';
-const roadHash = '83eb3a97a56e438dac9960f62c53be62995e6f0d575d291fb8a24338cf682c58';
-const sha256 = (raw: Buffer) => createHash('sha256').update(raw).digest('hex');
 let trendRoads: Artifact['roads'] | undefined;
 const history: Record<string, Record<string, number[]>> = details.history;
 
@@ -67,22 +65,29 @@ function nearbyRanking(p: Period, rows: Row[], roads: Artifact['roads'], center?
 }
 
 export async function trendRanking(p: Period, query: string, nearby = false, center?: Point) {
+  if (p.daily) return null;
+  const bucket = nearby && process.env.NEXT_PUBLIC_FLOOD_MODE === 'live' && process.env.FLOOD_STORAGE_BUCKET;
+  if (bucket && bucket !== trendBucket) throw Error('Invalid FloodNet bucket');
+  const storage = bucket ? createAdminClient().storage.from(bucket) : null;
+  async function read(path: string) {
+    if (!storage) return readFile(path);
+    const { data, error } = await storage.download(path.slice(root.length));
+    if (error) throw Error(`FloodNet download failed: ${path}`);
+    return Buffer.from(await data.arrayBuffer());
+  }
   const day = dateICT(p.start), slot = (p.start - midnight(p.start)) / SLOT;
   const folder = `${root}v70/${day}/`;
   const [manifest, freeze] = await Promise.all([
-    readFile(folder + 'manifest.json', 'utf8'), readFile(`${root}v62/forecasts/${day}/freeze.json`),
+    read(folder + 'manifest.json'), read(`${root}v62/forecasts/${day}/freeze.json`),
   ]);
-  const info = JSON.parse(manifest);
-  const ready = Date.parse(info.ready_ict);
-  if (p.daily || info.day !== day || info.model !== trendModel || info.roads !== roadHash ||
-      sha256(freeze) !== info.freeze || JSON.parse(freeze.toString()).ready_ict !== info.ready_ict ||
-      !(ready < p.start && ready <= Date.now()) || !info.slots[slot]) return null;
+  const info = trendManifest(day, manifest, freeze);
+  if (!info?.slots[slot]) return null;
   if (!trendRoads) {
-    const raw = await readFile(root + 'v70/roads.json');
+    const raw = await read(root + 'v70/roads.json');
     if (sha256(raw) !== roadHash) return null;
     trendRoads = JSON.parse(raw.toString()) as Artifact['roads'];
   }
-  const raw = await readFile(folder + slot + '.json');
+  const raw = await read(folder + slot + '.json');
   if (sha256(raw) !== info.slots[slot]) return null;
   const values: [string, number, number, ...number[]][] = JSON.parse(raw.toString());
   const rows: Row[] = [], rain = new Map<string, number>(), seen = new Set<string>();

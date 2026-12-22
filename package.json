@@ -11,6 +11,7 @@
     "flood:predict": "didung-flood-ml/.venv/bin/python didung-flood-ml/src/flood_local_v61.py",
     "flood:survey": "didung-flood-ml/.venv/bin/python didung-flood-ml/src/flood_survey_v62.py",
     "flood:daily": "didung-flood-ml/.venv/bin/python didung-flood-ml/src/flood_map_v70.py",
+    "flood:upload": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/flood-upload.mjs",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",

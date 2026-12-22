@@ -66,7 +66,7 @@ export async function GET(request: Request) {
         return Response.json(collection(window, p, sites, run.rows, "ready", run.id, [], "local"), { headers });
       }
     } catch (error) {
-      console.warn("Local flood snapshot unavailable", error);
+      console.warn("Flood snapshot unavailable", error);
     }
     return Response.json(ranking ? null : collection(window, p, [], [], "unavailable", null, [], "local"), { headers });
   }
