@@ -44,7 +44,7 @@ Ngày 18/12 không có phiên. Không bù khung ngoài manifest. Mức cao nhấ
 ### Còn cần xác nhận
 
 - [ ] Quan sát timer tự xuất và công bố **phiên mới** sau 19:00 ICT khi nguồn sẵn sàng. Đối chiếu ngày mới bằng lệnh bên dưới.
-- [ ] Xác nhận cron tự ghi `forecasts` sau khi nguồn có lượt CAMS mới hơn 19:00 ICT 21/12. Lượt hiện tại đã bổ sung thủ công; `records_synced` chỉ đếm dòng chất lượng không khí. Sáu mốc +1 đến +6 giờ đã qua; giữ nguyên giờ phát hành khi demo.
+- [x] Xác nhận đồng bộ `forecasts` theo lịch ngày 22/12 (ICT): lúc 15:20 Cloud còn ở lượt 19:00 ngày 21/12. Lượt CAMS 07:00 ngày 22/12 khả dụng lúc 16:59:36; cron thành công 17:05:01–17:05:11. Lúc 17:21, `generated_at` khớp lượt mới, đủ 168 khu vực mỗi giờ từ 08:00 đến 13:00 (+1 đến +6); cả 1.008 cặp PM2.5/AQI khớp `air_quality_model`. Các mốc này đã qua khi nguồn công bố.
 
 Deploy, kiểm tra Vercel Preview và chuyển production nằm ngoài đợt này. Cần quyền dự án và xác nhận riêng trước khi triển khai.
 
