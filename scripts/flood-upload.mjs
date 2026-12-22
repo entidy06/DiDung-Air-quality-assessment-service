@@ -18,7 +18,8 @@ for (const day of days) {
 const storage = createAdminClient().storage;
 const files = storage.from(bucket);
 const anon = createClient(url, key).storage.from(bucket);
-const { data: config } = await storage.getBucket(bucket);
+const { data: config, error: bucketError } = await storage.getBucket(bucket);
+if (bucketError) throw Error(`Cannot check FloodNet bucket: ${bucketError.statusCode ?? bucketError.name}`);
 if (config?.public !== false) throw Error('Private FloodNet bucket required');
 
 async function checkPrivate(path) {
@@ -29,7 +30,7 @@ async function checkPrivate(path) {
 async function remote(path) {
   const { data, error } = await files.download(path);
   if (String(error?.statusCode) === '404') return null;
-  if (error) throw Error(`Cannot read ${path}: ${error.statusCode}`);
+  if (error) throw Error(`Cannot read ${path}: ${error.statusCode ?? error.name}`);
   return Buffer.from(await data.arrayBuffer());
 }
 
@@ -39,7 +40,7 @@ async function publish(path, bytes, hash) {
   let saved = await remote(path);
   if (!saved) {
     const { error } = await files.upload(path, bytes, { contentType: 'application/json', upsert: false });
-    if (error) throw Error(`Cannot upload ${path}: ${error.statusCode}`);
+    if (error) throw Error(`Cannot upload ${path}: ${error.statusCode ?? error.name}`);
     saved = await remote(path);
   }
   if (!saved || sha256(saved) !== hash) throw Error(`Storage SHA-256 mismatch: ${path}`);
@@ -62,7 +63,10 @@ for (const day of days) {
   const saved = await remote(path);
   if (saved && !saved.equals(manifest)) throw Error(`Conflicting V7 manifest: ${day}`);
   // Scheduled runs only recheck commit markers. Explicit dates verify every object.
-  if (saved && !requested.length) continue;
+  if (saved && !requested.length) {
+    console.log(`V7 ${day}: manifest unchanged; skipping upload`);
+    continue;
+  }
   if (!roadsVerified) {
     await publish(roads, await local(roads), roadHash);
     await checkPrivate(roads);
