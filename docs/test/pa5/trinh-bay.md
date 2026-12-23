@@ -1,6 +1,6 @@
 # Trình bày PA5 · deck, dự phòng, biên bản tập, vấn đáp
 
-**Q5 · DID-121 · 21/12/2026 · Hào.** Gửi Hiếu cùng [kết luận QA](ket-luan-qa.md) và [đóng góp, nhật ký AI của Hào](dong-gop-ai-hao.md).
+**Q5 · DID-121 · 21/12/2026 · Hào.** Gửi Hiếu cùng [kết luận QA](ket-luan-qa.md) và phần đóng góp, nhật ký AI của Hào (gửi riêng, không lưu trong repo).
 
 ## Deck
 
@@ -72,4 +72,4 @@ Trả lời bằng tiếng Anh. Người trả lời chính ghi ở cột cuối
 - [ ] PDF và PPTX của deck, sau khi Tiến, Hiếu, Đạt sửa phần mình
 - [ ] Mục Dự phòng ở trên
 - [ ] Biên bản tập đã điền
-- [ ] [Đóng góp và nhật ký AI của Hào](dong-gop-ai-hao.md)
+- [ ] Đóng góp và nhật ký AI của Hào (gửi riêng)
