@@ -3,11 +3,30 @@ import { authPathForRole } from "@/lib/auth-navigation";
 import { airPresentation, isOld, timeText } from "@/lib/api/presentation";
 import { assess, period, type Rain, type Site } from "@/lib/flood/assessment";
 import { localCutoff, localReplay } from "@/lib/flood/local-replay";
+import { areaEstimates, closestArea } from "@/lib/flood/nearby";
 import snapshot from "../docs/reports/flood-watch-v4/local-2026-12-13.json";
 import catalog from "../docs/reports/flood-watch-v4/sites.json";
 import { T0 } from "./fixtures/supabase";
 
 afterEach(() => vi.useRealTimers());
+
+describe("Flood V7 area pins", () => {
+  const areas = [10.78, 10.779, 10.9].map((latitude, i) => ({ id: String(i), name: `Area ${i}`, longitude: 106.7, latitude }));
+  it("takes the highest estimate within 1 km, including crossings and overlapping areas", () => {
+    const items = areaEstimates(areas, [
+      { coordinates: [[106.7, 10.78], [106.701, 10.78]], rawEstimate: 0.005 },
+      { coordinates: [[106.68, 10.78], [106.72, 10.78]], rawEstimate: 0.0117 },
+      { coordinates: [[106.699, 10.7895], [106.701, 10.7895]], rawEstimate: 0.9 },
+    ]);
+    expect(items.map(item => item.rawEstimate)).toEqual([0.0117, 0.0117, null]);
+    expect(areaEstimates(areas, [])[0].rawEstimate).toBeNull();
+    expect(areaEstimates(areas, [{ coordinates: [[106.7, 10.78], [106.7, 10.78]], rawEstimate: 0 }])[0].rawEstimate).toBe(0);
+  });
+  it("finds the closest catalog center only within 10 km", () => {
+    expect(closestArea(areas, [106.7, 10.778])).toBe(areas[1]);
+    expect(closestArea(areas, [106.7, 11])).toBeUndefined();
+  });
+});
 
 describe("DiDung presentation and navigation", () => {
   it.each([

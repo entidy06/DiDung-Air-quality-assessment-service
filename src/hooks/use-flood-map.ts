@@ -1,12 +1,11 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocationStore } from "@/stores/location-store";
 import { clock, dateICT, period } from "@/lib/flood/assessment";
 import type { WindowName } from "@/lib/flood/assessment";
 import type { MapFeature, StationReview } from "@/lib/flood/collection";
-import type { NearbyRanking } from "@/lib/flood/segments";
-import { minimumEstimate, nearbySegments, outsideNetwork, type Point } from "@/lib/flood/nearby";
-import { demoCutoff, demoSegments } from "@/lib/flood/illustration";
+import { closestArea, type AreaForecast } from "@/lib/flood/nearby";
+import { demoCutoff, demoAreas } from "@/lib/flood/illustration";
 import { localCutoff, localReplay } from "@/lib/flood/local-replay";
 import { useApiResource } from "./use-api-resource";
 
@@ -146,81 +145,65 @@ function present(f: MapFeature, index: number, daily: boolean, review?: StationR
   };
 }
 
-const percent = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 4 });
-const midpoint = (1 + minimumEstimate) / 2;
-const causes = { rain: "Mưa", tide: "Triều cường", both: "Mưa, triều cường" };
+const percent = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+function estimate(value: number | null) {
+  if (value === null) return null;
+  if (value > 0 && value < 0.0001) return "<0,01%";
+  const rounded = percent.format(value * 100);
+  return rounded === "100" && value < 1 ? "<100%" : `${rounded}%`;
+}
 
-function useRankedSegments(enabled: boolean, now: number, windowName: WindowName) {
-  const { locations, status: catalogStatus, load } = useLocationStore();
+function useFloodAreas(enabled: boolean, now: number, windowName: WindowName) {
+  const { locations: catalog, status: catalogStatus, load } = useLocationStore();
   const [locationId, setLocationId] = useState("");
-  const area = locations.find(item => item.id === locationId);
-  const [device, setDevice] = useState<Point | null>(null);
-  const [gps, setGps] = useState<"idle" | "loading" | "failed">("idle");
+  const [gps, setGps] = useState<"idle" | "loading" | "failed" | "outside">("idle");
   const request = useRef(0);
-  const [selected, select] = useState("");
   const p = period(now, windowName);
-  function chooseArea(id: string) {
+  const resource = useApiResource<AreaForecast>(enabled && !demo && !p.daily
+    ? `/api/map/flood?areas=1&window=${windowName}` : null, "areas", p.decision);
+  const data = resource.data?.start === p.start && resource.data.decision === p.decision ? resource.data : null;
+  const missing = "Chưa có dữ liệu trong bán kính 1 km";
+  const locations = useMemo(() => {
+    const items = demo && windowName !== "tomorrow" ? catalog.flatMap(({ id, name, latitude, longitude, slug }) => {
+      const lat = Number(latitude), lon = Number(longitude);
+      if (!latitude || !longitude || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) return [];
+      return [{ id, name, latitude: lat, longitude: lon, rawEstimate: demoAreas[slug]?.[windowName] ?? null }];
+    }) : data?.items ?? [];
+    return items.map(item => ({ ...item, probability: estimate(item.rawEstimate),
+      label: item.rawEstimate === null ? missing : "Ước tính ngập cao nhất trong 1 km",
+      note: item.rawEstimate === null ? "" : "Trong 3 giờ · Chưa hiệu chỉnh" }));
+  }, [catalog, data, windowName]);
+  const chooseArea = useCallback((id: string) => {
     request.current++;
     setLocationId(id);
-    setDevice(null);
     setGps("idle");
-    select("");
-  }
+  }, []);
   function locate() {
     if (!navigator.geolocation) return setGps("failed");
     const pending = ++request.current;
     setGps("loading");
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       if (pending !== request.current) return;
-      setDevice([coords.longitude, coords.latitude]);
-      setLocationId("");
-      setGps("idle");
-      select("");
+      const area = closestArea(locations, [coords.longitude, coords.latitude]);
+      chooseArea(area?.id ?? "");
+      if (!area) setGps("outside");
     }, () => {
       if (pending === request.current) setGps("failed");
     }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
   }
-  const areaParam = area ? `&locationId=${encodeURIComponent(area.id)}` : "";
-  const resource = useApiResource<NearbyRanking>(enabled && !demo && (device || area) && !p.daily
-    ? `/api/map/flood?ranking=1&model=trend&nearby=1&window=${windowName}${areaParam}` : null, "segments", p.decision);
-  const data = resource.data?.start === p.start && resource.data.decision === p.decision ? resource.data : null;
-  const demoCenter = useMemo<Point | null>(() => {
-    if (!demo || !area || !area.longitude || !area.latitude) return null;
-    const lon = Number(area.longitude), lat = Number(area.latitude);
-    return Math.abs(lon) <= 180 && Math.abs(lat) <= 90 ? [lon, lat] : null;
-  }, [area]);
-  const center = device ?? demoCenter ?? data?.center ?? null;
-  const nearby = useMemo(() => {
-    if (!center) return [];
-    const items = demo && windowName !== "tomorrow" ? demoSegments(windowName) : data?.items;
-    return items ? nearbySegments(items, center) : [];
-  }, [data, center, windowName]);
-  const rows = useMemo(() => nearby.filter(r => r.rawEstimate >= minimumEstimate).map(r => {
-    const name = r.road.replace(/(^|\s)\p{L}/gu, s => s.toUpperCase());
-    const estimate = percent.format(100 * r.rawEstimate);
-    const shade = (r.rawEstimate - midpoint) / (1 - midpoint);
-    return {
-      id: r.id, pin: r.pin,
-      name: /^(\d+$|Số |[A-Z]\d)/.test(name) ? `Đường ${name}` : name,
-      markerLabel: r.rawEstimate >= 0.995 && r.rawEstimate < 1 ? "<100%" : `${Math.round(100 * r.rawEstimate)}%`,
-      markerColor: `color-mix(in srgb, var(--${shade < 0 ? "olive" : "crimson"}) ${Math.min(1, Math.abs(shade)) * 100}%, var(--butter))`,
-      darkText: shade >= -0.76 && shade <= 0.4,
-      probability: estimate === "100" && r.rawEstimate < 1 ? "<100%" : `${estimate}%`,
-      cause: r.historicalCause ? causes[r.historicalCause] : "Chưa rõ nguyên nhân",
-    };
-  }), [nearby]);
-  const chosen = rows.find(r => r.id === selected) ?? rows[0];
-  const status = gps === "failed" ? "Không lấy được vị trí. Chọn khu vực hoặc kiểm tra quyền định vị rồi thử lại." :
-    gps === "loading" ? "Đang lấy vị trí…" : !device && !area ? "Chọn khu vực hoặc dùng vị trí của bạn để xem nguy cơ ngập." :
-    demo ? (center ? "" : "Không xác định được tọa độ khu vực.") : resource.error ??
-    (resource.status === "loading" ? "Đang tải dự báo…" : !data ? "Chưa có dự báo cho khung giờ này." : "");
+  const gpsStatus = {
+    idle: "", loading: "Đang lấy vị trí…", outside: "Không tìm thấy tâm khu vực trong bán kính 10 km.",
+    failed: "Không lấy được vị trí. Chọn khu vực hoặc kiểm tra quyền định vị rồi thử lại.",
+  };
+  const loading = demo ? catalogStatus === "loading" || catalogStatus === "idle" : resource.status === "loading";
+  const error = demo ? catalogStatus === "error" && "Không tải được danh sách khu vực." : resource.error;
+  const status = locations.length ? gpsStatus[gps] : error || (loading ? "Đang tải dự báo…" :
+    demo || data ? "Chưa có khu vực." : "Chưa có dự báo cho khung giờ này.");
   return {
-    thresholdLabel: `${minimumEstimate * 100}%`, midpointLabel: `${midpoint * 100}%`,
-    hasForecast: (demo || !!data) && !!center,
-    outside: demo ? !nearby.length : data?.covered === false || !!(center && outsideNetwork(center)),
-    locations, locationId, areaName: area?.name, catalogStatus, reloadCatalog: load, chooseArea,
-    rows, chosen, select, center, locate, status, reload: resource.reload, locating: gps === "loading", usingDevice: !!device,
-    waiting: !demo && !!(device || area) && !data && resource.status !== "unauthorized",
+    locations, locationId, chooseArea, chosen: locations.find(item => item.id === locationId), missing,
+    hasForecast: !!locations.length, locate, status, reload: resource.reload, locating: gps === "loading",
+    retry: demo ? (catalogStatus === "error" && load) : (resource.status === "error" && resource.reload),
+    waiting: enabled && !demo && !data && resource.status !== "unauthorized",
   };
 }
 
@@ -236,7 +219,7 @@ export function useFloodMap() {
   const [windowName, setWindow] = useState<WindowName>(replay ? "tomorrow" : "current");
   const [selected, select] = useState("");
   const [showReferences, setShowReferences] = useState(true);
-  const ml = useRankedSegments(active && ranking, now, windowName);
+  const ml = useFloodAreas(active && ranking, now, windowName);
   const { reload, waiting } = ml;
   useEffect(() => {
     if (!active || offline) return;

@@ -9,7 +9,7 @@ type Props = {
   id: string;
   label: string;
   placeholder: string;
-  options: Location[];
+  options: Pick<Location, "id" | "name">[];
   value: string;
   onSelect: (id: string) => void;
   onSearch?: () => void;

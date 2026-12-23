@@ -18,6 +18,26 @@ export async function GET(request: Request) {
   const window = params.get("window") ?? "current";
   const ranking = params.has("ranking");
   const local = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_FLOOD_MODE === "local";
+  if (params.has("areas")) {
+    if ((!local && process.env.NEXT_PUBLIC_FLOOD_MODE !== "live") || params.size !== 2 ||
+        params.get("areas") !== "1" || !params.has("window") || (window !== "current" && window !== "next"))
+      return Response.json({ error: "Truy vấn khu vực không hợp lệ." }, { status: 400, headers });
+    const now = Date.now(), p = period(now, window);
+    if (now < p.decision) return Response.json(null, { headers });
+    const { data, error } = await client.from("locations").select("id, name, latitude, longitude").eq("is_active", true);
+    if (error) return Response.json({ error: "Không tải được khu vực." }, { status: 503, headers });
+    const areas = data.flatMap(({ id, name, latitude, longitude }) => {
+      const lat = Number(latitude), lon = Number(longitude);
+      if (!String(latitude ?? "").trim() || !String(longitude ?? "").trim() ||
+          !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) return [];
+      return [{ id, name, latitude: lat, longitude: lon }];
+    });
+    try {
+      return Response.json(await trendRanking(p, "", areas), { headers });
+    } catch {
+      return Response.json({ error: "Không tải được dự báo ngập." }, { status: 503, headers });
+    }
+  }
   const query = params.get("q") ?? "";
   const model = params.get("model");
   const nearby = params.has("nearby");

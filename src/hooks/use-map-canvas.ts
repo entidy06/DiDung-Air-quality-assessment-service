@@ -4,7 +4,6 @@ import type { Map as MapboxMap, Marker } from "mapbox-gl";
 import type { useMapSnapshot } from "./use-environment";
 import type { useFloodMap } from "./use-flood-map";
 import type { MapLayerMouseEvent } from "mapbox-gl";
-import { nearbyRadius } from "@/lib/flood/nearby";
 type Items = ReturnType<typeof useMapSnapshot>["items"];
 type Layer = Pick<ReturnType<typeof useFloodMap>, "active" | "pins" | "reference" | "ranking" | "windowName"> & {
   select: (id: string) => void; ml?: ReturnType<typeof useFloodMap>["ml"];
@@ -17,9 +16,7 @@ export function useMapCanvas(
   flood: Layer = { active: false, pins: emptyPins, reference: undefined, ranking: false, windowName: "current", select },
 ) {
   const { active, pins: sites, select: choose, ranking, windowName } = flood;
-  const { rows, center, areaName, chosen, select: selectRoad } = flood.ml ?? {};
-  const selectedArea = useRef(chosen?.id);
-  const areas = useRef(new Map<string, Marker>());
+  const { locations, chosen, chooseArea } = flood.ml ?? {};
   const referenceId = flood.reference?.id;
   const selectedReference = useRef(referenceId);
   const fitted = useRef(false);
@@ -90,14 +87,18 @@ export function useMapCanvas(
         const amount = document.createElement("b");
         amount.textContent = item.pm === "—" ? item.pm : `${item.pm} µg/m³`;
         pm.append("PM2.5", amount);
-        const time = document.createElement("small");
-        time.textContent = item.time + (item.stale ? " · Dữ liệu cũ" : "");
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = "Chọn khu vực";
         button.addEventListener("click", () => select(item.location_id));
         content.className = "aqi-details";
-        content.append(heading, air, pm, time, button);
+        content.append(heading, air, pm);
+        if (item.stale) {
+          const warning = document.createElement("small");
+          warning.textContent = "Dữ liệu cũ";
+          content.append(warning);
+        }
+        content.append(button);
         const popup = new mapbox.Popup({
           className: "aqi-popup", anchor: "bottom", maxWidth: "calc(100% - 64px)", focusAfterOpen: false,
         }).setDOMContent(content);
@@ -176,93 +177,59 @@ export function useMapCanvas(
   }, [active, ready, ranking, windowName]);
   useEffect(() => {
     const instance = map.current;
-    if (!active || !ranking || !ready || !instance || !center || !rows || !selectRoad || !flood.ml?.hasForecast) return;
+    if (!active || !ranking || !ready || !instance || !locations?.length || !chooseArea) return;
     instance.resize();
-    const pins = areas.current;
+    const pins: Marker[] = [];
     let disposed = false;
-    let user: Marker | undefined;
-    let update: (() => void) | undefined;
     import("mapbox-gl").then(({ default: box }) => {
       if (disposed) return;
-      const label = document.createElement("span");
-      label.className = areaName ? "flood-user flood-center" : "flood-user";
-      label.textContent = areaName ?? "Bạn";
-      label.setAttribute("aria-label", areaName ? `Tâm khu vực ${areaName}` : "Vị trí của bạn");
-      user = new box.Marker({ element: label, offset: [0, areaName ? 34 : 0] }).setLngLat(center).addTo(instance);
-      instance.fitBounds(new box.LngLat(...center).toBounds(nearbyRadius), { padding: 38, maxZoom: 16, duration: 0 });
-      if (!rows.length) return;
-      update = () => {
-        const { clientWidth, clientHeight } = instance.getContainer();
-        const origin = instance.project(center);
-        const labelRadius = label.offsetWidth / 2 + 26;
-        const visible = new Map<string, { point: ReturnType<MapboxMap["project"]>; offset: number }>();
-        let representative: string | undefined;
-        // Trend returns highest first. Anchor each screen cluster at its highest estimate.
-        for (const row of rows) {
-          const point = instance.project(row.pin);
-          if (point.x < 0 || point.y < 0 || point.x > clientWidth || point.y > clientHeight) continue;
-          const nearLabel = areaName && Math.abs(point.x - origin.x) < labelRadius &&
-            point.y > origin.y - 42 && point.y < origin.y + 74;
-          const offset = nearLabel ? origin.y - point.y + (origin.y < 70 ? 78 : -45)
-            : point.dist(origin) < 45 ? (point.y < 80 ? 52 : -52) : 0;
-          let match: string | undefined;
-          for (const [id, other] of visible) {
-            if (point.dist(other.point) < 68 || Math.hypot(point.x - other.point.x, point.y + offset - other.point.y - other.offset) < 60) {
-              match = id;
-              break;
-            }
-          }
-          if (match) {
-            if (row.id === selectedArea.current) representative = match;
-            continue;
-          }
-          visible.set(row.id, { point, offset });
-          const pin = pins.get(row.id);
-          if (pin) {
-            pin.setOffset([0, offset]);
-            pin.getElement().style.setProperty("--pin-offset", `${offset}px`);
-            continue;
-          }
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "flood-area";
-          button.setAttribute("role", "button");
-          button.setAttribute("aria-label", `${row.name} · ${row.probability} · Cao nhất trong cụm, chưa hiệu chỉnh`);
-          button.setAttribute("aria-pressed", String(row.id === selectedArea.current));
-          button.textContent = row.markerLabel;
-          button.style.setProperty("--area-color", row.markerColor);
-          button.style.setProperty("--pin-offset", `${offset}px`);
-          button.style.color = row.darkText ? "var(--brown)" : "var(--cream)";
-          button.onclick = () => selectRoad(row.id);
-          pins.set(row.id, new box.Marker({ element: button, offset: [0, offset] }).setLngLat(row.pin).addTo(instance));
-        }
-        pins.forEach((pin, id) => {
-          if (!visible.has(id)) {
-            pin.remove();
-            pins.delete(id);
-          }
-        });
-        if (representative) selectRoad(representative);
-      };
-      instance.on("moveend", update);
-      instance.on("resize", update);
-      update();
+      for (const area of locations) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = area.probability ? "flood-area" : "flood-area missing";
+        button.setAttribute("role", "button");
+        button.setAttribute("aria-label", `${area.name} · ${area.probability ? "Có dự báo" : area.label}`);
+        button.onclick = event => {
+          event.stopPropagation();
+          chooseArea(area.id);
+        };
+        pins.push(new box.Marker({ element: button, anchor: "bottom" })
+          .setLngLat([area.longitude, area.latitude]).addTo(instance));
+      }
     });
     return () => {
       disposed = true;
-      if (update) {
-        instance.off("moveend", update);
-        instance.off("resize", update);
-      }
-      user?.remove();
       pins.forEach(pin => pin.remove());
-      pins.clear();
     };
-  }, [active, ready, ranking, center, areaName, rows, selectRoad, flood.ml?.hasForecast]);
+  }, [active, ready, ranking, locations, chooseArea]);
   useEffect(() => {
-    selectedArea.current = chosen?.id;
-    areas.current.forEach((pin, id) => pin.getElement().setAttribute("aria-pressed", String(id === chosen?.id)));
-  }, [chosen]);
+    const instance = map.current;
+    if (!active || !ranking || !ready || !instance || !chosen || !chooseArea) return;
+    let disposed = false;
+    let popup: import("mapbox-gl").Popup | undefined;
+    import("mapbox-gl").then(({ default: box }) => {
+      if (disposed) return;
+      const content = document.createElement("div");
+      content.className = "flood-details";
+      const heading = document.createElement("strong");
+      heading.textContent = chosen.name;
+      content.append(heading, chosen.label);
+      if (chosen.probability) {
+        const value = document.createElement("b"), note = document.createElement("small");
+        value.textContent = chosen.probability;
+        note.textContent = chosen.note;
+        content.append(value, note);
+      }
+      const center: [number, number] = [chosen.longitude, chosen.latitude];
+      popup = new box.Popup({ className: "aqi-popup flood-popup", anchor: "bottom", offset: 32,
+        maxWidth: "calc(100% - 64px)", focusAfterOpen: false }).setLngLat(center).setDOMContent(content).addTo(instance);
+      popup.on("close", () => { if (!disposed) chooseArea(""); });
+      const height = instance.getContainer().clientHeight;
+      const y = Math.min(height - 8, Math.max(height * 0.67, (popup.getElement()?.offsetHeight ?? 0) + 40));
+      instance.easeTo({ center, offset: [-20, y - height / 2], duration: 0 });
+    });
+    return () => { disposed = true; popup?.remove(); };
+  }, [active, ranking, ready, chosen, chooseArea]);
   useEffect(() => {
     selectedReference.current = referenceId;
     container.current?.querySelectorAll<HTMLButtonElement>(".flood-pin.reference").forEach((pin) => {

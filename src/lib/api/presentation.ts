@@ -26,7 +26,6 @@ export function isOld(value: string | null | undefined) {
 const hour = 3_600_000;
 const clock = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hour12: false });
 const day = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit" });
-const date = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" });
 
 export function chartPresentation(items: Reading[], range: { from: string; to: string } | null, metric: Metric, issueTime?: string | null) {
   const issued = Date.parse(issueTime ?? "");
@@ -61,15 +60,12 @@ export function chartPresentation(items: Reading[], range: { from: string; to: s
     const time = first + (last - first) * index / intervals;
     return { x: range && index === intervals ? 565 : xAt(time), text: range ? `${day.format(time)} ${clock.format(time)}` : clock.format(time) };
   }) : [];
-  const stamp = (time: number) => `${clock.format(time)} ${date.format(time)}`;
   return {
     path, points, labels, metricLabel,
     emptyText: !range && items.length && !Number.isFinite(issued)
       ? "Thời điểm phát hành không khả dụng. Không thể xác định khung dự báo +1 đến +6 giờ."
       : `Chưa có mốc ${metricLabel} trong khoảng thời gian này.`,
     description: `${range ? "Lịch sử" : "Dự báo"} ${metricLabel}, ${points.length} mốc có dữ liệu. Thời gian UTC+7. ${points.map(p => p.label).join("; ")}`,
-    caption: `${metricLabel}${unit ? ` (${unit})` : ""} · Open-Meteo / CAMS`,
-    timeLabel: range ? `Từ ${stamp(first)} đến ${stamp(last)} · UTC+7`
-      : Number.isFinite(issued) ? `Phát hành lúc ${stamp(issued)} · UTC+7 · Dự báo +1 đến +6 giờ` : null,
+    caption: unit ? `${metricLabel} (${unit})` : metricLabel,
   };
 }

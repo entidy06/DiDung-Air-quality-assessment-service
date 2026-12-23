@@ -21,15 +21,19 @@ function Status({ status, error, empty = "Chưa có dữ liệu cho khu vực n�
   return <p className={`exp-status${status === "error" || status === "unauthorized" ? " exp-error" : ""}`} role={status === "error" || status === "unauthorized" ? "alert" : "status"}>{message}{status === "error" && reload && <>{" "}<button type="button" onClick={reload}>Thử lại</button></>}</p>;
 }
 
-function LocationSelect() {
+function LocationSelect({ onSelect }: { onSelect?: (id: string) => void }) {
   const { locations, selectedId, select, status, error, load } = useLocationStore();
   return <div className="exp-location-control">
     <label htmlFor="exp-location">Khu vực đang xem</label>
-    <LocationSearch id="exp-location" label="Khu vực đang xem" options={locations} value={selectedId} onSelect={select}
+    <LocationSearch id="exp-location" label="Khu vực đang xem" options={locations} value={selectedId} onSelect={onSelect ?? select}
       placeholder={status === "loading" || status === "idle" ? "Đang tải khu vực…" : locations.length ? "Tìm khu vực" : "Chưa có khu vực"}
       disabled={status !== "ready" || !locations.length} />
     {status === "error" && <p className="exp-status exp-error" role="alert">{error} <button type="button" onClick={() => void load()}>Thử lại</button></p>}
   </div>;
+}
+
+function DataSources() {
+  return <p className="exp-app-footer">Nguồn: <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://atmosphere.copernicus.eu/">CAMS</a></p>;
 }
 
 function AirCard() {
@@ -37,7 +41,7 @@ function AirCard() {
   return <section className="exp-card exp-raised" aria-labelledby="exp-air-title">
     <h2 id="exp-air-title">Chất lượng không khí</h2>
     <Status status={vm.status} error={vm.error} reload={vm.reload} />
-    {vm.status === "ready" && <><div className="exp-aqi-main"><strong data-level={vm.air.level}>{vm.air.value}</strong><div><span className="exp-aqi-pill" data-level={vm.air.level}>{vm.air.label}</span><p>US AQI · ước tính mô hình</p></div></div><p className="exp-data-label">PM2.5 {vm.pm}{vm.pm !== "—" && " µg/m³"} · {vm.source} · Dữ liệu mô hình · hiệu lực {vm.time}{vm.stale && " · Dữ liệu cũ"}</p></>}
+    {vm.status === "ready" && <><div className="exp-aqi-main"><strong data-level={vm.air.level}>{vm.air.value}</strong><div><span className="exp-aqi-pill" data-level={vm.air.level}>{vm.air.label}</span><p>US AQI</p></div></div><p className="exp-data-label">PM2.5 {vm.pm}{vm.pm !== "—" && " µg/m³"}{vm.stale && " · Dữ liệu cũ"}</p></>}
   </section>;
 }
 
@@ -45,7 +49,7 @@ function WeatherCard() {
   const vm = useWeather();
   return <section className="exp-card exp-raised" aria-labelledby="exp-weather-title"><h2 id="exp-weather-title">Thời tiết tại khu vực</h2>
     <Status status={vm.weather.status} error={vm.weather.error} reload={vm.weather.reload} />
-    {vm.weather.status === "ready" && <><div className="exp-weather-stats">{vm.tiles.map(tile => <div className="exp-inset" key={tile.label}><span>{tile.label}</span><b>{tile.value}{tile.value !== "—" && tile.unit}</b></div>)}</div><p className="exp-data-label">{vm.weather.data?.source} · hiệu lực {vm.time}{vm.stale && " · Dữ liệu cũ"}</p></>}
+    {vm.weather.status === "ready" && <><div className="exp-weather-stats">{vm.tiles.map(tile => <div className="exp-inset" key={tile.label}><span>{tile.label}</span><b>{tile.value}{tile.value !== "—" && tile.unit}</b></div>)}</div>{vm.stale && <p className="exp-data-label">Dữ liệu cũ</p>}</>}
   </section>;
 }
 
@@ -72,8 +76,7 @@ function TrendCard() {
         {chart.points.map(point => <circle key={point.x} cx={point.x} cy={point.y} r={forecast ? 5 : 2} fill={color}><title>{point.label}</title></circle>)}
         {chart.labels.map(label => <text key={label.x} x={label.x} y="215" textAnchor="middle" fill="var(--brown)" fontSize="12">{label.text}</text>)}
       </svg>
-      <p className="exp-data-label">{chart.caption} · {vm.locationName}<br />Dữ liệu mô hình, không phải số đo tại địa chỉ.</p>
-      <p className="exp-data-label exp-issue-time">{chart.timeLabel}</p>
+      <p className="exp-data-label">{chart.caption} · {vm.locationName}</p>
     </> : <p className="exp-status" role="status">{chart.emptyText}</p>)}
   </section>;
 }
@@ -82,7 +85,7 @@ function AdviceCard() {
   const vm = useWeather();
   return <section className="exp-card exp-raised" aria-labelledby="exp-advice-title"><h2 id="exp-advice-title">Lời gợi ý</h2><Status status={vm.advice.status} error={vm.advice.error} empty="Chưa có lời gợi ý cho khu vực này." reload={vm.advice.reload} />
     {vm.advice.status === "ready" && vm.advice.data && <div className="exp-advice"><h3>{vm.advice.data.summary}</h3><p>{vm.advice.data.action}</p>{vm.advice.data.note && <p>{vm.advice.data.note}</p>}</div>}
-    <p className="exp-data-label">{vm.advice.data ? `Hiệu lực ${vm.adviceTime}${vm.adviceStale ? " · Dữ liệu cũ" : ""} · AI: ${vm.advice.data.model}. ` : ""}Gợi ý tổng quát, không thay thế tư vấn y tế.</p>
+    <p className="exp-data-label">{vm.adviceStale && "Dữ liệu cũ. "}Gợi ý tổng quát, không thay thế tư vấn y tế.</p>
   </section>;
 }
 
@@ -99,10 +102,10 @@ function MapCard() {
         <button type="button" aria-pressed={flood.active} onClick={()=>flood.setActive(true)}>Nguy cơ ngập</button>
       </div>}
     </div>
-    {flood.active ? <FloodControls vm={flood}/> : <><LocationSelect /><Status status={vm.status} error={vm.error} reload={vm.reload} /></>}
-    {configured ? <div className="exp-map-canvas" hidden={hideMap} ref={container} aria-label={flood.active?"Bản đồ nguy cơ ngập":"Bản đồ AQI tại TP.HCM"} /> : !hideMap && <p className="exp-status">{areas?"Chưa cấu hình Mapbox.":flood.active?"Chưa cấu hình Mapbox. Xem danh sách đường bên dưới.":"Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên."}</p>}
-    {!hideMap && error && <p className="exp-status exp-error" role="alert">{areas?"Không tải được bản đồ nguy cơ ngập.":error}</p>}
-    {flood.active?<FloodPanel vm={flood} focus={focus} mapReady={ready && !error}/>:<p className="exp-data-label">Open-Meteo / CAMS · Dữ liệu mô hình. Nhiều khu vực có thể cùng giá trị AQI.</p>}
+    {flood.active ? <FloodControls vm={flood}/> : <><LocationSelect onSelect={vm.select} /><Status status={vm.status} error={vm.error} reload={vm.reload} /></>}
+    {configured ? <div className="exp-map-canvas" hidden={hideMap || (areas && !!error && !ready)} ref={container} aria-label={flood.active?"Bản đồ nguy cơ ngập":"Bản đồ AQI tại TP.HCM"} /> : !hideMap && <p className="exp-status">{areas?"Chưa cấu hình Mapbox. Tìm khu vực phía trên để xem dự báo.":flood.active?"Chưa cấu hình Mapbox. Xem danh sách đường bên dưới.":"Chưa cấu hình token Mapbox. Bạn vẫn có thể chọn khu vực bằng danh sách phía trên."}</p>}
+    {!hideMap && error && <p className="exp-status exp-error" role="alert">{areas?"Không tải được bản đồ nguy cơ ngập. Tìm khu vực phía trên để xem dự báo.":error}</p>}
+    {flood.active ? <FloodPanel vm={flood} focus={focus} mapReady={ready && !error}/> : <DataSources />}
   </section>;
 }
 
@@ -163,7 +166,7 @@ export function DashboardExperience({ page }: { page: typeof dashboardPages[numb
           <div><AirCard /><TrendCard /></div>
           <div><WeatherCard /><AdviceCard /></div>
         </div>
-        <p className="exp-app-footer">AQI và thời tiết là dữ liệu mô hình, không phải số đo tại địa chỉ cụ thể. Hãy kiểm tra nguồn và thời điểm hiệu lực trước khi quyết định.</p>
+        <DataSources />
       </>}
       {page.href === "/app/map" && <MapCard />}
       {page.href === "/app/thresholds" && <ThresholdCard key={auth.scope} scope={auth.scope} />}
