@@ -1,0 +1,330 @@
+1
+00:00:00,350 --> 00:00:04,660
+Em chào thầy ạ. Em là Đạt, thành viên nhóm 10.
+
+2
+00:00:04,800 --> 00:00:09,860
+Hôm nay em xin giới thiệu với thầy DiDung,
+đồ án của nhóm em.
+
+3
+00:00:10,000 --> 00:00:14,560
+Giả sử tối nay em có hẹn ở Bến Thành.
+
+4
+00:00:14,700 --> 00:00:19,260
+Em đang ở Thủ Đức thì bạn em nhắn:
+“Đi sớm chút được không?”
+
+5
+00:00:19,400 --> 00:00:23,960
+Nhìn trời thì khó biết bên đó có nhiều bụi không.
+
+6
+00:00:24,100 --> 00:00:29,160
+Trên trang chủ, nhóm em minh họa
+các mức chất lượng không khí.
+
+7
+00:00:29,300 --> 00:00:34,060
+Em đi xe máy nên cũng muốn xem khả năng có mưa.
+
+8
+00:00:34,200 --> 00:00:39,493
+Để xem dữ liệu theo khu vực, em chọn Đăng nhập.
+
+9
+00:00:39,633 --> 00:00:43,993
+DiDung hỗ trợ đăng nhập bằng Google hoặc email.
+
+10
+00:00:44,133 --> 00:00:49,293
+Nếu chưa có tài khoản, em có thể tạo tại đây.
+
+11
+00:00:49,433 --> 00:00:53,793
+Trong buổi demo này, em dùng tài khoản có sẵn.
+
+12
+00:00:53,933 --> 00:00:58,936
+Em xin phép lược phần nhập thông tin đăng nhập.
+
+13
+00:00:59,076 --> 00:01:03,836
+Đăng nhập xong, em vào trang Tổng quan.
+
+14
+00:01:03,976 --> 00:01:08,336
+Em chọn Thủ Đức, nơi em đang ở.
+
+15
+00:01:08,476 --> 00:01:13,236
+Số lớn là US AQI. Bên dưới là nồng độ bụi mịn PM2.5.
+
+16
+00:01:13,376 --> 00:01:19,736
+Giờ em tìm Bến Thành, chỗ hẹn với bạn.
+
+17
+00:01:19,876 --> 00:01:24,536
+Lúc 20 giờ, cả hai nơi đều có AQI là 133.
+
+18
+00:01:24,676 --> 00:01:28,936
+Đây là mức ảnh hưởng đến nhóm nhạy cảm.
+
+19
+00:01:29,076 --> 00:01:33,436
+Khả năng mưa là 42%, còn lượng mưa là 0 mm.
+
+20
+00:01:33,576 --> 00:01:38,536
+Phần Lời gợi ý đang có nhãn “Dữ liệu cũ”,
+nên em sẽ kiểm tra lại trước khi đi.
+
+21
+00:01:38,676 --> 00:01:41,765
+Nguồn dữ liệu nằm ở cuối trang.
+
+22
+00:01:41,905 --> 00:01:46,365
+Em xem tiếp biểu đồ dự báo PM2.5 ở Bến Thành.
+
+23
+00:01:46,505 --> 00:01:52,765
+Lượt CAMS này phát hành lúc 7 giờ sáng,
+nên sáu mốc trên biểu đồ là từ 8 đến 13 giờ.
+
+24
+00:01:52,905 --> 00:01:58,165
+Các mốc này đã qua. Em chưa thể dùng chúng
+để so hai giờ đi tối nay.
+
+25
+00:01:58,305 --> 00:02:03,765
+Em chuyển sang Lịch sử để xem 24 giờ và 48 giờ qua.
+
+26
+00:02:03,905 --> 00:02:08,365
+Muốn xem cả tuần, em chọn 7 ngày.
+
+27
+00:02:08,505 --> 00:02:14,365
+Em cũng có thể chuyển từ PM2.5 sang US AQI.
+
+28
+00:02:14,505 --> 00:02:21,665
+Còn nếu đi xe máy lúc trời mưa,
+em muốn xem thêm nguy cơ ngập gần chỗ hẹn.
+
+29
+00:02:22,646 --> 00:02:27,606
+Trên bản đồ ngập, mỗi ghim đại diện cho một khu vực.
+
+30
+00:02:27,746 --> 00:02:32,506
+Màu ghim cho biết khu vực đó có dự báo hay chưa.
+
+31
+00:02:32,646 --> 00:02:37,806
+Em tìm Bến Thành và chọn khung 18 đến 21 giờ.
+
+32
+00:02:37,946 --> 00:02:44,806
+Trong bán kính 1 km quanh ghim, nhóm em lấy
+mức ước tính cao nhất của các đoạn đường có dự báo.
+
+33
+00:02:44,946 --> 00:02:49,206
+Ở đây là 0,73%. Ước tính này chưa hiệu chỉnh.
+
+34
+00:02:49,346 --> 00:02:53,474
+Em chuyển sang khung ba giờ kế tiếp.
+
+35
+00:02:53,614 --> 00:02:57,074
+Khung này cũng cho kết quả 0,73%.
+
+36
+00:02:57,214 --> 00:03:01,574
+Con số này không đại diện cho cả phường.
+
+37
+00:03:01,714 --> 00:03:06,474
+Em chuyển sang lớp AQI để xem chất lượng không khí.
+
+38
+00:03:06,614 --> 00:03:10,974
+Ngay trên ghim có cả US AQI và PM2.5.
+
+39
+00:03:11,114 --> 00:03:17,574
+Bấm Chọn khu vực, em quay về Tổng quan
+và vẫn xem đúng Bến Thành.
+
+40
+00:03:17,714 --> 00:03:25,361
+Em hay hẹn bạn ở đây nên em lưu Bến Thành
+để lần sau khỏi phải tìm lại.
+
+41
+00:03:25,501 --> 00:03:32,261
+Em gõ tên vào ô tìm kiếm rồi chọn Bến Thành.
+
+42
+00:03:32,401 --> 00:03:37,761
+Tiếp theo, em bấm Thêm khu vực.
+
+43
+00:03:37,901 --> 00:03:42,961
+Bấm vào tên vừa lưu, em xem được thời tiết tại đây.
+
+44
+00:03:43,101 --> 00:03:48,661
+Bên dưới còn có nguồn và giờ hiệu lực của dữ liệu.
+
+45
+00:03:48,801 --> 00:03:54,561
+Nếu muốn thay bằng một nơi khác, em chọn Sửa.
+
+46
+00:03:54,701 --> 00:04:00,961
+Ví dụ, em đổi Bến Thành thành Thủ Đức.
+
+47
+00:04:01,101 --> 00:04:06,296
+Sau khi lưu, danh sách đã cập nhật theo lựa chọn mới.
+
+48
+00:04:06,436 --> 00:04:11,896
+Em xóa mục vừa thêm thử.
+
+49
+00:04:12,036 --> 00:04:18,974
+Ngoài lưu địa điểm, em còn đặt được ngưỡng cảnh báo.
+
+50
+00:04:19,114 --> 00:04:23,374
+Em đang chọn khu vực Bến Thành.
+
+51
+00:04:23,514 --> 00:04:28,474
+Ở đây, em có thể đặt ngưỡng theo US AQI hoặc PM2.5.
+
+52
+00:04:28,614 --> 00:04:34,474
+Em thử thêm một ngưỡng AQI là 160.
+
+53
+00:04:34,614 --> 00:04:39,174
+Giờ em sửa ngưỡng vừa tạo.
+
+54
+00:04:39,314 --> 00:04:45,674
+Em đổi từ 160 lên 180 rồi lưu thay đổi.
+
+55
+00:04:45,814 --> 00:04:52,332
+Khi chưa cần nhận thông báo, em có thể tắt tạm.
+
+56
+00:04:52,472 --> 00:04:57,628
+Lúc cần, em chỉ việc bật lại.
+
+57
+00:04:57,768 --> 00:05:03,228
+Em xóa ngưỡng vừa thử ở Bến Thành.
+
+58
+00:05:03,368 --> 00:05:08,628
+Còn đây là ngưỡng 100 đã đặt từ trước cho Sài Gòn.
+
+59
+00:05:08,768 --> 00:05:14,028
+Để xem lại các cảnh báo, em bấm vào chuông.
+
+60
+00:05:14,168 --> 00:05:20,028
+Ví dụ, lúc 5 giờ 10 sáng, ứng dụng đã báo
+AQI là 102, vượt ngưỡng 100.
+
+61
+00:05:20,168 --> 00:05:26,028
+Mỗi ngưỡng chỉ gửi tối đa một thông báo
+trong ngày, tính theo giờ Việt Nam.
+
+62
+00:05:28,028 --> 00:05:34,288
+Hai tin trước đã được đọc. Nhóm em giả lập
+một tin mới để thầy xem thao tác tiếp theo.
+
+63
+00:05:34,428 --> 00:05:38,488
+Số trên chuông cho biết còn một tin chưa đọc.
+
+64
+00:05:38,628 --> 00:05:45,835
+Em bấm Đánh dấu đã đọc.
+Huy hiệu trên chuông biến mất.
+
+65
+00:05:45,975 --> 00:05:51,335
+Tiếp theo, nhóm em giả lập hai trường hợp
+khi ứng dụng tải dữ liệu.
+
+66
+00:05:51,475 --> 00:05:55,835
+Bên phải là khu vực chưa có dữ liệu thời tiết.
+
+67
+00:05:55,975 --> 00:06:00,435
+Bên trái là lỗi tải dữ liệu không khí.
+
+68
+00:06:00,575 --> 00:06:07,783
+Em bấm Thử lại. Khi kết nối thành công,
+chỉ số hiện lại ngay trên thẻ.
+
+69
+00:06:07,923 --> 00:06:13,283
+Đây là hai lượt đồng bộ nhóm em đối chiếu
+trong nhật ký hệ thống tối nay.
+
+70
+00:06:13,423 --> 00:06:17,883
+Hệ thống lấy dữ liệu thời tiết và không khí
+theo hai lịch riêng.
+
+71
+00:06:18,023 --> 00:06:22,583
+Em đối chiếu lại dữ liệu Bến Thành lúc 20 giờ.
+
+72
+00:06:22,723 --> 00:06:27,783
+Lượng mưa bằng 0 vẫn được giữ nguyên.
+Khi thiếu số liệu, ứng dụng sẽ báo riêng.
+
+73
+00:06:27,923 --> 00:06:33,583
+Sang 21 giờ, AQI ở Bến Thành đã cập nhật thành 132.
+
+74
+00:06:33,723 --> 00:06:38,783
+Còn dự báo bụi mịn chưa có hai giờ em muốn so.
+
+75
+00:06:38,923 --> 00:06:44,183
+Nên em nhắn bạn: “Cứ giữ giờ hẹn cũ nha.”
+
+76
+00:06:44,323 --> 00:06:49,383
+Còn áo mưa thì em cứ bỏ vô cốp cho chắc.
+
+77
+00:06:50,458 --> 00:06:54,518
+Phần demo DiDung của nhóm em đến đây là hết.
+
+78
+00:06:54,658 --> 00:06:59,118
+Em cảm ơn thầy đã theo dõi ạ.
