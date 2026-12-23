@@ -142,7 +142,6 @@
 .exp-trend-card h2{letter-spacing:normal;line-height:1.5}
 .exp-segmented{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:15px;box-shadow:var(--neu-inset)}
 .exp-trend-controls{display:flex;flex-wrap:wrap;gap:12px}
-.exp-issue-time{margin-top:6px}
 .inbox{flex:none;font:13px/1.45 Arial,sans-serif;color:var(--brown)}
 .inbox-bell,.inbox-close{display:grid;place-items:center;flex:none;border-radius:50%;width:34px;height:34px}
 .inbox-bell{width:42px;height:42px;position:relative;anchor-name:--inbox-bell;background:var(--cream);box-shadow:var(--neu-raised-sm);scroll-margin-top:12px}
@@ -181,8 +180,10 @@
 .exp-advice{padding:18px;border-radius:15px;background:var(--butter)}
 .exp-advice h3{font-size:19px;margin:0 0 10px}
 .exp-advice p{margin:0 0 10px}
+#app-map{container-type:inline-size}
 #app-map .exp-location-control{margin:0 0 18px}
-.exp-map-canvas{height:300px;border-radius:16px;overflow:hidden;background:var(--sage)}
+.exp-map-canvas{height:clamp(316px,50svh,500px);border-radius:16px;overflow:hidden;background:var(--sage)}
+@container (max-width:560px){.exp-map-canvas{height:clamp(285px,42svh,380px)}}
 .exp-threshold-list{list-style:none;padding:0;margin:0 0 18px}
 .exp-threshold-list li{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:18px 0}
 .exp-threshold-list li+li,.exp-saved-list li+li{border-top:1px solid var(--sage)}
@@ -195,6 +196,7 @@
 .exp-threshold-form :is(input,select){padding:9px 10px;min-height:44px}
 .exp-threshold-form .exp-button{padding:10px 15px}
 .exp-app-footer{font-size:13px;margin-top:30px}
+.exp-app-footer a{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){
   .exp-hero{gap:30px}.exp-demo-strip{gap:8px}.exp-demo-strip b{font-size:17px}.exp-app-content{padding:25px 24px 60px}
   .exp-app-shell{grid-template-columns:184px minmax(0,1fr)}.exp-sidebar{padding:22px 13px}.exp-sidebar nav a{font-size:13px;padding:11px}

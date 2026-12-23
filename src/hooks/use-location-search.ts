@@ -17,7 +17,7 @@ export function filterLocations<T extends { name: string }>(items: T[], query: s
   return matches;
 }
 
-export function useLocationSearch(options: Location[], value: string, onSelect: (id: string) => void) {
+export function useLocationSearch(options: Pick<Location, "id" | "name">[], value: string, onSelect: (id: string) => void) {
   const listId = useId();
   const [query, setQuery] = useState<string | null>(null);
   const [index, setIndex] = useState(0);

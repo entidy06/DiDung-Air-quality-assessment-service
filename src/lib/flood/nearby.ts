@@ -1,6 +1,6 @@
-import type { NearbyRanking } from "./segments";
-
 export type Point = [number, number];
+export type Area = { id: string; name: string; longitude: number; latitude: number };
+export type AreaForecast = { start: number; decision: number; items: (Area & { rawEstimate: number | null })[] };
 export const nearbyRadius = 10_000;
 export const minimumEstimate = 0.3;
 const rad = Math.PI / 180;
@@ -23,41 +23,57 @@ export function outsideNetwork(center: Point) {
   return center[0] < 106.18 || center[0] > 107.19 || center[1] < 10.19 || center[1] > 11.32;
 }
 
-function nearestPin(center: Point) {
+function intersects(center: Point, radius: number) {
   const project = localPlane(center);
   return (coordinates: Point[]) => {
-    let distance = Infinity, pin: Point = coordinates[0];
     let [x, y] = project(coordinates[0]);
     for (let i = 1; i < coordinates.length; i++) {
-      const a = coordinates[i - 1], b = coordinates[i];
-      const [u, v] = project(b);
+      const [u, v] = project(coordinates[i]);
       const dx = u - x, dy = v - y, length2 = dx * dx + dy * dy;
       // Project the centre onto each edge, including crossings with both ends outside.
       const t = length2 ? -(x * dx + y * dy) / length2 : 0;
       const nearest = Math.max(0, Math.min(1, t));
-      const d = Math.hypot(x + nearest * dx, y + nearest * dy);
-      if (d < distance) {
-        distance = d;
-        pin = [a[0] + nearest * (b[0] - a[0]), a[1] + nearest * (b[1] - a[1])];
-      }
+      if (Math.hypot(x + nearest * dx, y + nearest * dy) <= radius) return true;
       x = u;
       y = v;
     }
-    return distance <= nearbyRadius ? pin : null;
+    return false;
   };
 }
 
 export function hasNearbyRoad(roads: Record<string, { coordinates: Point[] }>, center: Point) {
   if (outsideNetwork(center)) return false;
-  const nearest = nearestPin(center);
-  return Object.values(roads).some(road => nearest(road.coordinates));
+  const within = intersects(center, nearbyRadius);
+  return Object.values(roads).some(road => within(road.coordinates));
 }
 
-export function nearbySegments(items: NearbyRanking["items"], center: Point) {
-  if (outsideNetwork(center)) return [];
-  const nearest = nearestPin(center);
-  return items.flatMap(({ id, road, coordinates, rawEstimate, historicalCause }) => {
-    const pin = nearest(coordinates);
-    return pin ? [{ id, road, pin, rawEstimate, historicalCause }] : [];
-  });
+export function closestArea(areas: Area[], point: Point) {
+  const project = localPlane(point);
+  let best: Area | undefined, distance = nearbyRadius;
+  for (const area of areas) {
+    const d = Math.hypot(...project([area.longitude, area.latitude]));
+    if (d <= distance) { best = area; distance = d; }
+  }
+  return best;
+}
+
+export function areaEstimates(areas: Area[], segments: { coordinates: Point[]; rawEstimate: number }[]) {
+  const items: AreaForecast["items"] = areas.map(area => ({ ...area, rawEstimate: null }));
+  const within = areas.map(a => intersects([a.longitude, a.latitude], 1000));
+  for (const { coordinates, rawEstimate } of segments) {
+    let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
+    for (const [x, y] of coordinates) {
+      west = Math.min(west, x); east = Math.max(east, x);
+      south = Math.min(south, y); north = Math.max(north, y);
+    }
+    // At HCMC latitudes 0.01° on either axis exceeds 1 km. Check edges after this coarse filter.
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      if (a.longitude < west - 0.01 || a.longitude > east + 0.01 ||
+          a.latitude < south - 0.01 || a.latitude > north + 0.01 ||
+          (a.rawEstimate !== null && a.rawEstimate >= rawEstimate)) continue;
+      if (within[i](coordinates)) a.rawEstimate = rawEstimate;
+    }
+  }
+  return items;
 }

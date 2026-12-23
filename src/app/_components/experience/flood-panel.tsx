@@ -34,17 +34,15 @@ export function FloodControls({ vm }: { vm: VM }) {
       {vm.ranking ? <>
         <div className="flood-row">
           <LocationSearch id="flood-location" label="Tìm khu vực xem nguy cơ ngập"
-            placeholder={vm.ml.usingDevice ? "Vị trí của tôi" : vm.ml.catalogStatus === "loading" ? "Đang tải khu vực…" : "Tìm khu vực"}
-            value={vm.ml.locationId} options={vm.ml.locations} onSelect={vm.ml.chooseArea} disabled={vm.ml.catalogStatus !== "ready"} />
-          <button className="flood-locate" type="button" onClick={vm.ml.locate} disabled={vm.ml.locating}>
-            {vm.ml.usingDevice ? "Cập nhật vị trí" : "Dùng vị trí của tôi"}
+            placeholder="Tìm khu vực" value={vm.ml.locationId} options={vm.ml.locations}
+            onSelect={vm.ml.chooseArea} disabled={!vm.ml.hasForecast} />
+          <button className="flood-locate" type="button" onClick={vm.ml.locate} disabled={!vm.ml.hasForecast || vm.ml.locating}>
+            Dùng vị trí của tôi
           </button>
         </div>
-        {vm.ml.catalogStatus === "error" && <p className="exp-status exp-error" role="alert">
-          Không tải được danh sách khu vực. <button type="button" onClick={vm.ml.reloadCatalog}>Thử lại</button>
+        {vm.status && <p className="flood-row" role="status">{vm.status}
+          {vm.ml.retry && <button type="button" onClick={vm.ml.retry}>Thử lại</button>}
         </p>}
-        <div className="flood-row"><b>Từ {vm.ml.thresholdLabel} trong bán kính 10 km{vm.ml.areaName && ` quanh ${vm.ml.areaName}`}</b></div>
-        {vm.status && <p className="flood-row" role="status">{vm.status}</p>}
       </> : vm.status && <div className="flood-call" role="status">
         <span aria-hidden="true">i</span><div><strong>{vm.status}</strong>
           {!!vm.references.length && <p>{vm.references.length} vị trí có tọa độ chỉ dùng để tham khảo. {vm.unlocated} vị trí khác đang chờ định vị.</p>}
@@ -63,26 +61,23 @@ export function FloodControls({ vm }: { vm: VM }) {
   );
 }
 
-function AreaPanel({ ml, demo }: Pick<VM, "ml" | "demo">) {
+function AreaPanel({ ml, mapReady }: { ml: VM["ml"]; mapReady: boolean }) {
   const item = ml.chosen;
   if (!ml.hasForecast) return null;
-  if (ml.outside) return <p className="flood-ml" role="status">{demo ? "Chưa có dữ liệu minh họa trong bán kính 10 km tại đây." : "Chưa có dữ liệu dự báo cho các đoạn đường trong bán kính 10 km tại đây."}</p>;
-  if (!item) return <p className="flood-ml" role="status">Không có đoạn đường nào có xác suất ngập ước tính từ {ml.thresholdLabel} trở lên trong khung giờ này. Khu vực vẫn có thể ngập.</p>;
-  return <section className="flood-ml">
-    <p>Mức ước tính cao nhất trong mỗi cụm · Chưa hiệu chỉnh</p>
-    <div className="flood-scale"><span>{ml.thresholdLabel}</span><span>{ml.midpointLabel}</span><span>100%</span></div>
-    <div aria-live="polite" aria-atomic="true">
-      <h3>{item.name}</h3>
-      <div className="flood-ml-detail">
-        <div>Xác suất ngập ước tính trong 3 giờ<strong>{item.probability}</strong><small>Chưa hiệu chỉnh</small></div>
-        <div>Nguyên nhân từng ghi nhận trên đường này<b>{item.cause}</b></div>
-      </div>
+  return <div className="flood-ml">
+    {mapReady && <div className="flood-legend">
+      <span><i />Có dự báo</span><span><i className="missing" />{ml.missing}</span>
+    </div>}
+    <div className={mapReady ? "sr-only" : "flood-details"} aria-live="polite" aria-atomic="true">
+      {item && <><strong>{item.name}</strong> {item.label}
+        {item.probability && <> <b>{item.probability}</b> <small>{item.note}</small></>}
+      </>}
     </div>
-  </section>;
+  </div>;
 }
 
 export function FloodPanel({ vm, focus, mapReady }: { vm: VM; focus: (id: string) => void; mapReady: boolean }) {
-  if (vm.ranking) return <AreaPanel ml={vm.ml} demo={vm.demo} />;
+  if (vm.ranking) return <AreaPanel ml={vm.ml} mapReady={mapReady} />;
   const item = vm.chosen;
   return (
     <>

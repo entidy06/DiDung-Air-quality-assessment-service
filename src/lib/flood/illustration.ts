@@ -4,26 +4,15 @@ import catalog from "../../../docs/reports/flood-watch-v4/sites.json";
 import { assess, period } from "./assessment";
 import type { Forecast, Site, WindowName } from "./assessment";
 import { collection } from "./collection";
-import type { NearbyRanking } from "./segments";
 
 export const demoCutoff = Date.parse("2026-11-09T12:00:00+07:00");
 
-// V7 geometry and matched IRD history. Only the two sets of estimates are fictional.
-const samples: (Omit<NearbyRanking["items"][number], "rawEstimate"> & { current: number; next: number })[] = [
-  { id: "11c21eae6b8b1844a01a", road: "điện biên phủ", historicalCause: "both", current: 0.96, next: 0.50,
-    coordinates: [[106.7134918, 10.8012672], [106.7136588, 10.801235], [106.713904, 10.8011582]] },
-  { id: "0acde927d2583f99d5eb", road: "châu văn liêm", historicalCause: "rain", current: 0.75, next: 0.88,
-    coordinates: [[106.6588462, 10.7520833], [106.6588612, 10.752014]] },
-  { id: "233d08ee26e803b2444e", road: "nguyễn lương bằng", historicalCause: "tide", current: 0.54, next: 0.71,
-    coordinates: [[106.7304902, 10.7146585], [106.7303291, 10.7149373], [106.7303029, 10.7149827]] },
-  { id: "62b3a5d8f72effd1e744", road: "trương văn ngư", historicalCause: "rain", current: 0.62, next: 0.83,
-    coordinates: [[106.7531431, 10.85054], [106.7533898, 10.8503356], [106.7538088, 10.8499886]] },
-];
-
-export function demoSegments(window: "current" | "next") {
-  return samples.map(item => ({ ...item, rawEstimate: item[window] }))
-    .sort((a, b) => b.rawEstimate - a.rawEstimate);
-}
+export const demoAreas: Record<string, { current: number; next: number }> = {
+  "sai-gon": { current: 0.96, next: 0.50 },
+  "ben-nghe": { current: 0.96, next: 0.50 },
+  "ben-thanh": { current: 0.75, next: 0.88 },
+  "thu-duc": { current: 0.12, next: 0.71 },
+};
 
 export function illustration(window: WindowName) {
   const p = period(demoCutoff, window);

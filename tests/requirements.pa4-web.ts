@@ -38,13 +38,16 @@ test("TC-UI-06/12 · TC-03-03 history follows the selected area and window", asy
     await map.getByRole("button", { name: "Close popup" }).click();
     await map.locator(".mapboxgl-marker").nth(1).click();
     const popup = map.locator(".mapboxgl-popup").filter({ hasText: "Thủ Đức" });
-    await expect(popup).toContainText(/US AQI 72.*UTC\+7/);
+    await expect(popup).toContainText("US AQI 72");
+    await expect(popup).not.toContainText(/UTC\+7|\d\d:\d\d|Dữ liệu cũ/);
     await popup.getByRole("button", { name: "Chọn khu vực" }).click();
   } else {
     await expect(map).toContainText("Chưa cấu hình token Mapbox");
     await chooseLocation(field, L2);
   }
-  await page.getByRole("link", { name: "Tổng quan" }).click();
+  await expect(page).toHaveURL(APP_URL + "/app");
+  await expect(field).toHaveValue("Thủ Đức");
+  await expect(page.getByRole("region", { name: "Chất lượng không khí" }).getByText("122", { exact: true })).toBeVisible();
   const trend = page.getByRole("region", { name: /theo giờ$/ });
   await trend.getByRole("button", { name: "US AQI" }).click();
   const queries = [];
@@ -59,8 +62,8 @@ test("TC-UI-06/12 · TC-03-03 history follows the selected area and window", asy
     expect(Date.parse(params.to) - Date.parse(params.from)).toBe(hours * 3_600_000);
     await expect(field).toHaveValue("Thủ Đức");
     await expect(trend.getByRole("img", { name: /Xu hướng US AQI/ })).toBeVisible();
-    await expect(trend).toContainText("Open-Meteo / CAMS · Thủ Đức");
-    await expect(trend).toContainText("UTC+7");
+    await expect(trend).toContainText("US AQI · Thủ Đức");
+    await expect(trend.locator("svg text")).toHaveCount(5);
     await expect(trend.locator("desc")).toContainText(": 61");
     await expect(trend.locator("desc")).not.toContainText(": 33");
     expect((await trend.locator("desc").textContent())?.includes(": 91")).toBe(hours >= 48);
@@ -68,7 +71,7 @@ test("TC-UI-06/12 · TC-03-03 history follows the selected area and window", asy
   }
   await info.attach("history-queries", { body: JSON.stringify(queries), contentType: "application/json" });
   await chooseLocation(field, L1);
-  await expect(trend).toContainText("Open-Meteo / CAMS · Bến Nghé");
+  await expect(trend).toContainText("US AQI · Bến Nghé");
   await expect(trend.locator("desc")).toContainText(": 33");
   await expect(trend.locator("desc")).not.toContainText(": 61");
   await expect(trend.getByRole("button", { name: "7 ngày", pressed: true })).toBeVisible();
@@ -244,16 +247,20 @@ test("TC-07-05 opens the notification center from its protected entry point", as
   await expect(page.locator(".inbox-bell span")).toHaveCount(0);
 });
 
-test("TC-09-02 preserves model and timezone labels in history and map", async ({ page }) => {
+test("TC-09-02 credits data providers once below the overview and AQI map", async ({ page }) => {
   await login(page);
   await waitForDashboard(page);
   await chooseLocation(page.getByLabel("Khu vực đang xem"), L1);
   const trend = page.getByRole("region", { name: "PM2.5 theo giờ" });
   await trend.getByRole("button", { name: "Lịch sử" }).click();
-  await expect(trend).toContainText("UTC+7");
-  await expect(trend.getByText(/Dữ liệu mô hình/)).toBeVisible();
+  await expect(trend.getByRole("img")).toBeVisible();
+  await expect(trend).not.toContainText(/Open-Meteo|CAMS/);
+  await expect(page.getByText("Nguồn: Open-Meteo · CAMS")).toBeVisible();
   await page.getByRole("link", { name: "Bản đồ" }).click();
-  await expect(page.getByRole("region", { name: "Bản đồ khu vực" })).toContainText("Open-Meteo / CAMS");
+  const map = page.getByRole("region", { name: "Bản đồ khu vực" });
+  await expect(map.getByText("Nguồn: Open-Meteo · CAMS")).toBeVisible();
+  await expect(map.getByRole("link", { name: "Open-Meteo" })).toBeVisible();
+  await expect(map.getByRole("link", { name: "CAMS" })).toBeVisible();
 });
 
 test("TC-UI-07 / TC-09-03 first view uses PM2.5 hours +1 to +6 of the verified run", async ({ page }, info) => {
@@ -272,8 +279,8 @@ test("TC-UI-07 / TC-09-03 first view uses PM2.5 hours +1 to +6 of the verified r
   const trend = page.getByRole("region", { name: /theo giờ$/ });
   await expect(trend.getByRole("button", { name: "Dự báo", pressed: true })).toBeVisible();
   await expect(trend.getByRole("img", { name: "Xu hướng PM2.5" })).toBeVisible();
-  await expect(trend).toContainText("Phát hành lúc 08:00 03/12/2026 · UTC+7");
-  await expect(trend).toContainText("PM2.5 (µg/m³) · Open-Meteo / CAMS");
+  await expect(trend).not.toContainText(/Phát hành lúc|Open-Meteo|CAMS/);
+  await expect(trend).toContainText("PM2.5 (µg/m³) · Bến Nghé");
   await expect(trend.locator("svg text")).toHaveText(["09:00", "10:00", "11:00", "12:00", "13:00", "14:00"]);
   await expect(trend.locator("circle title")).toHaveText([18, 19, 20, 22, 24, 26].map(v => new RegExp(`: ${v} µg/m³$`)));
   await trend.screenshot({ path: info.outputPath("DID-133-default.png") });
@@ -311,8 +318,8 @@ test("TC-09-04 missing valid time stays unknown on the Open-Meteo dashboard", as
   await login(page);
   await waitForDashboard(page);
   const air = page.getByRole("region", { name: "Chất lượng không khí" });
-  await expect(air).toContainText(/Chưa có thời điểm dữ liệu|Chưa có dữ liệu/);
-  await expect(air).toContainText("Open-Meteo / CAMS");
+  await expect(air).toContainText("PM2.5 18,4 µg/m³");
+  await expect(air).not.toContainText(/Open-Meteo|CAMS|Dữ liệu cũ|hiệu lực/);
   await expect(air.getByText(/09:45/)).toHaveCount(0, { timeout: 2_500 });
 });
 

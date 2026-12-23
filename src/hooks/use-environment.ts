@@ -1,5 +1,6 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useMemo, useState } from "react";
 import { useLocationStore } from "@/stores/location-store";
 import { useApiResource } from "./use-api-resource";
 import { airPresentation, chartPresentation, isOld, numberText, timeText } from "@/lib/api/presentation";
@@ -50,9 +51,14 @@ export function useAirTrend() {
   };
 }
 export function useMapSnapshot() {
+  const router = useRouter();
   const resource = useApiResource<Snapshot>("/api/map/snapshot");
   const selectedId = useLocationStore(state => state.selectedId);
-  const select = useLocationStore(state => state.select);
+  const selectLocation = useLocationStore(state => state.select);
+  const select = useCallback((id: string) => {
+    selectLocation(id);
+    router.push("/app");
+  }, [selectLocation, router]);
   const items = useMemo(() => (resource.data?.items ?? []).map(item => ({ ...item, air: airPresentation(item.us_aqi), pm: numberText(item.pm2_5), time: timeText(item.valid_at), stale: isOld(item.valid_at) })), [resource.data]);
   return { ...resource, items, selectedId, select };
 }

@@ -3,7 +3,7 @@ import { createAdminClient } from '../supabase/admin';
 import { roadHash, sha256, trendBucket, trendManifest, trendModel } from './trend-files';
 import { dateICT, midnight, SLOT, type Period } from './assessment';
 import details from './trend-details.json';
-import { hasNearbyRoad, minimumEstimate, type Point } from './nearby';
+import { areaEstimates, hasNearbyRoad, minimumEstimate, type Area, type Point } from './nearby';
 
 const root = 'didung-flood-ml/reports/flood-watch-v5/';
 const expectedModel = 'f48c74cf4a647d00e1e17f5a727b75ae602d28fe4f7c301ff128ae58a6b24946';
@@ -47,15 +47,19 @@ export async function segmentRanking(key: 'current' | 'next', p: Period, run: st
 let trendRoads: Artifact['roads'] | undefined;
 const history: Record<string, Record<string, number[]>> = details.history;
 
-function nearbyRanking(p: Period, rows: Row[], roads: Artifact['roads'], center?: Point) {
+function nearbyRanking(p: Period, rows: Row[], roads: Artifact['roads'], center?: Point, areas?: Area[]) {
   if (details.model !== trendModel || !Number.isFinite(details.reference)) throw Error('Trend reference mismatch');
-  const items = rows.flatMap(({ id, parts }) => {
+  const estimates = rows.map(({ id, parts }) => {
     // V7 stores four additive terms relative to the frozen Trend reference.
     if (!parts) throw Error('Missing Trend terms');
     const logit = parts.reduce((sum, value) => sum + value, details.reference);
     const rawEstimate = 1 / (1 + Math.exp(-logit));
+    return { id, coordinates: roads[id].coordinates, rawEstimate };
+  });
+  if (areas) return { start: p.start, decision: p.decision, items: areaEstimates(areas, estimates) };
+  const items = estimates.flatMap(({ id, coordinates, rawEstimate }) => {
     if (!(rawEstimate >= minimumEstimate)) return [];
-    const { road, coordinates } = roads[id];
+    const { road } = roads[id];
     const evidence = history[id];
     const historicalCause = !evidence ? null : evidence.Combined || (evidence.Rain && evidence['High tide'])
       ? 'both' : evidence.Rain ? 'rain' : evidence['High tide'] ? 'tide' : null;
@@ -64,14 +68,18 @@ function nearbyRanking(p: Period, rows: Row[], roads: Artifact['roads'], center?
   return { start: p.start, decision: p.decision, items, center, covered: center && hasNearbyRoad(roads, center) };
 }
 
-export async function trendRanking(p: Period, query: string, nearby = false, center?: Point) {
+export async function trendRanking(p: Period, query: string, nearby: boolean | Area[] = false, center?: Point) {
   if (p.daily) return null;
   const bucket = nearby && process.env.NEXT_PUBLIC_FLOOD_MODE === 'live' && process.env.FLOOD_STORAGE_BUCKET;
   if (bucket && bucket !== trendBucket) throw Error('Invalid FloodNet bucket');
   const storage = bucket ? createAdminClient().storage.from(bucket) : null;
   async function read(path: string) {
-    if (!storage) return readFile(path);
+    if (!storage) return readFile(path).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
     const { data, error } = await storage.download(path.slice(root.length));
+    if (error?.statusCode === '404' || error?.statusCode === 'NoSuchKey') return null;
     if (error) throw Error(`FloodNet download failed: ${path}`);
     return Buffer.from(await data.arrayBuffer());
   }
@@ -80,15 +88,16 @@ export async function trendRanking(p: Period, query: string, nearby = false, cen
   const [manifest, freeze] = await Promise.all([
     read(folder + 'manifest.json'), read(`${root}v62/forecasts/${day}/freeze.json`),
   ]);
+  if (!manifest || !freeze) return null;
   const info = trendManifest(day, manifest, freeze);
   if (!info?.slots[slot]) return null;
   if (!trendRoads) {
     const raw = await read(root + 'v70/roads.json');
-    if (sha256(raw) !== roadHash) return null;
+    if (!raw || sha256(raw) !== roadHash) return null;
     trendRoads = JSON.parse(raw.toString()) as Artifact['roads'];
   }
   const raw = await read(folder + slot + '.json');
-  if (sha256(raw) !== info.slots[slot]) return null;
+  if (!raw || sha256(raw) !== info.slots[slot]) return null;
   const values: [string, number, number, ...number[]][] = JSON.parse(raw.toString());
   const rows: Row[] = [], rain = new Map<string, number>(), seen = new Set<string>();
   if (values.length !== 25681) return null;
@@ -102,7 +111,7 @@ export async function trendRanking(p: Period, query: string, nearby = false, cen
     rows.push({ id, rank, driver: -1, parts });
   }
   if (rain.size !== 14) return null;
-  if (nearby) return nearbyRanking(p, rows, trendRoads, center);
+  if (nearby) return nearbyRanking(p, rows, trendRoads, center, Array.isArray(nearby) ? nearby : undefined);
   return ranking(p, query, trendRoads, rows, rain, 14, info.slots[slot], trendModel, info.ready_ict);
 }
 
@@ -132,5 +141,3 @@ function ranking(p: Period, query: string, roads: Artifact['roads'], rows: Row[]
   return { run, model, ...(ready ? { ready_ict: ready } : {}), start: p.start, end: p.end, decision: p.decision, items,
     total: rows.length, excluded: Object.keys(roads).length - rows.length, zones, eligibleZones: rain.size };
 }
-
-export type NearbyRanking = ReturnType<typeof nearbyRanking>;
