@@ -17,7 +17,7 @@ Bản nháp 16 slide tiếng Anh nằm trong tài khoản Claude của Hào, đa
 | 1–3 | Tiến | 0:00–3:00 | Người đi làm cần quyết định khi nào ra ngoài; người dùng và giải pháp thay thế; định vị, 12 Use Case Must, mục tiêu chất lượng | Sửa lời, giữ câu chuyển sang Hiếu |
 | 4–7 | Hiếu | 3:00–6:30 | Kế hoạch PA1 so với thực tế; rủi ro R1, R3, R5; đường đi MVVM; ADR-002 đến ADR-004 | Thêm số giờ thực tế nếu có log; xác nhận số liệu log Cloud |
 | 8–11 | Đạt | 6:30–11:00 | Demo đăng nhập, đọc AQI, lịch sử và dự báo, ngưỡng và thông báo; bốn giới hạn | Chốt môi trường, tài khoản QA, thông báo chuẩn bị sẵn |
-| 12–16 | Hào | 11:00–15:00 | Mốc PA4; kết quả 33 ca; lỗi và coverage; CI và Playwright; quyết định HOLD, bài học, kiểm tra AI | Cập nhật nếu số thay đổi |
+| 12–16 | Hào | 11:00–15:00 | Mốc PA4; kết quả 33 ca; lỗi và coverage; CI và Playwright; quyết định phát hành, bài học, kiểm tra AI | Cập nhật nếu số thay đổi |
 
 Thời lượng: Tiến 3:00, Hiếu 3:30, Đạt 4:30, Hào 4:00, tổng 15:00. Ai cũng trên 2 phút. Tập để xong trong khoảng 14:30. Q&A tối đa 10 phút.
 
@@ -61,7 +61,7 @@ Trả lời bằng tiếng Anh. Người trả lời chính ghi ở cột cuối
 | Why not use the download time as the forecast time? | We can download the same model run twice. D-07 keeps issue time and fetch time apart | Đạt |
 | What happens when AQI equals the threshold? | D-08 uses ≥, needs a fresh reading, and allows one notice per rule per ICT day | Đạt |
 | Which code version ran the scheduled jobs for TC-T-03? | We read the pg_cron history on Supabase Cloud: four jobs ran every hour from 11 to 21 December with no failure. We could not establish the deployed SHA, so the schedule is not tied to ccc1446 | Hào |
-| 100% pass rate. Why not release? | All 33 ran and BA, QA and PM have signed, but D4 (High) is still open. PA4 §2.6 needs all four | Hào |
+| Is the deployed build the one you tested? | All 33 Must cases ran on ccc1446. The release candidate is main@6b7d006, where the automated suites were rerun on 23/12 and passed. Production matches a route added in PR #26, but the exact deployed SHA is not confirmed | Hào |
 | Coverage is only 47%. Is that enough? | It measures the Model layer only. 20 of 49 files are unvisited, mostly experimental flood code. We read it as a list of gaps | Hào |
 | Did you test on the real Cloud? | Yes, on 4dba6a0 with two QA accounts: T-04, T-07, T-09, Q-01, Q-03. Not rerun on the final tree | Hào |
 | CI is green. Isn’t that enough? | CI runs type check, lint, Vitest, build and smoke. PA4 suites, coverage, Cloud and the user test run by hand | Hào |

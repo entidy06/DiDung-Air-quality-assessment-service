@@ -1,0 +1,14 @@
+
+> didung-air-quality-assessment-service@0.1.0 test:pa4:api
+> vitest run --config vitest.pa4.config.mts
+
+
+ RUN  v5.1.2 <worktree-6b7d006>
+
+
+ Test Files  2 passed (2)
+      Tests  17 passed | 1 skipped (18)
+   Start at  20:57:16
+   Duration  864ms (tests 65%, import 19%, transform 16%, worker 1%)
+
+exit=0

@@ -1,0 +1,27 @@
+
+> didung-air-quality-assessment-service@0.1.0 test:pa4:web
+> playwright test --config playwright.pa4.config.ts
+
+[WebServer] (node:27028) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree-6b7d006>/tests/fixtures/supabase.ts is not specified and it doesn't parse as CommonJS.
+[WebServer] Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+[WebServer] To eliminate this warning, add "type": "module" to <worktree-6b7d006>/package.json.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+  ✓   1 tests/requirements.pa4-web.ts:8:1 › TC-02-02 SCR-03 offers a PM2.5/US AQI metric switch (664ms)
+  ✓   2 tests/requirements.pa4-web.ts:17:1 › TC-UI-06/12 · TC-03-03 history follows the selected area and window (912ms)
+  ✓   3 tests/requirements.pa4-web.ts:80:1 › TC-06-04 rejects invalid threshold values on the web and saves valid ones (655ms)
+  ✓   4 tests/requirements.pa4-web.ts:128:3 › UC-05 saved locations › TC-05-01 saves and restores areas across browser sessions and opens their weather (1.5s)
+  ✓   5 tests/requirements.pa4-web.ts:177:3 › UC-05 saved locations › TC-05-02 edits and then removes a saved area from the dashboard (748ms)
+  ✓   6 tests/requirements.pa4-web.ts:195:3 › UC-05 saved locations › TC-05-03 offers active, unsaved locations from the dashboard editor (455ms)
+  ✓   7 tests/requirements.pa4-web.ts:212:3 › UC-05 saved locations › TC-05-05 shows a save error and retains the saved list through reload (544ms)
+  ✓   8 tests/requirements.pa4-web.ts:229:1 › TC-07-05 opens the notification center from its protected entry point (466ms)
+  ✓   9 tests/requirements.pa4-web.ts:250:1 › TC-09-02 credits data providers once below the overview and AQI map (417ms)
+  ✓  10 tests/requirements.pa4-web.ts:266:1 › TC-UI-07 / TC-09-03 first view uses PM2.5 hours +1 to +6 of the verified run (410ms)
+  ✓  11 tests/requirements.pa4-web.ts:292:1 › TC-UI-08 / TC-09-03 missing release and missing hours never create readings (473ms)
+  ✓  12 tests/requirements.pa4-web.ts:313:1 › TC-09-04 missing valid time stays unknown on the Open-Meteo dashboard (288ms)
+  ✓  13 tests/requirements.pa4-web.ts:326:1 › TC-10-04 retries a failed card and restores its data (334ms)
+
+  13 passed (12.6s)
+exit=0

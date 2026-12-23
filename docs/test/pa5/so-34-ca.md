@@ -4,6 +4,8 @@
 
 **Cây mã cuối** — `dfd643a`, `50b7732` và `main@ccc1446` cùng tree `ac01849`. Kết quả trên ba SHA này được xem là kết quả trên bản cuối.
 
+**Ứng viên phát hành mới** — `main@6b7d006` (tree `e3c6d21`), 22 commit sau `ccc1446` qua PR #24–#28. R7 chạy lại bộ kiểm thử tự động trên bản này ngày 23/12 và đạt hết. Production khớp route `/app/[[...section]]` của PR #26, nên chạy ít nhất từ `2a53414`; SHA chính xác chưa xác định.
+
 **Người chạy** — Claude chạy các lần R1–R4 theo yêu cầu của Hào. Hào tự kiểm VoiceOver ở R2, đọc lịch sử cron trên Cloud ở R5 và báo kết quả buổi thử TC-Q-02 ở R6. Chủ ca (Hiếu 9 TC-T, Đạt 14 TC-UI và TC-C-01, Tiến 7 TC-B) chưa gửi kết quả riêng. BA (Tiến), QA (Hào) và PM (Hiếu) đã xác nhận ngày 23/12, theo Hào báo.
 
 ## Các lần chạy
@@ -17,8 +19,9 @@
 | R4 | `ccc1446` (main) | 21/12 19:23–19:31 | Máy Hào: Apple M2 8 GB, macOS 27.0, Node 22.22.3, Chromium headless shell 1255 của Playwright 1.65.2. Fixture, worktree tạm. Build lần đầu dừng vì cảnh báo bảo mật Next.js 16.4.2 (DID-125), lần hai đạt | tsc, ESLint, Vitest 134/134, PA4 API 17 + 1 bỏ qua, smoke 32 + 1 bỏ qua, PA4 Web 13/13, probe API 27/27, probe web 24/24, TC-UI-06 với style Mapbox giả lập, 3 script `@optional`, coverage. Không chạy Cloud, VoiceOver, tải |
 | R5 | Production, chưa xác định SHA | 21/12 khoảng 22:05 | Supabase Cloud dùng chung, SQL Editor trên Dashboard. Kết quả do Hào gửi | Lịch chạy của TC-T-03: `cron.job` và `cron.job_run_details` từ 11:00 ngày 11/12 |
 | R6 | `[chưa ghi]` | Hào báo ngày 23/12; ngày thử `[chưa ghi]` | Buổi thử với 5 người được mời. Thiết bị, môi trường và khu vực giao `[chưa ghi]` | TC-Q-02: 5/5 đạt, thời gian trung bình 48 giây |
+| R7 | `6b7d006` (main, PR #28) | 23/12 20:54–20:58 | Máy Hào: Apple M2 8 GB, macOS 27.0, Node 22.22.3, Chromium headless shell của Playwright 1.65.2. Fixture, worktree tạm. Thêm kiểm route trên `didung-air-quality.vercel.app` lúc 20:58 | tsc, ESLint, Vitest 137/137, PA4 API 17 + 1 bỏ qua, build, smoke 36 + 1 bỏ qua, PA4 Web 13/13. Production: `/` 200, `/auth` 200, `/app` 307 về `/auth?next=/app`, `/api/locations` 401. Không chạy lại probe tạm, axe, Cloud, VoiceOver |
 
-Log R4 ở [evidence/ccc1446](evidence/ccc1446/). Log Cloud và VoiceOver ở [evidence/4dba6a0](evidence/4dba6a0/), lỗi gốc ở [evidence/5eea3ca](evidence/5eea3ca/), lần sau review ở [evidence/dfd643a](evidence/dfd643a/), lịch sử cron R5 ở [evidence/cloud-2026-12-21](evidence/cloud-2026-12-21/). Script probe tạm nằm ngoài git ở `tmp/pa5-qa-5eea3ca/34-ca/script/`, không thuộc bộ test của repo.
+Log R4 ở [evidence/ccc1446](evidence/ccc1446/). Log Cloud và VoiceOver ở [evidence/4dba6a0](evidence/4dba6a0/), lỗi gốc ở [evidence/5eea3ca](evidence/5eea3ca/), lần sau review ở [evidence/dfd643a](evidence/dfd643a/), lịch sử cron R5 ở [evidence/cloud-2026-12-21](evidence/cloud-2026-12-21/), lần chạy R7 và kiểm route production ở [evidence/6b7d006](evidence/6b7d006/). Script probe tạm nằm ngoài git ở `tmp/pa5-qa-5eea3ca/34-ca/script/`, không thuộc bộ test của repo.
 
 ## Kết quả 33 ca Must
 

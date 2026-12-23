@@ -1,0 +1,7 @@
+checked_at=2026-12-23 13:58:37 UTC
+base=https://didung-air-quality.vercel.app
+deployed_sha=unknown (Vercel does not report deployments to GitHub)
+/ 200 
+/auth 200 
+/app 307 https://didung-air-quality.vercel.app/auth?next=/app
+/api/locations 401 
