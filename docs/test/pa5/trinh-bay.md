@@ -8,7 +8,7 @@ Bản nháp 16 slide tiếng Anh nằm trong tài khoản Claude của Hào, đa
 
 - Dàn bài theo §6 báo cáo PA5 (16 slide, Tiến 1–3, Hiếu 4–7, Đạt 8–11, Hào 12–16). [Spec 11](../../specs/2026-12-13-pa5/11-slide-thuyet-trinh.md) còn dàn 18 slide với cách chia người khác, nhóm cần bỏ một trong hai.
 - Slide 1–11 do Hào nháp từ báo cáo PA5 và PA0–PA3. Tiến, Hiếu, Đạt sửa lời và số của phần mình trước buổi tập. Ghi chú mỗi slide kết thúc bằng dòng “Owner check”.
-- Số ở slide 12–16 lấy từ [sổ 34 ca](so-34-ca.md) và kết luận QA ngày 21/12, đã tính TC-T-03 là Pass (32 Pass, 0 Blocked, 96,97%).
+- Số ở slide 12–16 lấy từ [sổ 34 ca](so-34-ca.md) và kết luận QA ngày 21/12, đã tính TC-T-03 và TC-Q-02 là Pass (33 Pass, 0 Not Run, 100%).
 - Slide 8 và 11 còn chỗ `[to confirm]` về môi trường demo. Đạt và Hiếu chốt: bản local `ccc1446` hay URL triển khai đã kiểm chứng.
 - Ảnh trên slide 8–10 là ảnh chụp dữ liệu fixture của `ccc1446`, không có tài khoản thật. Tên “Bình Nguyễn” trong ảnh gốc là tên giả của fixture và đã bị cắt khỏi ảnh.
 
@@ -61,7 +61,7 @@ Trả lời bằng tiếng Anh. Người trả lời chính ghi ở cột cuối
 | Why not use the download time as the forecast time? | We can download the same model run twice. D-07 keeps issue time and fetch time apart | Đạt |
 | What happens when AQI equals the threshold? | D-08 uses ≥, needs a fresh reading, and allows one notice per rule per ICT day | Đạt |
 | Which code version ran the scheduled jobs for TC-T-03? | We read the pg_cron history on Supabase Cloud: four jobs ran every hour from 11 to 21 December with no failure. We could not establish the deployed SHA, so the schedule is not tied to ccc1446 | Hào |
-| 100% pass rate. Why not release? | Execution is 32/33, D4 (High) is open, and BA, QA and PM have not signed. PA4 §2.6 needs all four | Hào |
+| 100% pass rate. Why not release? | All 33 ran, but D4 (High) is open, and BA, QA and PM have not signed. PA4 §2.6 needs all four | Hào |
 | Coverage is only 47%. Is that enough? | It measures the Model layer only. 20 of 49 files are unvisited, mostly experimental flood code. We read it as a list of gaps | Hào |
 | Did you test on the real Cloud? | Yes, on 4dba6a0 with two QA accounts: T-04, T-07, T-09, Q-01, Q-03. Not rerun on the final tree | Hào |
 | CI is green. Isn’t that enough? | CI runs type check, lint, Vitest, build and smoke. PA4 suites, coverage, Cloud and the user test run by hand | Hào |

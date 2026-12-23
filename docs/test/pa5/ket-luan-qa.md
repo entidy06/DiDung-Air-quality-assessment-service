@@ -1,10 +1,12 @@
 # Kết luận QA PA5 · bảng thống nhất cho trang 1 và §3
 
-**Q4 · DID-116 · 21/12/2026 22:30 ICT · `main@ccc1446` · đề xuất HOLD.** Gửi Hiếu (PM) và Tiến (BA) để chốt số trên trang 1 và §3 của [báo cáo PA5](https://docs.google.com/document/d/1s3f8w0kwpWyAgqMwN6V7FojXWpLVFCXLqXEu658bB-8/edit?tab=t.0). Chi tiết từng ca ở [sổ 34 ca](so-34-ca.md).
+**Q4 · DID-116 · cập nhật 23/12/2026 · `main@ccc1446` · đề xuất HOLD.** Gửi Hiếu (PM) và Tiến (BA) để chốt số trên trang 1 và §3 của [báo cáo PA5](https://docs.google.com/document/d/1s3f8w0kwpWyAgqMwN6V7FojXWpLVFCXLqXEu658bB-8/edit?tab=t.0). Chi tiết từng ca ở [sổ 34 ca](so-34-ca.md).
 
 ## Cần hai bạn trả lời
 
 TC-T-03 đã chốt **Pass** ngày 21/12 (Hào), dựa trên lịch sử cron đọc từ Supabase Cloud: 4 job chạy đủ mọi giờ từ 11/12 đến 21/12, 0 thất bại ([bằng chứng](evidence/cloud-2026-12-21/)). Chưa xác định được SHA production.
+
+TC-Q-02 đã chốt **Pass** ngày 23/12 (Hào): 5 người được mời, 5/5 đạt, thời gian trung bình 48 giây. Chưa lưu bảng thời gian từng người P1–P5, chưa ghi ngày thử, môi trường và SHA.
 
 1. **Tiến:** có đồng ý quy tắc “PM2.5 `null` thì bỏ cả dòng của giờ đó, kể cả khi US AQI hợp lệ” không (TC-T-02, D7, TC-08-03)?
 2. **Hiếu:** gửi URL, SHA triển khai và kết quả đạt của `/auth`, `/app` để đóng D4. SHA này cũng gắn được lịch chạy của TC-T-03 với một bản mã.
@@ -15,15 +17,15 @@ TC-T-03 đã chốt **Pass** ngày 21/12 (Hào), dựa trên lịch sử cron đ
 | Mục | Giá trị đề xuất | Nguồn |
 |---|---|---|
 | Bản ứng viên | `main@ccc1446`, cùng tree với `dfd643a` và `50b7732`. Chưa gắn tag | `git rev-parse <sha>^{tree}` |
-| Cộng dồn qua `5eea3ca`, `4dba6a0`, cây cuối | 32 Pass, 0 Fail, 0 Blocked, 1 Not Run (Q-02) | [sổ](so-34-ca.md#tổng-hợp) |
-| Tỷ lệ thực thi | 32/33 = 96,97%, mục tiêu 100% | (Pass + Fail) / 33 |
-| Tỷ lệ đạt | 32/32 = 100%, mục tiêu ≥ 90% | Pass / (Pass + Fail) |
+| Cộng dồn qua `5eea3ca`, `4dba6a0`, cây cuối | 33 Pass, 0 Fail, 0 Blocked, 0 Not Run | [sổ](so-34-ca.md#tổng-hợp) |
+| Tỷ lệ thực thi | 33/33 = 100%, mục tiêu 100% | (Pass + Fail) / 33 |
+| Tỷ lệ đạt | 33/33 = 100%, mục tiêu ≥ 90% | Pass / (Pass + Fail) |
 | Chạy lại đủ trên cây cuối (21/12) | 25 ca, fixture | [log R4](evidence/ccc1446/) |
 | Phần Cloud, VoiceOver, tải mới chạy ở `4dba6a0` | T-04, T-07, T-09, UI-14, Q-01, Q-03 | [log Cloud](evidence/4dba6a0/) |
 | TC-C-01 tùy chọn | Pass trên `ccc1446`, không tính vào 33 | [log](evidence/ccc1446/12-optional.log) |
 | Lỗi Critical/High còn mở | D4 (High) | DID-124 |
 
-Theo tầng: Unit 1/1. Integration 8/8. System 14/14. Acceptance 9 Pass, 1 Not Run.
+Theo tầng: Unit 1/1. Integration 8/8. System 14/14. Acceptance 10/10.
 
 ## Đối chiếu lỗi D1–D8
 
@@ -51,19 +53,19 @@ Câu cũ ở §3.3 “D1–D3 and D6–D8 were retested on dfd643a” chưa đú
 
 | Điều kiện | Hiện trạng | Đạt? |
 |---|---|---|
-| Thực thi đủ 33 ca Must | 32/33. Q-02 chưa chạy | Chưa |
+| Thực thi đủ 33 ca Must | 33/33. Q-02 đạt 5/5 ngày 23/12 | Đạt |
 | Tỷ lệ đạt ≥ 90% | 100% số ca đã chạy | Đạt |
 | Không còn Critical/High mở | D4 High còn mở | Chưa |
 | BA, QA, PM xác nhận | Chưa có | Chưa |
 
-**Kết luận đề xuất:** trên SHA `ccc1446`, nhóm thực thi 32/33 ca Must, đạt 32/32 ca đã chạy. Còn 1 Not Run và 1 lỗi High mở (D4). Đề xuất **HOLD**. Chưa có ngoại lệ nào được duyệt. Chặn H4 (DID-117) đến khi Q-02 chạy xong, D4 đóng và có đủ ba xác nhận.
+**Kết luận đề xuất:** trên SHA `ccc1446`, nhóm thực thi 33/33 ca Must, đạt 33/33. Còn 1 lỗi High mở (D4) và chưa có xác nhận. Đề xuất **HOLD**. Chưa có ngoại lệ nào được duyệt. Chặn H4 (DID-117) đến khi D4 đóng và có đủ ba xác nhận.
 
 ## Việc còn lại theo người
 
 | Người | Việc | Để làm gì |
 |---|---|---|
 | Hiếu | Đóng D4 với URL, SHA triển khai, kết quả. Xem vì sao Cloud chưa có job ngập. Chạy lại T-04, T-07, T-09, Q-03 trên Cloud với bản cuối. Xác nhận môi trường được phép thử tải cho Q-01. Kiểm lại T-02 | Đóng D4, gắn lịch chạy T-03 với SHA, đưa phần Cloud về cây cuối |
-| Tiến | Chốt quy tắc PM2.5 `null`. Chạy TC-Q-02 với 5 người. Xác nhận BA cho kết luận | Đủ 33 ca, đủ xác nhận BA |
+| Tiến | Chốt quy tắc PM2.5 `null`. Gửi phiếu P1–P5 của TC-Q-02 nếu còn giữ. Xác nhận BA cho kết luận | Có bằng chứng cho Q-02, đủ xác nhận BA |
 | Đạt | Tile Mapbox thật cho UI-06. Firefox, zoom 200%, reflow 320 px cho trang chủ và đăng nhập (UI-13; dashboard 320 px đã đạt). VoiceOver sau `30a0252` cho UI-14 | Gỡ các giới hạn đang ghi trong §3.2 |
 | Hào | Chốt T-03 = Pass ngày 21/12 từ lịch sử cron. Hình 2 trong Doc đã thay bằng [ảnh `ccc1446`](evidence/ccc1446/coverage/hinh-2-ccc1446.png) ngày 21/12. Nhận kết quả từ ba bạn, cập nhật sổ, tính lại tỷ lệ. Xác nhận QA | Chốt §3 |
 
