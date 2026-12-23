@@ -10,7 +10,7 @@ TC-Q-02 đã chốt **Pass** ngày 23/12 (Hào): 5 người được mời, 5/5 
 
 1. **Tiến:** có đồng ý quy tắc “PM2.5 `null` thì bỏ cả dòng của giờ đó, kể cả khi US AQI hợp lệ” không (TC-T-02, D7, TC-08-03)?
 2. **Hiếu:** gửi URL, SHA triển khai và kết quả đạt của `/auth`, `/app` để đóng D4. SHA này cũng gắn được lịch chạy của TC-T-03 với một bản mã.
-3. **Hiếu và Tiến:** xác nhận BA, PM cho kết luận release dưới đây.
+3. ~~**Hiếu và Tiến:** xác nhận BA, PM cho kết luận release.~~ BA, QA và PM đã xác nhận ngày 23/12 (Hào báo).
 
 ## Số cho trang 1 và §3.1
 
@@ -56,17 +56,17 @@ Câu cũ ở §3.3 “D1–D3 and D6–D8 were retested on dfd643a” chưa đú
 | Thực thi đủ 33 ca Must | 33/33. Q-02 đạt 5/5 ngày 23/12 | Đạt |
 | Tỷ lệ đạt ≥ 90% | 100% số ca đã chạy | Đạt |
 | Không còn Critical/High mở | D4 High còn mở | Chưa |
-| BA, QA, PM xác nhận | Chưa có | Chưa |
+| BA, QA, PM xác nhận | Đã xác nhận ngày 23/12 (Hào báo) | Đạt |
 
-**Kết luận đề xuất:** trên SHA `ccc1446`, nhóm thực thi 33/33 ca Must, đạt 33/33. Còn 1 lỗi High mở (D4) và chưa có xác nhận. Đề xuất **HOLD**. Chưa có ngoại lệ nào được duyệt. Chặn H4 (DID-117) đến khi D4 đóng và có đủ ba xác nhận.
+**Kết luận đề xuất:** trên SHA `ccc1446`, nhóm thực thi 33/33 ca Must, đạt 33/33. BA, QA và PM đã xác nhận ngày 23/12. Còn 1 lỗi High mở (D4), nên vẫn đề xuất **HOLD**. Chưa có ngoại lệ nào được duyệt. Chặn H4 (DID-117) đến khi D4 đóng.
 
 ## Việc còn lại theo người
 
 | Người | Việc | Để làm gì |
 |---|---|---|
 | Hiếu | Đóng D4 với URL, SHA triển khai, kết quả. Xem vì sao Cloud chưa có job ngập. Chạy lại T-04, T-07, T-09, Q-03 trên Cloud với bản cuối. Xác nhận môi trường được phép thử tải cho Q-01. Kiểm lại T-02 | Đóng D4, gắn lịch chạy T-03 với SHA, đưa phần Cloud về cây cuối |
-| Tiến | Chốt quy tắc PM2.5 `null`. Gửi phiếu P1–P5 của TC-Q-02 nếu còn giữ. Xác nhận BA cho kết luận | Có bằng chứng cho Q-02, đủ xác nhận BA |
+| Tiến | Chốt quy tắc PM2.5 `null`. Gửi phiếu P1–P5 của TC-Q-02 nếu còn giữ. Đã xác nhận BA ngày 23/12 | Có bằng chứng cho Q-02 |
 | Đạt | Tile Mapbox thật cho UI-06. Firefox, zoom 200%, reflow 320 px cho trang chủ và đăng nhập (UI-13; dashboard 320 px đã đạt). VoiceOver sau `30a0252` cho UI-14 | Gỡ các giới hạn đang ghi trong §3.2 |
-| Hào | Chốt T-03 = Pass ngày 21/12 từ lịch sử cron. Hình 2 trong Doc đã thay bằng [ảnh `ccc1446`](evidence/ccc1446/coverage/hinh-2-ccc1446.png) ngày 21/12. Nhận kết quả từ ba bạn, cập nhật sổ, tính lại tỷ lệ. Xác nhận QA | Chốt §3 |
+| Hào | Chốt T-03 = Pass ngày 21/12 từ lịch sử cron. Hình 2 trong Doc đã thay bằng [ảnh `ccc1446`](evidence/ccc1446/coverage/hinh-2-ccc1446.png) ngày 21/12. Nhận kết quả từ ba bạn, cập nhật sổ, tính lại tỷ lệ. Đã xác nhận QA ngày 23/12 | Chốt §3 |
 
 Mọi Jira liên quan (DID-123, DID-130, DID-133, DID-136) chưa cập nhật trạng thái sau khi PR #22, #23 được merge.

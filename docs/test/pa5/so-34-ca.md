@@ -4,7 +4,7 @@
 
 **Cây mã cuối** — `dfd643a`, `50b7732` và `main@ccc1446` cùng tree `ac01849`. Kết quả trên ba SHA này được xem là kết quả trên bản cuối.
 
-**Người chạy** — Claude chạy các lần R1–R4 theo yêu cầu của Hào. Hào tự kiểm VoiceOver ở R2, đọc lịch sử cron trên Cloud ở R5 và báo kết quả buổi thử TC-Q-02 ở R6. Chủ ca (Hiếu 9 TC-T, Đạt 14 TC-UI và TC-C-01, Tiến 7 TC-B) chưa gửi kết quả riêng. BA và PM chưa duyệt.
+**Người chạy** — Claude chạy các lần R1–R4 theo yêu cầu của Hào. Hào tự kiểm VoiceOver ở R2, đọc lịch sử cron trên Cloud ở R5 và báo kết quả buổi thử TC-Q-02 ở R6. Chủ ca (Hiếu 9 TC-T, Đạt 14 TC-UI và TC-C-01, Tiến 7 TC-B) chưa gửi kết quả riêng. BA (Tiến), QA (Hào) và PM (Hiếu) đã xác nhận ngày 23/12, theo Hào báo.
 
 ## Các lần chạy
 

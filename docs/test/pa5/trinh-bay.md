@@ -61,7 +61,7 @@ Trả lời bằng tiếng Anh. Người trả lời chính ghi ở cột cuối
 | Why not use the download time as the forecast time? | We can download the same model run twice. D-07 keeps issue time and fetch time apart | Đạt |
 | What happens when AQI equals the threshold? | D-08 uses ≥, needs a fresh reading, and allows one notice per rule per ICT day | Đạt |
 | Which code version ran the scheduled jobs for TC-T-03? | We read the pg_cron history on Supabase Cloud: four jobs ran every hour from 11 to 21 December with no failure. We could not establish the deployed SHA, so the schedule is not tied to ccc1446 | Hào |
-| 100% pass rate. Why not release? | All 33 ran, but D4 (High) is open, and BA, QA and PM have not signed. PA4 §2.6 needs all four | Hào |
+| 100% pass rate. Why not release? | All 33 ran and BA, QA and PM have signed, but D4 (High) is still open. PA4 §2.6 needs all four | Hào |
 | Coverage is only 47%. Is that enough? | It measures the Model layer only. 20 of 49 files are unvisited, mostly experimental flood code. We read it as a list of gaps | Hào |
 | Did you test on the real Cloud? | Yes, on 4dba6a0 with two QA accounts: T-04, T-07, T-09, Q-01, Q-03. Not rerun on the final tree | Hào |
 | CI is green. Isn’t that enough? | CI runs type check, lint, Vitest, build and smoke. PA4 suites, coverage, Cloud and the user test run by hand | Hào |
