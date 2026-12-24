@@ -12,7 +12,8 @@ SHA-256 của `10.zip`: `acb1ec896b5ab9e3b09c4a09916b276e18de9c59471b1759b773fe6
 ## Tài liệu ngoài ZIP
 
 - [DOCX chỉnh sửa được](doi-chieu/10-PA5.docx) — cập nhật ngoại tuyến từ [Google Docs nhóm](https://docs.google.com/document/d/1s3f8w0kwpWyAgqMwN6V7FojXWpLVFCXLqXEu658bB-8/edit?tab=t.0). Hai ZIP cũ trong `doi-chieu/` chỉ dùng tra cứu.
-- 16 slide tiếng Việt: [PowerPoint có ghi chú](../slides/DiDung-PA5-Presentation-VN.pptx) · [PDF](../slides/DiDung-PA5-Presentation-VN.pdf) · [Lời dẫn và Q&A](../slides/huong-dan-thuyet-trinh-product.md) · [MP4 dự phòng](../video/DiDung-PA5-Nhom-10-Nhac-nen.mp4).
+- 16 slide tiếng Anh (bản thuyết trình chính): [PowerPoint EN](../slides/DiDung-PA5-Presentation-EN.pptx) · [PDF EN](../slides/DiDung-PA5-Presentation-EN.pdf) · [Speaker Notes & Q&A EN](../slides/presentation-guide-en.md) · [MP4 dự phòng](../video/DiDung-PA5-Nhom-10-Nhac-nen.mp4).
+- Bản tiếng Việt (tham khảo): [PowerPoint VN](../slides/DiDung-PA5-Presentation-VN.pptx) · [PDF VN](../slides/DiDung-PA5-Presentation-VN.pdf) · [Lời dẫn VN](../slides/huong-dan-thuyet-trinh-product.md).
 - [QA ngày 23/12](https://github.com/entidy06/DiDung-Air-quality-assessment-service/blob/457e512/docs/test/pa5/ket-luan-qa.md): BA, QA và PM duyệt GO cho `6b7d006`, chưa gắn Git tag. 33/33 Must đạt qua nhiều phiên bản. [CI](https://github.com/entidy06/DiDung-Air-quality-assessment-service/actions/runs/51344590089): Vitest 137/137; Chromium 36 đạt, 1 bỏ qua. [R7 local](https://github.com/entidy06/DiDung-Air-quality-assessment-service/tree/457e512/docs/test/pa5/evidence/6b7d006): PA4 API 17 đạt, 1 bỏ qua; PA4 Web 13/13.
 
 ## Xác nhận của nhóm
